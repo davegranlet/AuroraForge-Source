@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Step-by-step guide to using Aurora CAK Foundry: browse your WWE 2K CAK archives, extract files, and rebuild a mod folder into a game-ready CAK.">
+  <meta name="theme-color" content="#06090f">
+  <title>CAK Foundry Step-by-Step | AuroraForge NT100</title>
+  <link rel="icon" href="assets/aurora-forge-crest.png?v=4">
+  <link rel="stylesheet" href="styles.css?v=20261107">
+  <style>
+    .guide-hero { padding: clamp(48px, 7vw, 92px) 0 30px; }
+    .guide-hero h1 { max-width: 980px; margin: 12px 0 18px; font-family: var(--display); font-size: clamp(42px, 7vw, 84px); line-height: 0.92; letter-spacing: -0.03em; text-transform: uppercase; }
+    .guide-hero h1 span { color: var(--red-soft); }
+    .guide-lede { max-width: 780px; color: var(--muted); font-size: clamp(16px, 1.6vw, 19px); line-height: 1.75; }
+    .guide-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+    .guide-mini { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 26px; color: var(--muted); font-size: 12px; }
+    .guide-mini span { padding-left: 12px; border-left: 2px solid var(--red); }
+    .guide-toc { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+    .guide-toc a { padding: 7px 12px; border: 1px solid var(--line-strong); border-radius: 999px; color: var(--muted); text-decoration: none; font-size: 10px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; }
+    .guide-toc a:hover { border-color: var(--red-soft); color: var(--white); }
+    .guide-section { padding: 24px 0 34px; }
+    .guide-section > h2 { margin: 8px 0 6px; font-family: var(--display); font-size: clamp(34px, 4.5vw, 58px); line-height: 0.96; text-transform: uppercase; }
+    .guide-intro { max-width: 780px; color: var(--muted); font-size: 15.5px; line-height: 1.7; }
+    .guide-step { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: clamp(20px, 4vw, 46px); align-items: center; margin: 18px 0; padding: clamp(18px, 2.6vw, 30px); border: 1px solid var(--line); border-radius: var(--radius); background: linear-gradient(145deg, rgba(17, 25, 38, 0.92), rgba(7, 12, 20, 0.98)); }
+    .guide-step:nth-child(even) .guide-shot { order: 2; }
+    .guide-copy { min-width: 0; }
+    .guide-number { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 50%; background: var(--red); color: var(--white); font-family: var(--display); font-size: 15px; }
+    .guide-copy h3 { margin: 12px 0 8px; font-family: var(--display); font-size: clamp(22px, 2.4vw, 30px); line-height: 1.05; }
+    .guide-copy p { margin: 0 0 10px; color: var(--muted); font-size: 15px; line-height: 1.7; }
+    .guide-copy ul { margin: 10px 0 0; padding-left: 20px; color: var(--muted); font-size: 14.5px; line-height: 1.7; }
+    .guide-copy li { margin: 5px 0; }
+    .guide-copy strong { color: var(--text); }
+    .guide-shot { margin: 0; }
+    .guide-shot img { display: block; width: 100%; height: auto; border: 1px solid var(--line-strong); border-radius: 12px; box-shadow: 0 18px 50px rgba(0, 0, 0, 0.42); background: #0b1220; }
+    .guide-shot figcaption { margin-top: 8px; color: var(--muted-2); font-size: 11.5px; line-height: 1.5; }
+    .guide-callout { margin: 18px 0; padding: 16px 18px; border-left: 3px solid var(--gold); background: rgba(242, 193, 78, 0.07); color: var(--muted); font-size: 14.5px; line-height: 1.7; border-radius: 0 10px 10px 0; }
+    .guide-callout strong { color: var(--text); }
+    .guide-rule { margin: 18px 0; padding: 18px 20px; border: 1px solid rgba(226, 29, 53, 0.45); border-radius: var(--radius); background: radial-gradient(circle at 100% 0%, rgba(226, 29, 53, 0.14), transparent 45%), rgba(12, 20, 31, 0.85); color: var(--muted); font-size: 15px; line-height: 1.75; }
+    .guide-rule h3 { margin: 0 0 8px; font-family: var(--display); font-size: 22px; color: var(--text); }
+    .guide-rule p { margin: 0; }
+    .guide-faq { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 18px; }
+    .guide-faq details { padding: 14px 16px; border: 1px solid var(--line); border-radius: 10px; background: rgba(255,255,255,0.025); color: var(--muted); font-size: 14px; line-height: 1.65; }
+    .guide-faq summary { cursor: pointer; color: var(--text); font-weight: 700; }
+    .guide-faq details p { margin: 9px 0 0; }
+    @media (max-width: 900px) {
+      .guide-step { grid-template-columns: 1fr; }
+      .guide-step:nth-child(even) .guide-shot { order: 0; }
+      .guide-faq { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="aurora-bg" aria-hidden="true"><span></span><span></span><span></div>
+
+  <div class="announcement">
+    <span class="announcement-leaf" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M32 4l4.6 10.2 9.8-4.4-3.1 10.6 12.9-1.1-8.3 9.5 9.6 4.8-11 4.4 4.6 10.2-11.5-2.2.9 11.8-6.5-8.3-6.5 8.3.9-11.8-11.5 2.2 4.6-10.2-11-4.4 9.6-4.8-8.3-9.5 12.9 1.1-3.1-10.6 9.8 4.4z"/></svg></span>
+    FREE STABLE APP + LOADERS &middot; NO MEMBERSHIP NEEDED TO MOD &middot; SUPPORT IS OPTIONAL
+    <span class="announcement-leaf" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M32 4l4.6 10.2 9.8-4.4-3.1 10.6 12.9-1.1-8.3 9.5 9.6 4.8-11 4.4 4.6 10.2-11.5-2.2.9 11.8-6.5-8.3-6.5 8.3.9-11.8-11.5 2.2 4.6-10.2-11-4.4 9.6-4.8-8.3-9.5 12.9 1.1-3.1-10.6 9.8 4.4z"/></svg></span>
+  </div>
+
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="AuroraForge NT100 home">
+      <span class="brand-mark brand-mark-logo" aria-hidden="true"><img src="assets/aurora-forge-crest.png?v=4" alt=""></span>
+      <span class="brand-copy"><strong>AURORA FORGE</strong><small>NT100</small></span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav id="site-nav" class="site-nav" aria-label="Main navigation">
+      <a href="index.html#downloads">Downloads</a><a href="mods.html">Mods</a>
+      <a href="tutorials.html">Tutorials</a>
+      <a href="source.html">Source</a>
+      <a href="3-series.html">Development</a>
+      <a href="index.html#faq">FAQ</a>
+      <a href="https://www.patreon.com/c/dgranletmwo" target="_blank" rel="noreferrer">Patreon</a><a href="https://discord.gg/TDacm7weQW" target="_blank" rel="noreferrer">Discord</a>
+      <a class="nav-cta" href="2-series.html">Stable</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="guide-hero section-wrap">
+      <p class="eyebrow">AURORA CAK FOUNDRY / THE SIMPLE VERSION</p>
+      <h1>Read a CAK.<br><span>Copy it out.</span><br>Build your own.</h1>
+      <p class="guide-lede">CAK Foundry is the tool inside AuroraForge NT100 that reads your game's CAK archives and writes your own mod CAK. This page walks through it once, in order, with a picture at every step.</p>
+      <div class="guide-actions">
+        <a class="button button-primary" href="downloads/2-series/windows">Get the free Stable app</a>
+        <a class="button button-ghost" href="#open">Jump to step 1</a>
+        <a class="button button-quiet" href="install.html">Install guide</a>
+      </div>
+      <div class="guide-mini"><span><b>Open the app</b> / Inspect &amp; Convert &rarr; CAK Foundry</span><span><b>Your game files</b> are never modified</span><span><b>Rule</b> Read &rarr; Copy &rarr; Check</span></div>
+      <div class="guide-toc"><a href="#open">Open it</a><a href="#archive">Choose an archive</a><a href="#extract">Extract files</a><a href="#rebuild">Rebuild a CAK</a><a href="#trouble">Troubleshooting</a></div>
+    </section>
+
+    <section class="guide-section section-wrap">
+      <div class="guide-rule">
+        <h3>The safety rule: Read &rarr; Copy &rarr; Check</h3>
+        <p><strong>Read</strong> the archive. <strong>Copy</strong> the files you need into your own folder. <strong>Check</strong> your mod in game before you ship it. AuroraForge NT100 uses the Oodle library already included with your installed game, it does not bundle game files, and it never writes back into your original CAK archives.</p>
+      </div>
+    </section>
+
+    <section id="open" class="guide-section section-wrap">
+      <p class="eyebrow">PART ONE / OPEN IT AND FIND YOUR GAME</p>
+      <h2>Point it at the game.</h2>
+      <p class="guide-intro">CAK Foundry lives inside the main app. Open it, tell it where your game is installed, and wait until it says it is ready.</p>
+
+      <article class="guide-step">
+        <div class="guide-copy">
+          <span class="guide-number">1</span>
+          <h3>Open CAK Foundry.</h3>
+          <p>In AuroraForge NT100, click <strong>Inspect &amp; Convert</strong> in the sidebar, then choose <strong>CAK Foundry</strong>. You land on the Aurora CAK Foundry page.</p>
+          <p>Everything happens inside this one window. There is no command line and no extra download.</p>
+        </div>
+        <figure class="guide-shot"><img src="assets/tutorials/cak-foundry/01-open-cak-foundry.png" alt="Aurora CAK Foundry page inside AuroraForge NT100"><figcaption>Aurora CAK Foundry: browse and extract files from your own CAK archives without changing the game files.</figcaption></figure>
+      </article>
+
+      <article class="guide-step">
+        <div class="guide-copy">
+          <span class="guide-number">2</span>
+          <h3>Choose your WWE 2K game folder.</h3>
+          <p>Set <strong>Game version</strong>, then click <strong>Choose Game Folder</strong> and pick the folder that contains <strong>WWE2K26_x64.exe</strong>. It is usually under <strong>SteamLibrary\steamapps\common\WWE 2K26</strong>.</p>
+          <ul>
+            <li><strong>Auto-detect from archive</strong> is fine for most people.</li>
+            <li>You can also force a version: 2K19 (PAC files), 2K20, 2K22, 2K23, 2K24, 2K25, or 2K26.</li>
+            <li>Wait for the green message: <strong>Ready: 15 CAK archive(s) and the Oodle decompressor were found.</strong></li>
+          </ul>
+        </div>
+        <figure class="guide-shot"><img src="assets/tutorials/cak-foundry/02-choose-game-folder.png" alt="Game version dropdown and chosen game folder with ready message"><figcaption>Choose the game folder once. CAK Foundry reuses it for the CAK list and the rebuild.</figcaption></figure>
+      </article>
+    </section>
+
+    <section id="archive" class="guide-section section-wrap">
+      <p class="eyebrow">PART TWO / CHOOSE AN ARCHIVE AND READ IT</p>
+      <h2>Look inside a CAK.</h2>
+      <p class="guide-intro">A CAK is the game archive that holds the assets. CAK Foundry lists the archives it found, then shows you every file inside.</p>
+
+      <article class="guide-step">
+        <div class="guide-copy">
+          <span class="guide-number">3</span>
+          <h3>Pick an archive.</h3>
+          <p>The <strong>Archives found in your game folder</strong> list shows every CAK it found, with its size. Choose one, or click <strong>Browse for CAK</strong> if the archive is somewhere else.</p>
+        </div>
+        <figure class="guide-shot"><img src="assets/tutorials/cak-foundry/03-choose-archive.png" alt="Archive dropdown listing CAK files found in the game folder"><figcaption>The archive list comes straight from your game folder.</figcaption></figure>
+      </article>
+
+      <article class="guide-step">
+        <div class="guide-copy">
+          <span class="guide-number">4</span>
+          <h3>Open it.</h3>
+          <p>Click <strong>Open Selected CAK</strong> to read the archive you chose. Click <strong>Open All Game CAKs</strong> to combine every CAK in the game folder into one searchable browser.</p>
+          <p>When it is ready you will see the file count, the folder count, the expanded size, and how many files are ready to extract.</p>
+        </div>
+        <figure class="guide-shot"><img src="assets/tutorials/cak-foundry/04-archive-opened.png" alt="Open Selected CAK and Open All Game CAKs buttons"><figcaption>Open one archive, or all of them at once.</figcaption></figure>
+      </article>
+
+      <article class="guide-step">
+        <div class="guide-copy">
+          <span class="guide-number">5</span>
+          <h3>Find the files you need.</h3>
+          <p>Search by <strong>name, hash, or type</strong>. Use the <strong>Ready files</strong> filter and the <strong>All file types</strong> filter to narrow it down. Tick the box next to any file to select it. Use <strong>PREVIOUS</strong> and <strong>NEXT</strong> to move through pages.</p>
+          <ul>
+            <li><strong>Stored</strong> is the size inside the CAK.</li>
+            <li><strong>Expanded</strong> is the size after it is decompressed.</li>
+            <li>Everything stays read-only. You are only reading.</li>
+          </ul>
+        </div>
+        <figure class="guide-shot"><img src="assets/tutorials/cak-foundry/05-open-all-caks.png" alt="CAK Foundry file browser with counts and file list"><figcaption>The browser shows every file with its type, stored size, expanded size, and folder.</figcaption></figure>
+      </article>
+    </section>
+
+    <section id="extract" class="guide-section section-wrap">
+      <p class="eyebrow">PART THREE / COPY FILES OUT</p>
+      <h2>Extract what you need.</h2>
+      <p class="guide-intro">Extraction writes a copy into a folder you choose. The CAK itself is never changed.</p>
+
+      <article class="guide-step">
+        <div class="guide-copy">
+          <span class="guide-number">6</span>
+          <h3>Tick the files, then choose an output folder.</h3>
+          <p>Check the files you want. Scroll to the bottom of the panel and pick the folder the copies should go into. Use a folder of your own, for example <strong>Documents\AuroraForge\Extracted</strong>.</p>
+          <p>There is also <strong>Extract All CAK Files</strong> if you truly want the whole archive. It is huge, so use it on purpose.</p>
+        </div>
+        <figure class="guide-shot"><img src="assets/tutorials/cak-foundry/06-select-files.png" alt="Selected files count and output folder field"><figcaption>The panel shows how many files are selected before you extract.</figcaption></figure>
+      </article>
+
+      <article class="guide-step">
+        <div class="guide-copy">
+          <span class="guide-number">7</span>
+          <h3>Confirm the copy.</h3>
+          <p>A small box asks: <strong>Extract 2 selected file(s) into the separate output folder? The CAK will not be changed.</strong> Click <strong>OK</strong>.</p>
+          <p>If you are not sure about a file, cancel and check the name first.</p>
+        </div>
+        <figure class="guide-shot"><img src="assets/tutorials/cak-foundry/07-confirm-extract.png" alt="Extract confirmation dialog stating the CAK will not be changed"><figcaption>The CAK is never changed. Only your output folder is written.</figcaption></figure>
+      </article>
+
+      <article class="guide-step">
+        <div class="guide-copy">
+          <span class="guide-number">8</span>
+          <h3>Wait for the extraction to finish.</h3>
+          <p>The counts update when it is done. Your files are in the output folder you picked. Open that folder and check that the files look right before you use them.</p>
+          <p>This is the <strong>Check</strong> part of the rule: look at what you copied.</p>
+        </div>
+        <figure class="guide-shot"><img src="assets/tutorials/cak-foundry/08-extract-done.png" alt="Extraction finished with counts and extracted file list"><figcaption>Extraction finished: file count, folder count, and expanded size.</figcaption></figure>
+      </article>
+    </section>
+
+    <section id="rebuild" class="guide-section section-wrap">
+      <p class="eyebrow">PART FOUR / BUILD YOUR OWN CAK</p>
+      <h2>Rebuild a mod folder into a CAK.</h2>
+      <p class="guide-intro">This part takes a folder of extracted, edited files and packs it back into a CAK your game can load.</p>
+
+      <article class="guide-step">
+        <div class="guide-copy">
+          <span class="guide-number">9</span>
+          <h3>Choose the BakeMe folder.</h3>
+          <p>Click <strong>Choose BakeMe Folder</strong> and pick the folder that holds your extracted and edited files. AuroraForge NT100 excludes that folder's own name and rebuilds its contents as a protected WWE 2K26 FDIR archive.</p>
+          <ul>
+            <li>Do not change the relative paths of the files inside the folder.</li>
+            <li>Save it under a <strong>.cak</strong> filename. The correct v9.9 key is derived from the filename, so do not rename the CAK after you build it.</li>
+            <li><strong>_textures.tdb</strong> is not baked into separate mod CAKs. Texture replacements rely on existing metadata.</li>
+          </ul>
+        </div>
+        <figure class="guide-shot"><img src="assets/tutorials/cak-foundry/09-choose-bakeme.png" alt="Rebuild panel with BakeMe folder picker"><figcaption>Pick the folder that contains your extracted files.</figcaption></figure>
+      </article>
+
+      <article class="guide-step">
+        <div class="guide-copy">
+          <span class="guide-number">10</span>
+          <h3>Save the new CAK somewhere else.</h3>
+          <p>Click <strong>Save BakeMe Folder</strong>. In the Save box, give the file a <strong>.cak</strong> name and pick a save location <strong>outside</strong> your BakeMe folder.</p>
+          <div class="guide-callout"><strong>Save it outside the BakeMe folder.</strong> The builder refuses to write the new CAK inside the folder it is reading from.</div>
+        </div>
+        <figure class="guide-shot"><img src="assets/tutorials/cak-foundry/10-save-dialog.png" alt="Windows save dialog for a WWE 2K26 CAK archive"><figcaption>Save as type: WWE 2K26 CAK archive (*.cak).</figcaption></figure>
+      </article>
+
+      <article class="guide-step">
+        <div class="guide-copy">
+          <span class="guide-number">11</span>
+          <h3>Wait for the rebuild.</h3>
+          <p>The build runs the same toolchain the app uses. When it finishes you will see <strong>AuroraForge NT100 CAK rebuilt successfully</strong> and <strong>Ready to use</strong>.</p>
+          <p>Your new CAK is a separate file. The game archives are still untouched.</p>
+        </div>
+        <figure class="guide-shot"><img src="assets/tutorials/cak-foundry/11-build-success.png" alt="CAK rebuild success message"><figcaption>The rebuild reports success and marks the file ready to use.</figcaption></figure>
+      </article>
+
+      <article class="guide-step">
+        <div class="guide-copy">
+          <span class="guide-number">12</span>
+          <h3>If it says the CAK is outside the BakeMe folder, fix the save path.</h3>
+          <p>The error <strong>Save the new CAK outside the selected BakeMe folder</strong> is not a broken build. It means the save location was inside the folder you are rebuilding. Pick a different folder, such as <strong>Documents\AuroraForge\Mods</strong>, and run it again.</p>
+        </div>
+        <figure class="guide-shot"><img src="assets/tutorials/cak-foundry/12-error-outside-bakeme.png" alt="Error telling the user to save the CAK outside the BakeMe folder"><figcaption>One clear fix: save the new CAK outside the BakeMe folder.</figcaption></figure>
+      </article>
+    </section>
+
+    <section id="trouble" class="guide-section section-wrap">
+      <div class="guide-rule">
+        <h3>If something goes wrong</h3>
+        <p>Most problems are a wrong folder choice or a save location, not a broken tool.</p>
+      </div>
+      <div class="guide-faq">
+        <details><summary>It says the game folder is not ready</summary><p>Pick the folder that contains <strong>WWE2K26_x64.exe</strong> itself, not the folder above it. If you use Steam, open Steam, right-click WWE 2K26, choose Manage, then Browse local files.</p></details>
+        <details><summary>No archives are listed</summary><p>Confirm the game version and the folder, then choose the folder again. If you moved the game, point CAK Foundry at the new location.</p></details>
+        <details><summary>It says the Oodle decompressor was not found</summary><p>That library ships with the game. Make sure you chose the real game folder, and that the game files are still installed and not moved to another drive.</p></details>
+        <details><summary>Extraction is slow or huge</summary><p>A full CAK can hold tens of thousands of files and many gigabytes. Search for the file you need and extract only that.</p></details>
+        <details><summary>The rebuild says to save outside the BakeMe folder</summary><p>Save the new CAK in a different folder, for example <strong>Documents\AuroraForge\Mods</strong>, then rebuild again.</p></details>
+        <details><summary>Does this change my game?</summary><p>No. CAK Foundry reads your game archives and writes new files in folders you choose. It never edits the archives in your game folder. Stage and test your mod with the loader before you play with it.</p></details>
+      </div>
+      <div class="guide-callout"><strong>Still stuck?</strong> Copy the exact red error text from the panel, note which step you were on, and ask in the Discord. The video for this guide is the same flow, start to finish.</div>
+    </section>
+  </main>
+
+  <footer class="site-footer section-wrap">
+    <div class="footer-brand">
+      <span class="brand-mark brand-mark-logo" aria-hidden="true"><img src="assets/aurora-forge-crest.png?v=4" alt=""></span>
+      <div><strong>AURORA FORGE NT100</strong><span>Independent modding software. Made in Canada.</span></div>
+    </div>
+    <div class="footer-links">
+      <a href="index.html#downloads">Downloads</a>
+      <a href="source.html">Source</a>
+      <a href="tutorials.html">Tutorials</a>
+      <a href="tutorials.html">Tutorials</a>
+      <a href="downloads/2-series/windows">Free Stable app</a>
+      <a href="downloads/2-series/loaders">Free loaders</a>
+      <a href="index.html#support">Patreon</a>
+      <a href="3-series.html">Development</a>
+      <a href="https://www.patreon.com/c/dgranletmwo" target="_blank" rel="noreferrer">Patreon</a>
+      <a href="https://discord.gg/pBuHF4mugQ" target="_blank" rel="noreferrer">Discord</a>
+      <a href="https://github.com/davegranlet/AuroraForge-NT100/releases" target="_blank" rel="noreferrer">GitHub</a>
+    </div>
+    <small>Free Stable and loaders: no Patreon or Discord needed to mod &middot; Patreon support is optional &middot; Independent modding software / &copy; AuroraForge NT100</small>
+  </footer>
+
+  <script src="app.js?v=20261107"></script>
+</body>
+</html>

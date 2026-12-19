@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AuroraForge - Team and Stable Editor</title>
+<link rel="stylesheet" href="assets/css/style.css">
+<style>
+  .team-table-wrap { overflow: auto; max-height: 48vh; border: 1px solid rgba(226,226,228,0.18); border-radius: 12px; }
+  .team-table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  .team-table th { position: sticky; top: 0; background: #101f2e; color: #e5eef7; text-align: left; }
+  .team-table th, .team-table td { padding: 8px 10px; border-bottom: 1px solid rgba(226,226,228,0.12); }
+  .team-table tbody tr { cursor: pointer; }
+  .team-table tbody tr:hover { background: rgba(226,226,228,0.07); }
+  .team-table tbody tr.is-selected { background: rgba(96, 165, 250, 0.16); }
+  .team-table tbody tr.is-unreadable { color: #9aa7b4; cursor: default; }
+  .team-members { font-family: ui-monospace, Consolas, monospace; }
+  .team-warn { color: #ffcf8a; }
+  .team-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; align-items: end; }
+  .team-field { display: grid; gap: 6px; }
+  .team-field span { font-size: .78rem; text-transform: uppercase; letter-spacing: .08em; color: #94a4b7; }
+  .team-field input { min-height: 40px; border: 1px solid rgba(226,226,228,0.28); border-radius: 10px; background: #091522; color: #eef8ff; padding: 0 10px; }
+</style>
+</head>
+<body class="desktop-studio-shell">
+<div class="app-shell">
+  <aside class="app-sidebar">
+    <div class="app-brand"><div class="app-mark app-mark-logo"><img src="assets/img/aurora-forge-mark.png" alt="AuroraForge logo"></div><div><div class="app-brand-title">AuroraForge</div><div class="app-brand-sub">mods workspace</div></div></div>
+    <nav class="app-side-nav" aria-label="Primary app navigation">
+      <a class="app-nav-link" href="setup.html"><span class="nav-ico">☷</span><span><strong>Setup</strong><small>Games and folders</small></span></a>
+      <a class="app-nav-link active" href="not-tribute.html"><span class="nav-ico">◈</span><span><strong>The Furnace</strong><small>Editors and tools</small></span></a>
+      <a class="app-nav-link" href="about.html"><span class="nav-ico">ⓘ</span><span><strong>About</strong><small>Build and boundaries</small></span></a>
+    </nav>
+  </aside>
+  <main class="app-main">
+    <section class="app-topbar"><div><div class="eyebrow">The Furnace · Roster and stables</div><h1>Team and Stable Editor</h1><p class="sub">Open a <code>Stable/TeamsTable.jsfb</code>, read every team, its ENG.sdb name and its member character ids, then save a new copy with one validated change: rename a team, delete a team, clone a team under a new id, add a member, or remove a member. The opened file is never overwritten.</p></div></section>
+    <div class="wrap app-wrap">
+      <section class="ai-panel app-panel">
+        <div class="section-label" style="margin-top:0;">Table and names</div>
+        <div class="ai-actions">
+          <button class="ai-btn" id="teamOpen" type="button">Open TeamsTable.jsfb</button>
+          <button class="ai-btn secondary" id="teamSdbChoose" type="button">Choose ENG.sdb</button>
+        </div>
+        <p id="teamFile" class="muted">No Team table selected.</p>
+        <p id="teamSdbPath" class="muted">No ENG.sdb selected. Team names are ENG.sdb string ids, so names stay hidden until the matching SDB is chosen.</p>
+        <p id="teamSummary" class="muted"></p>
+        <p id="teamLimits" class="muted team-warn"></p>
+      </section>
+
+      <section class="ai-panel app-panel">
+        <div class="section-label">Teams</div>
+        <p class="muted">Select a row to inspect its names and members. Rows shown in grey are sentinel or unreadable slots and cannot be edited.</p>
+        <div class="team-table-wrap">
+          <table class="team-table">
+            <thead><tr><th>Row</th><th>Team id</th><th>Name</th><th>Members</th><th>Member character ids</th></tr></thead>
+            <tbody id="teamRows"><tr><td colspan="5" class="muted">Open a table to list its teams.</td></tr></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="ai-panel app-panel">
+        <div class="section-label">Selected team · members</div>
+        <p id="teamSelected" class="muted">No team selected.</p>
+        <p class="muted">Members are character ids from <code>Characters/CharacterMapping.jsfb</code>.</p>
+        <div class="team-row">
+          <label class="team-field"><span>Member character id</span><input id="teamMemberId" type="number" min="1" max="65534" step="1" placeholder="e.g. 123"></label>
+          <div class="ai-actions">
+            <button class="ai-btn secondary" id="teamAddMember" type="button" disabled>Add member</button>
+            <button class="ai-btn secondary" id="teamRemoveMember" type="button" disabled>Remove member</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="ai-panel app-panel">
+        <div class="section-label">Rename selected team</div>
+        <p id="teamCurrentName" class="muted">Select a team to see its current ENG.sdb name.</p>
+        <p class="muted">This table stores no name string. <code>Team_Data.name_0</code> and <code>name_1</code> are u32 ENG.sdb string ids, so a rename repoints those ids at a name that already exists in ENG.sdb. This editor never adds a string to ENG.sdb and never invents a hash.</p>
+        <div class="team-row">
+          <label class="team-field"><span>New team name (must exist in ENG.sdb)</span><input id="teamNewName" type="text" placeholder="e.g. MOTOR CITY MACHINE GUNS"></label>
+          <label class="team-field"><span>…or existing name id (optional)</span><input id="teamNameId" type="number" min="0" max="4294967295" step="1" placeholder="u32 ENG.sdb id"></label>
+          <div class="ai-actions"><button class="ai-btn secondary" id="teamRename" type="button" disabled>Rename team (save new copy)</button></div>
+        </div>
+      </section>
+
+      <section class="ai-panel app-panel">
+        <div class="section-label">Delete selected team</div>
+        <p class="muted">Delete removes one top-level team slot from the new copy. Every surviving team keeps its id, name ids, member list and payload offset. ENG.sdb strings and other assets that reference this team id (for example a nameplate) are not removed. Sentinel rows are refused.</p>
+        <div class="ai-actions"><button class="ai-btn secondary" id="teamDelete" type="button" disabled>Delete team (save new copy)</button></div>
+      </section>
+
+      <section class="ai-panel app-panel">
+        <div class="section-label">Clone team under a new id</div>
+        <p class="muted">The clone copies the template record and its id words. Its name ids, entrance/attire data and member list are shared with the template until you rename the clone, add a member or remove a member for it.</p>
+        <div class="team-row">
+          <label class="team-field"><span>Template team id</span><input id="teamTemplateId" type="number" min="1" max="65534" step="1" placeholder="e.g. 100"></label>
+          <label class="team-field"><span>New team id (14000+)</span><input id="teamNewId" type="number" min="14000" max="65534" step="1" placeholder="e.g. 14002"></label>
+          <div class="ai-actions"><button class="ai-btn secondary" id="teamCreate" type="button" disabled>Save cloned copy</button></div>
+        </div>
+      </section>
+
+      <section class="ai-panel app-panel">
+        <div class="section-label">Stable strings and entrance list</div>
+        <p class="muted">Read and edit <code>StableAnnounceStrings.jsfb</code> and <code>StableEntranceListData.jsfb</code>. Every write goes to a copy you choose; the source folder is never modified.</p>
+        <div class="ai-actions">
+          <button class="ai-btn secondary" id="stableRootChoose" type="button">Choose folder…</button>
+          <button class="ai-btn" id="stableLoad" type="button">Load stable tables</button>
+          <select id="stableTable"><option value="announce">StableAnnounceStrings</option><option value="entrance">StableEntranceListData</option></select>
+          <span id="stableSummary" class="muted"></span>
+        </div>
+        <div class="team-table-wrap">
+          <table class="team-table"><thead><tr><th>#</th><th>Identity</th><th>Fields</th></tr></thead><tbody id="stableRows"><tr><td colspan="3" class="muted">Load the stable tables to list rows.</td></tr></tbody></table>
+        </div>
+        <div class="team-row">
+          <label class="team-field"><span>New identity for duplicate</span><input id="stableNewId" type="number" min="1" step="1" placeholder="e.g. 40000"></label>
+          <div class="ai-actions"><button class="ai-btn secondary" id="stableDuplicate" type="button" disabled>Duplicate selected row…</button></div>
+        </div>
+        <div id="stableDetail" class="muted">Select a row to inspect its fields.</div>
+        <div class="team-row">
+          <label class="team-field"><span>Field (click a row above)</span><input id="stableField" type="text" readonly></label>
+          <label class="team-field"><span>Slot</span><input id="stableSlot" type="text" placeholder="0"></label>
+          <label class="team-field"><span>New value</span><input id="stableValue" type="text" placeholder="decimal, 0x hex, f:1.5, or a path hash"></label>
+          <div class="ai-actions"><button class="ai-btn secondary" id="stableSave" type="button" disabled>Save edited copy…</button></div>
+        </div>
+        <div id="stableStatus" class="copy-status" role="status"></div>
+      </section>
+
+      <div id="teamStatus" class="copy-status" role="status"></div>
+    </div>
+    <footer class="app-footer">AuroraForge · VikingStudios</footer>
+  </main>
+</div>
+<script src="assets/js/desktop-bridge.js"></script>
+<script src="assets/js/team-editor.js"></script>
+<script src="assets/js/stable-tables.js"></script>
+</body>
+</html>

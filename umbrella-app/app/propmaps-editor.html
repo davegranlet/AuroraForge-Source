@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'none'">
+<title>AuroraForge — Prop Map Editor</title>
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/aurora-crystal.css">
+<style>
+  .prop-actions{display:flex;gap:8px;flex-wrap:wrap}.prop-record{border:1px solid var(--crystal-line);border-radius:10px;padding:12px;margin:10px 0;background:var(--code-bg)}
+  .prop-record-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.prop-record-head strong{font-size:14px}.prop-record-head input[type=number]{width:150px}
+  .prop-fields{width:100%;border-collapse:collapse;margin-top:10px;font-size:12px}.prop-fields th,.prop-fields td{border:1px solid var(--crystal-line);padding:6px;text-align:left}.prop-fields input{width:100%;min-width:180px;background:var(--panel-bg);color:var(--text);border:1px solid var(--crystal-line);padding:6px}.prop-fields code{white-space:nowrap}.prop-empty{color:var(--text-mute);padding:20px;text-align:center}.prop-warning{border-left:3px solid #f0bc58;padding:10px 12px;margin:10px 0;background:rgba(240,188,88,.08)}
+</style>
+</head>
+<body class="desktop-studio-shell">
+<div class="app-shell">
+<aside class="app-sidebar"><div class="app-brand"><div class="app-mark app-mark-logo"><img src="assets/img/aurora-forge-mark.png" alt="AuroraForge logo"></div><div><div class="app-brand-title">AuroraForge</div><div class="app-brand-sub">by VikingStudios</div></div></div><nav class="app-side-nav" aria-label="Primary app navigation">
+      <a class="app-nav-link" href="setup.html"><span class="nav-ico">☷</span><span><strong>Setup</strong><small>Games and folders</small></span></a>
+      <a class="app-nav-link active" href="not-tribute.html"><span class="nav-ico">◈</span><span><strong>The Furnace</strong><small>Editors and tools</small></span></a>
+      <a class="app-nav-link" href="about.html"><span class="nav-ico">ⓘ</span><span><strong>About</strong><small>Build and boundaries</small></span></a>
+    </nav></aside>
+<main class="app-main"><section class="app-topbar"><div><div class="eyebrow">AURORA PROP TOOLS</div><h1>Prop Map Editor</h1><p class="sub">Inspect, edit, remove, duplicate, and save `Asse` prop-map records as a separate copy.</p></div></section><div class="wrap app-wrap">
+<section class="ai-panel app-panel"><div class="prop-actions"><button class="ai-btn" id="propMapOpen" type="button">Open destination .propmaps</button><button class="ai-btn secondary" id="propMapImport" type="button" disabled>Import another prop map</button><button class="ai-btn secondary" id="propMapClone" type="button" disabled>Duplicate selected record</button><button class="ai-btn secondary" id="propMapDelete" type="button" disabled>Delete selected records</button><button class="ai-btn secondary" id="propMapSave" type="button" disabled>Save edited copy</button></div><div id="propMapMessage" class="copy-status" role="status"></div><div id="propMapMeta" class="profile-meta"></div>
+<div class="prop-warning"><strong>Format and import boundary:</strong> Import appends records whose numeric <code>prop_id</code> is not already in the destination. Existing IDs win; duplicates are skipped and never overwrite destination records. Import saves and reopens a separate copy. This does not update match-creator/weapon-wheel tables, prove game acceptance, or establish runtime behavior.</div></section>
+<section class="ai-panel app-panel"><div id="propMapRecords"><div class="prop-empty">Open a `.propmaps` file to inspect its records.</div></div></section>
+</div><footer class="app-footer">AuroraForge · Prop Map Editor</footer></main></div>
+<script src="assets/js/desktop-bridge.js"></script>
+<script src="assets/js/propmaps-editor.js"></script>
+</body>
+</html>

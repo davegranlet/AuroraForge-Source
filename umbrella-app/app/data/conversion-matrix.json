@@ -1,0 +1,479 @@
+{
+  "schema": "aurora-forge-conversion-matrix-v1",
+  "updated": "2026-10-31",
+  "note": "One-click conversion pairs. Status \"available\" means the pair can run today. Everything else is planned work with the reason spelled out.",
+  "sourceGames": [
+    {
+      "id": "2k19",
+      "label": "WWE 2K19",
+      "motionDecoder": true
+    },
+    {
+      "id": "2k20",
+      "label": "WWE 2K20",
+      "motionDecoder": false
+    },
+    {
+      "id": "2k22",
+      "label": "WWE 2K22",
+      "motionDecoder": false
+    },
+    {
+      "id": "2k23",
+      "label": "WWE 2K23",
+      "motionDecoder": false
+    },
+    {
+      "id": "2k24",
+      "label": "WWE 2K24",
+      "motionDecoder": false
+    },
+    {
+      "id": "2k25",
+      "label": "WWE 2K25",
+      "motionDecoder": false
+    },
+    {
+      "id": "2k26",
+      "label": "WWE 2K26",
+      "motionDecoder": false
+    }
+  ],
+  "targetGames": [
+    {
+      "id": "2k19",
+      "label": "WWE 2K19",
+      "bakeProfile": null
+    },
+    {
+      "id": "2k20",
+      "label": "WWE 2K20",
+      "bakeProfile": null
+    },
+    {
+      "id": "2k22",
+      "label": "WWE 2K22",
+      "bakeProfile": null
+    },
+    {
+      "id": "2k23",
+      "label": "WWE 2K23",
+      "bakeProfile": null
+    },
+    {
+      "id": "2k24",
+      "label": "WWE 2K24",
+      "bakeProfile": null
+    },
+    {
+      "id": "2k25",
+      "label": "WWE 2K25",
+      "bakeProfile": {
+        "fdirVersion": "9.3",
+        "engine": "native"
+      }
+    },
+    {
+      "id": "2k26",
+      "label": "WWE 2K26",
+      "bakeProfile": {
+        "fdirVersion": "9.9",
+        "engine": "js"
+      }
+    }
+  ],
+  "pairs": [
+    {
+      "source": "2k19",
+      "target": "2k19",
+      "status": "planned",
+      "reason": "No CAK bake profile for WWE 2K19 yet (the FDIR archive layout is not mapped).",
+      "engine": null,
+      "fdirVersion": null
+    },
+    {
+      "source": "2k19",
+      "target": "2k20",
+      "status": "planned",
+      "reason": "No CAK bake profile for WWE 2K20 yet (the FDIR archive layout is not mapped).",
+      "engine": null,
+      "fdirVersion": null
+    },
+    {
+      "source": "2k19",
+      "target": "2k22",
+      "status": "planned",
+      "reason": "No CAK bake profile for WWE 2K22 yet (the FDIR archive layout is not mapped).",
+      "engine": null,
+      "fdirVersion": null
+    },
+    {
+      "source": "2k19",
+      "target": "2k23",
+      "status": "planned",
+      "reason": "No CAK bake profile for WWE 2K23 yet (the FDIR archive layout is not mapped).",
+      "engine": null,
+      "fdirVersion": null
+    },
+    {
+      "source": "2k19",
+      "target": "2k24",
+      "status": "planned",
+      "reason": "No CAK bake profile for WWE 2K24 yet (the FDIR archive layout is not mapped).",
+      "engine": null,
+      "fdirVersion": null
+    },
+    {
+      "source": "2k19",
+      "target": "2k25",
+      "status": "planned",
+      "reason": "Needs a 2K25 skeleton refresh from a 2K25 install (FDIR 9.3 native read) before the 2K25 bake can run.",
+      "engine": null,
+      "fdirVersion": null
+    },
+    {
+      "source": "2k19",
+      "target": "2k26",
+      "status": "available",
+      "reason": "",
+      "engine": "js",
+      "fdirVersion": "9.9"
+    },
+    {
+      "source": "2k20",
+      "target": "2k19",
+      "status": "planned",
+      "reason": "No in-app WWE 2K20 motion decoder yet.",
+      "engine": null,
+      "fdirVersion": null
+    },
+    {
+      "source": "2k20",
+      "target": "2k20",
+      "status": "planned",
+      "reason": "No in-app WWE 2K20 motion decoder yet.",
+      "engine": null,
+      "fdirVersion": null
+    },
+    {
+      "source": "2k20",
+      "target": "2k22",
+      "status": "planned",
+      "reason": "No in-app WWE 2K20 motion decoder yet.",
+      "engine": null,
+      "fdirVersion": null
+    },
+    {
+      "source": "2k20",
+      "target": "2k23",
+      "status": "planned",
+      "reason": "No in-app WWE 2K20 motion decoder yet.",
+      "engine": null,
+      "fdirVersion": null
+    },
+    {
+      "source": "2k20",
+      "target": "2k24",
+      "status": "planned",
+      "reason": "No in-app WWE 2K20 motion decoder yet.",
+      "engine": null,
+      "fdirVersion": null
+    },
+    {
+      "source": "2k20",
+      "target": "2k25",
+      "status": "planned",
+      "reason": "No in-app WWE 2K20 motion decoder yet.",
+      "engine": null,
+      "fdirVersion": null
+    },
+    {
+      "source": "2k20",
+      "target": "2k26",
+      "status": "planned",
+      "reason": "No in-app WWE 2K20 motion decoder yet.",
+      "engine": null,
+      "fdirVersion": null
+    },
+    {
+      "source": "2k22",
+      "target": "2k19",
+      "status": "planned",
+      "reason": "No in-app WWE 2K22 motion decoder yet.",
+      "engine": null,
+      "fdirVersion": null
+    },
+    {
+      "source": "2k22",
+      "target": "2k20",
+      "status": "planned",
+      "reason": "No in-app WWE 2K22 motion decoder yet.",
+      "engine": null,
+      "fdirVersion": null
+    },
+    {
+      "source": "2k22",
+      "target": "2k22",
+      "status": "planned",
+      "reason": "No in-app WWE 2K22 motion decoder yet.",
+      "engine": null,
+      "fdirVersion": null
+    },
+    {
+      "source": "2k22",
+      "target": "2k23",
+      "status": "planned",
+      "reason": "No in-app WWE 2K22 motion decoder yet.",
+      "engine": null,
+      "fdirVersion": null
+    },
+    {
+      "source": "2k22",
+      "target": "2k24",
+      "status": "planned",
+      "reason": "No in-app WWE 2K22 motion decoder yet.",
+      "engine": null,
+      "fdirVersion": null
+    },
+    {
+      "source": "2k22",
+      "target": "2k25",
+      "status": "planned",
+      "reason": "No in-app WWE 2K22 motion decoder yet.",
+      "engine": null,
+      "fdirVersion": null
+    },
+    {
+      "source": "2k22",
+      "target": "2k26",
+      "status": "planned",
+      "reason": "No in-app WWE 2K22 motion decoder yet.",
+      "engine": null,
+      "fdirVersion": null
+    },
+    {
+      "source": "2k23",
+      "target": "2k19",
+      "status": "planned",
+      "reason": "No in-app WWE 2K23 motion decoder yet.",
+      "engine": null,
+      "fdirVersion": null
+    },
+    {
+      "source": "2k23",
+      "target": "2k20",
+      "status": "planned",
+      "reason": "No in-app WWE 2K23 motion decoder yet.",
+      "engine": null,
+      "fdirVersion": null
+    },
+    {
+      "source": "2k23",
+      "target": "2k22",
+      "status": "planned",
+      "reason": "No in-app WWE 2K23 motion decoder yet.",
+      "engine": null,
+      "fdirVersion": null
+    },
+    {
+      "source": "2k23",
+      "target": "2k23",
+      "status": "planned",
+      "reason": "No in-app WWE 2K23 motion decoder yet.",
+      "engine": null,
+      "fdirVersion": null
+    },
+    {
+      "source": "2k23",
+      "target": "2k24",
+      "status": "planned",
+      "reason": "No in-app WWE 2K23 motion decoder yet.",
+      "engine": null,
+      "fdirVersion": null
+    },
+    {
+      "source": "2k23",
+      "target": "2k25",
+      "status": "planned",
+      "reason": "No in-app WWE 2K23 motion decoder yet.",
+      "engine": null,
+      "fdirVersion": null
+    },
+    {
+      "source": "2k23",
+      "target": "2k26",
+      "status": "planned",
+      "reason": "No in-app WWE 2K23 motion decoder yet.",
+      "engine": null,
+      "fdirVersion": null
+    },
+    {
+      "source": "2k24",
+      "target": "2k19",
+      "status": "planned",
+      "reason": "No in-app WWE 2K24 motion decoder yet.",
+      "engine": null,
+      "fdirVersion": null
+    },
+    {
+      "source": "2k24",
+      "target": "2k20",
+      "status": "planned",
+      "reason": "No in-app WWE 2K24 motion decoder yet.",
+      "engine": null,
+      "fdirVersion": null
+    },
+    {
+      "source": "2k24",
+      "target": "2k22",
+      "status": "planned",
+      "reason": "No in-app WWE 2K24 motion decoder yet.",
+      "engine": null,
+      "fdirVersion": null
+    },
+    {
+      "source": "2k24",
+      "target": "2k23",
+      "status": "planned",
+      "reason": "No in-app WWE 2K24 motion decoder yet.",
+      "engine": null,
+      "fdirVersion": null
+    },
+    {
+      "source": "2k24",
+      "target": "2k24",
+      "status": "planned",
+      "reason": "No in-app WWE 2K24 motion decoder yet.",
+      "engine": null,
+      "fdirVersion": null
+    },
+    {
+      "source": "2k24",
+      "target": "2k25",
+      "status": "planned",
+      "reason": "No in-app WWE 2K24 motion decoder yet.",
+      "engine": null,
+      "fdirVersion": null
+    },
+    {
+      "source": "2k24",
+      "target": "2k26",
+      "status": "planned",
+      "reason": "No in-app WWE 2K24 motion decoder yet.",
+      "engine": null,
+      "fdirVersion": null
+    },
+    {
+      "source": "2k25",
+      "target": "2k19",
+      "status": "planned",
+      "reason": "No in-app WWE 2K25 motion decoder yet.",
+      "engine": null,
+      "fdirVersion": null
+    },
+    {
+      "source": "2k25",
+      "target": "2k20",
+      "status": "planned",
+      "reason": "No in-app WWE 2K25 motion decoder yet.",
+      "engine": null,
+      "fdirVersion": null
+    },
+    {
+      "source": "2k25",
+      "target": "2k22",
+      "status": "planned",
+      "reason": "No in-app WWE 2K25 motion decoder yet.",
+      "engine": null,
+      "fdirVersion": null
+    },
+    {
+      "source": "2k25",
+      "target": "2k23",
+      "status": "planned",
+      "reason": "No in-app WWE 2K25 motion decoder yet.",
+      "engine": null,
+      "fdirVersion": null
+    },
+    {
+      "source": "2k25",
+      "target": "2k24",
+      "status": "planned",
+      "reason": "No in-app WWE 2K25 motion decoder yet.",
+      "engine": null,
+      "fdirVersion": null
+    },
+    {
+      "source": "2k25",
+      "target": "2k25",
+      "status": "planned",
+      "reason": "No in-app WWE 2K25 motion decoder yet.",
+      "engine": null,
+      "fdirVersion": null
+    },
+    {
+      "source": "2k25",
+      "target": "2k26",
+      "status": "planned",
+      "reason": "No in-app WWE 2K25 motion decoder yet.",
+      "engine": null,
+      "fdirVersion": null
+    },
+    {
+      "source": "2k26",
+      "target": "2k19",
+      "status": "planned",
+      "reason": "No in-app WWE 2K26 motion decoder yet.",
+      "engine": null,
+      "fdirVersion": null
+    },
+    {
+      "source": "2k26",
+      "target": "2k20",
+      "status": "planned",
+      "reason": "No in-app WWE 2K26 motion decoder yet.",
+      "engine": null,
+      "fdirVersion": null
+    },
+    {
+      "source": "2k26",
+      "target": "2k22",
+      "status": "planned",
+      "reason": "No in-app WWE 2K26 motion decoder yet.",
+      "engine": null,
+      "fdirVersion": null
+    },
+    {
+      "source": "2k26",
+      "target": "2k23",
+      "status": "planned",
+      "reason": "No in-app WWE 2K26 motion decoder yet.",
+      "engine": null,
+      "fdirVersion": null
+    },
+    {
+      "source": "2k26",
+      "target": "2k24",
+      "status": "planned",
+      "reason": "No in-app WWE 2K26 motion decoder yet.",
+      "engine": null,
+      "fdirVersion": null
+    },
+    {
+      "source": "2k26",
+      "target": "2k25",
+      "status": "planned",
+      "reason": "No in-app WWE 2K26 motion decoder yet.",
+      "engine": null,
+      "fdirVersion": null
+    },
+    {
+      "source": "2k26",
+      "target": "2k26",
+      "status": "planned",
+      "reason": "No in-app WWE 2K26 motion decoder yet.",
+      "engine": null,
+      "fdirVersion": null
+    }
+  ]
+}

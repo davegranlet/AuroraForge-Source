@@ -1,0 +1,60 @@
+appId: com.vikingstudios.auroraforgent100
+productName: AuroraForge NT100
+copyright: Copyright © 2026 VikingStudios
+
+directories:
+  output: dist
+  buildResources: build
+
+files:
+  - electron/**/*
+  - app/**/*
+  - package.json
+  - "!app/tools/sl/**/*"
+  - "!app/tools/entry-studio/tools/**/*"
+  - "!app/tools/animation-converter/**/*"
+  - "!app/tools/source-library/**/*"
+  - "!**/HideCtrlData.hidelink.jsfb"
+  - "!app/_md-search/**/*"
+  - "!**/*.map"
+
+# The tool library (app/tools/sl) is generated build output for the Workbench
+# variant, produced by scripts/prepare-tool-library.js and gitignored. It is not
+# shipped from this legacy config: the "build/library/sl" mirror never existed and
+# pointed the packager at nothing.
+asarUnpack:
+  - app/tools/**/*
+
+# The auto-updater stays on GitHub Releases. Public downloads are hosted on
+# auroraforge.live. Do not replace this with a generic or website updater feed.
+# See PUBLISHING.md.
+publish:
+  provider: github
+  owner: davegranlet
+  repo: AuroraForge_Development_Branch
+  releaseType: release
+
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+  icon: app/assets/img/app-icon.ico
+  artifactName: AuroraForge-NT100-${version}-Windows-x64-Setup.${ext}
+
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: AuroraForge NT100
+
+linux:
+  target:
+    - target: AppImage
+      arch:
+        - x64
+  category: Utility
+  icon: app/assets/img/app-icon-256.png
+  artifactName: AuroraForge-NT100-${version}-Linux-x64.${ext}

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<title>AuroraForge — Arena Props Match Link</title>
+<link rel="stylesheet" href="assets/css/style.css"><link rel="stylesheet" href="assets/css/aurora-crystal.css">
+<style>
+.pm-actions{display:flex;gap:9px;flex-wrap:wrap}.pm-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}.pm-grid label{display:grid;gap:6px}.pm-grid input,.pm-grid select{padding:10px;background:var(--code-bg);color:var(--text);border:1px solid var(--crystal-line);border-radius:7px}.pm-meta{white-space:pre-wrap;font:12px/1.55 Consolas,monospace;color:var(--text-dim)}.pm-table{width:100%;border-collapse:collapse}.pm-table th,.pm-table td{text-align:left;padding:8px;border-bottom:1px solid var(--crystal-line)}.pm-note{color:var(--text-dim);line-height:1.55}.pm-warning{padding:13px;border:1px solid #806b33;border-radius:9px;background:#332b17;color:#ffe3a0;line-height:1.5}
+</style></head>
+<body class="desktop-studio-shell"><div class="app-shell"><aside class="app-sidebar"><div class="app-brand"><div class="app-mark app-mark-logo"><img src="assets/img/aurora-forge-mark.png" alt="AuroraForge logo"></div><div><div class="app-brand-title">AuroraForge</div><div class="app-brand-sub">by VikingStudios</div></div></div><nav class="app-side-nav" aria-label="Primary app navigation">
+      <a class="app-nav-link" href="setup.html"><span class="nav-ico">☷</span><span><strong>Setup</strong><small>Games and folders</small></span></a>
+      <a class="app-nav-link active" href="not-tribute.html"><span class="nav-ico">◈</span><span><strong>The Furnace</strong><small>Editors and tools</small></span></a>
+      <a class="app-nav-link" href="about.html"><span class="nav-ico">ⓘ</span><span><strong>About</strong><small>Build and boundaries</small></span></a>
+    </nav></aside>
+<main class="app-main"><section class="app-topbar"><div><div class="eyebrow">AURORA PROP TOOLS</div><h1>Arena Props Match Link</h1><p class="sub">Add a numeric match-to-PropsSet link to a separate copy of `PropsPositions.jsfb`.</p></div></section><div class="wrap app-wrap">
+<section class="ai-panel app-panel"><div class="pm-actions"><button class="ai-btn" id="pmOpenPositions">Open PropsPositions.jsfb</button><button class="ai-btn secondary" id="pmOpenSet">Choose PropsSet JSFB</button><button class="ai-btn secondary" id="pmSave" disabled>Save linked copy</button></div><div id="pmMessage" class="copy-status" role="status"></div>
+<div class="pm-grid"><div><h2>PropsPositions</h2><div class="pm-meta" id="pmPositionsMeta">Choose the game's PropsPositions.jsfb file.</div></div><div><h2>PropsSet</h2><div class="pm-meta" id="pmSetMeta">Choose a PropsSet_*.jsfb file. Its name determines the registered hash.</div></div></div>
+<div class="pm-grid"><label for="pmReferenceMatch">v116 match-option reference <select id="pmReferenceMatch"><option value="">Choose a v116 reference option…</option></select></label><label for="pmMatchId">Numeric match ID <input id="pmMatchId" type="number" min="0" max="255" step="1" value="0"></label></div>
+<div class="pm-warning"><strong>Important:</strong> This adds a row to `PropsPositions.jsfb` using the selected PropsSet filename and numeric match ID. The reference option labels are derived from the v116 crosswalk only; confirm your game build uses the same IDs. Aurora has not established which arena selects this file, asset correctness, or in-game behavior. The source is left untouched.</div>
+</section><section class="ai-panel app-panel"><h2>Existing numeric match links</h2><div id="pmRows" class="pm-note">Open PropsPositions to view its current links.</div></section>
+<section class="ai-panel app-panel" id="pmFieldPanel"><h2>Edit a PropsPositions field</h2>
+<p class="pm-note">Every addressable field can be written into a separate copy. The match rows are re-parsed before the copy is kept.</p>
+<div class="pm-actions"><label>Table offset <input id="pmFieldTable" type="number" min="0" step="1" value="0"></label><button class="ai-btn secondary" id="pmFieldList" type="button">List fields</button></div>
+<div id="pmFieldRows" class="pm-note">Open PropsPositions, then list its fields.</div>
+<div class="pm-actions"><label>Slot <input id="pmFieldSlot" type="text" style="width:60px" placeholder="0"></label><label>New value <input id="pmFieldValue" type="text" placeholder="decimal, 0x hex, f:1.5, or a path hash"></label><button class="ai-btn" id="pmFieldSave" type="button">Save field copy…</button></div>
+<p class="pm-note" id="pmFieldNote">Reference fields are marked and cannot be typed as data; a record with no four-byte slot is refused with its size.</p>
+</section>
+</div><footer class="app-footer">AuroraForge · Arena Props Match Link</footer></main></div>
+<script src="assets/js/desktop-bridge.js"></script><script src="assets/js/props-match-editor.js"></script></body></html>

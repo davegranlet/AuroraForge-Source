@@ -1,0 +1,23 @@
+{
+ "source": "animation/tools/fixtures/arenafx/propset/PropsSet_63_StoolTest.jsfb",
+ "sourceSha256": "2C2BE049E9C2437A31AE01A49D91A120B1A1D68AC6AB34EBB15A78728ACAD94A",
+ "function": "Deserialize_propset_26",
+ "oracle": "FXEngine.dll !Deserialize_propset_26 (reference only)",
+ "index_id": 3,
+ "tables": [
+  {
+   "propsset_id": 9283,
+   "location": null,
+   "rotation": {
+    "y": 90
+   },
+   "scale": {
+    "x": 1,
+    "y": 1,
+    "z": 1
+   },
+   "unk_1": [],
+   "unk_5": true
+  }
+ ]
+}

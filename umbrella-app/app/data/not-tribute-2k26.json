@@ -1,0 +1,1267 @@
+{
+  "schemaVersion": 1,
+  "game": "WWE 2K26",
+  "title": "The Furnace",
+  "description": "AuroraForge-owned WWE 2K26 tools built on Aurora reader/writer support. The Universal JSFB Inspector provides bounded, read-only structural inspection; schema-specific editing exists only for the tables and operations exposed by dedicated Aurora tools. Feature coverage is listed per tool.",
+  "statusDefinitions": {
+    "working": "A production AuroraForge editor or tool exists and opens from this hub.",
+    "experimental": "AuroraForge performs the operation, but supported inputs or in-game acceptance are limited.",
+    "read-only": "AuroraForge can inspect or preview the data but does not write it from this screen.",
+    "planned": "Dedicated editor screen is not shipped yet. A reader/writer or batch writer may already exist; the card names it when known."
+  },
+  "capabilities": [
+    {
+      "id": "cak-foundry",
+      "category": "Archives & Packaging",
+      "title": "CAK Archive Explorer and Foundry",
+      "status": "working",
+      "operations": [
+        "browse",
+        "search",
+        "extract copies",
+        "build new CAK",
+        "verify new CAK",
+        "refuse SDB payloads outside the complete ModsGoHere root"
+      ],
+      "formats": [
+        ".cak"
+      ],
+      "route": "cak-explorer.html",
+      "button": "Open CAK Foundry",
+      "outputPaths": [
+        "ModsGoHere/**",
+        "Builds/*.cak"
+      ],
+      "evidence": [
+        "umbrella-app/electron/cak-reader.js",
+        "umbrella-app/electron/archive-repackager.js"
+      ],
+      "engine": "Aurora CAK reader, archive repackager, collision checks, and payload verification"
+    },
+    {
+      "id": "external-package-intake",
+      "category": "Archives & Packaging",
+      "title": "External Mod Package Adapter",
+      "status": "working",
+      "operations": [
+        "detect BakeMe and native-path payload roots",
+        "analyze CLIPS and ADefs dependencies",
+        "report per-motion companion files and missing partners",
+        "find motion IDs inside the pack own registry tables",
+        "read documented slot-registration and replacement tables",
+        "cross-check documented slots against payload motion IDs",
+        "classify third-party runtime add-ons without installing them",
+        "read runtime INI settings and ID lists as text",
+        "copy compatible payloads without overwriting",
+        "route PCK audio packages",
+        "preserve editor profiles",
+        "hash and report every copied file",
+        "block entitlement data and runtime binaries"
+      ],
+      "formats": [
+        "BakeMe folders",
+        "ModsGoHere folders",
+        ".clips",
+        ".adefs",
+        ".jsfb",
+        ".pck",
+        ".arenaprofile",
+        ".propsprofile",
+        ".propmaps",
+        ".moveset25"
+      ],
+      "route": "not-tribute.html",
+      "button": "Open Package Adapter",
+      "outputPaths": [
+        "ModsGoHere/**",
+        "AudioPackages/*.pck",
+        "EditorProfiles/Imported/**",
+        "Reports/reference-package-import-*.json"
+      ],
+      "evidence": [
+        "umbrella-app/electron/services/not-tribute-service.js",
+        "umbrella-app/electron/services/animation-package-analyzer.js",
+        "animation/tools/cutscene-package-view.js",
+        "animation/tools/runtime-addon-report.js"
+      ],
+      "engine": "Aurora package classifier, dependency analyzer, documented-slot reader, cutscene view, runtime add-on classifier, SHA-256 copier, conflict detector, and forbidden-path blocker"
+    },
+    {
+      "id": "arena-prop-profile-editor",
+      "category": "Arenas, Props & Belts",
+      "title": "Arena and Prop Profile Editor",
+      "status": "working",
+      "operations": [
+        "inspect profile records",
+        "edit fields without integer coercion",
+        "preserve unknown fields and formatting",
+        "validate record shape",
+        "add and delete .propsprofile placement rows in a new copy",
+        "arrange selected placement rows along a chosen interchange axis",
+        "report prop placement bounds, duplicates, and bad fields",
+        "preview placements in 3D",
+        "generate a validated .propsprofile from a JSON placement plan",
+        "save a separate copy"
+      ],
+      "formats": [
+        ".arenaprofile",
+        ".propsprofile"
+      ],
+      "route": "profile-text-editor.html",
+      "button": "Open Profile Editor",
+      "outputPaths": [
+        "EditorProfiles/Imported/**",
+        "EditorProfiles/Arena/**",
+        "EditorProfiles/Props/**"
+      ],
+      "evidence": [
+        "animation/tools/aurora-formats/profile-text.js",
+        "umbrella-app/electron/services/profile-text-editor-service.js",
+        "umbrella-app/app/assets/js/profile-placement-view.js"
+      ],
+      "engine": "Aurora lossless semicolon-record parser, validator, placement reader, and separate-copy writer"
+    },
+    {
+      "id": "propmaps-editor",
+      "category": "Arenas, Props & Belts",
+      "title": "Prop Map Editor",
+      "status": "working",
+      "operations": [
+        "inspect Asse FlatBuffer prop-map records",
+        "edit present typed fields without losing opaque values",
+        "duplicate an existing record while retaining its other fields",
+        "remove selected records",
+        "validate identifiers and field widths",
+        "import prop-map records and update or append matching weapon-wheel registrations in one shared MatchCreatorTables.jsfb copy",
+        "save a separate copy and reopen-verify its records"
+      ],
+      "formats": [
+        ".propmaps"
+      ],
+      "route": "propmaps-editor.html",
+      "button": "Open Prop Map Editor",
+      "outputPaths": [
+        "EditorProfiles/Props/**"
+      ],
+      "evidence": [
+        "animation/tools/aurora-formats/propmaps.js",
+        "animation/tools/aurora-formats/propmaps.test.js",
+        "animation/tools/aurora-formats/matchcreator-weapon-wheel.js",
+        "animation/tools/jsfb-clone-append.js",
+        "umbrella-app/electron/services/propmaps-editor-service.js",
+        "umbrella-app/electron/services/propmaps-editor-service.test.js"
+      ],
+      "engine": "Aurora-owned Asse FlatBuffer reader/writer plus schema-specific MatchCreator weapon-wheel merge; one shared table copy is written to the mod workspace, with field validation and separate-copy reopen verification"
+    },
+    {
+      "id": "format-inspector",
+      "category": "Archives & Packaging",
+      "title": "Format Inspector",
+      "status": "working",
+      "operations": [
+        "detect a file format from its bytes and extension",
+        "route to the proven reader for that format",
+        "report structure, counts, and evidence",
+        "compare two arena scenes structurally",
+        "check whether a propsprofile's props have assets in a project",
+        "inspect .propmaps FlatBuffer records with reference-schema field names and unresolved fields clearly labeled",
+        "export the report as JSON"
+      ],
+      "formats": [
+        ".jsfb",
+        ".inst",
+        ".ycl",
+        ".pck",
+        ".moveset25",
+        ".propsprofile",
+        ".propmaps",
+        ".arenaprofile",
+        "ParticleSet (.jsfb, identifier Part)"
+      ],
+      "route": "format-inspector.html",
+      "button": "Open Format Inspector",
+      "outputPaths": [
+        "aurora-format-report.json"
+      ],
+      "evidence": [
+        "umbrella-app/electron/services/format-inspector-service.js",
+        "animation/tools/aurora-formats/detect.js",
+        "animation/tools/aurora-formats/inst.js",
+        "animation/tools/arena-scene/scene-report.js",
+        "animation/tools/diff-arena-scene.js",
+        "animation/tools/prop-dependency-check.js",
+        "animation/tools/aurora-formats/particle-set.js"
+      ],
+      "engine": "Aurora format detection with one proven read-only reader per format. No writer and no schema guess: a format without a reader reports only its detection result."
+    },
+    {
+      "id": "dds-converter",
+      "category": "Textures & Images",
+      "title": "DDS and PNG Converter",
+      "status": "working",
+      "operations": [
+        "inspect",
+        "convert",
+        "resize",
+        "generate mipmaps",
+        "match reference DDS settings"
+      ],
+      "formats": [
+        ".dds",
+        ".png"
+      ],
+      "route": "dds-converter.html",
+      "button": "Open DDS Converter",
+      "outputPaths": [
+        "ModsGoHere/**/Textures/*.dds",
+        "Working/Textures/**"
+      ],
+      "evidence": [
+        "umbrella-app/electron/main.js",
+        "umbrella-app/app/tools/texconv/texconv.exe"
+      ],
+      "engine": "Bundled Microsoft DirectXTex converter plus Aurora DDS inspection"
+    },
+    {
+      "id": "audio-studio",
+      "category": "Audio & Presentation",
+      "title": "Custom Music Audio Studio",
+      "status": "working",
+      "operations": [
+        "encode Wwise Opus WEM",
+        "build audio PCK",
+        "append MusicList rows",
+        "build CustomMusic CAK",
+        "update mod manifest"
+      ],
+      "formats": [
+        ".wav",
+        ".mp3",
+        ".flac",
+        ".ogg",
+        ".m4a",
+        ".wem",
+        ".pck",
+        ".jsfb",
+        ".cak"
+      ],
+      "route": "audio-studio.html",
+      "button": "Open Audio Studio",
+      "outputPaths": [
+        "ModsGoHere/Audio/MusicList.jsfb",
+        "Builds/sound/Custom_Music.pck"
+      ],
+      "evidence": [
+        "umbrella-app/electron/services/audio-studio-service.js",
+        "animation/tools/build-wem.js",
+        "animation/tools/build-music-pck.js"
+      ],
+      "engine": "Aurora Wwise WEM, PCK, JSFB, and CAK writers"
+    },
+    {
+      "id": "audio-package-intake",
+      "category": "Audio & Presentation",
+      "title": "Existing Wwise Package Inspector and Importer",
+      "status": "working",
+      "operations": [
+        "inspect an existing AKPK package without decoding it",
+        "report languages, bank/sound tables, WEM ids, sizes, and payload offsets",
+        "import a package into the game sound folder byte-for-byte",
+        "hash and receipt every import",
+        "refuse to replace a different package without an explicit overwrite",
+        "append the package to the mod manifest package order"
+      ],
+      "formats": [
+        ".pck"
+      ],
+      "route": "audio-studio.html",
+      "button": "Inspect a .pck",
+      "outputPaths": [
+        "<game>/sound/<package>.pck",
+        "<game>/mods/manifest.json",
+        "audio-package-import-*.json receipt"
+      ],
+      "evidence": [
+        "animation/tools/build-music-pck.js",
+        "umbrella-app/electron/services/audio-studio-service.js",
+        "umbrella-app/electron/services/audio-studio-service.test.js"
+      ],
+      "engine": "Aurora streaming AKPK header reader, SHA-256 copier, conflict guard, and manifest order writer. Only the header region is read, so multi-gigabyte packages are inspected without loading their payloads."
+    },
+    {
+      "id": "entry-studio",
+      "category": "Entrances & Animation",
+      "title": "Entrance Entry Studio",
+      "status": "working",
+      "operations": [
+        "search stock and custom entrance templates by ID or display name in the working copy",
+        "load an entrance template and edit supported registration fields",
+        "save a selected section-8 template as a new collision-checked ID; the service backup and reload path is verified on one extracted v116 file and synthetic fixtures, including a template ID duplicated in an earlier vector",
+        "create additive entrance entry",
+        "edit registration fields",
+        "read/write English names through the shared ModsGoHere/Sdb/ENG.sdb setting",
+        "omit SDB payloads from Entry Studio CAKs",
+        "convert supported 2K19 motion",
+        "build loader-ready CAK"
+      ],
+      "formats": [
+        ".clips",
+        ".adefs",
+        ".jsfb",
+        ".sdb",
+        ".cak"
+      ],
+      "route": "entry-studio.html",
+      "button": "Open Entry Studio",
+      "outputPaths": [
+        "ModsGoHere/Animation/CaeAdvanced/**",
+        "ModsGoHere/Cutscene/CaeAdvanced/**",
+        "ModsGoHere/Entrances/**",
+        "ModsGoHere/Sdb/**"
+      ],
+      "evidence": [
+        "umbrella-app/electron/services/entry-studio-service.js",
+        "umbrella-app/electron/services/shared-sdb-service.js",
+        "animation/tools/build_2k26_cutscene_assembly_from_scratch.js"
+      ],
+      "engine": "Aurora CLIPS, ADEFS, JSFB and CAK tools; shared SDB path and 2K26 writer. Entry Studio Save As service was verified on one extracted v116 file; current Steam compatibility and in-game acceptance remain unverified."
+    },
+    {
+      "id": "animation-converter",
+      "category": "Entrances & Animation",
+      "title": "2K19 to 2K26 Animation Converter",
+      "status": "working",
+      "operations": [
+        "decode supported 2K19 animation",
+        "map skeleton tracks",
+        "write 2K26 clips",
+        "prepare additive entry payloads"
+      ],
+      "formats": [
+        "2K19 source",
+        ".clips",
+        ".adefs",
+        ".jsfb",
+        ".sdb",
+        ".cak"
+      ],
+      "route": "animation-converter.html",
+      "button": "Open Animation Converter",
+      "outputPaths": [
+        "ModsGoHere/Animation/**",
+        "ModsGoHere/Cutscene/**",
+        "ModsGoHere/Entrances/**"
+      ],
+      "evidence": [
+        "umbrella-app/electron/services/animation-converter-service.js",
+        "umbrella-app/app/data/conversion-matrix.json"
+      ],
+      "engine": "Aurora 2K19 motion decoder, skeleton mapper, and 2K26 clip writer"
+    },
+    {
+      "id": "universe-profile",
+      "category": "Roster & Profiles",
+      "title": "Universe Profile Copy Editor",
+      "status": "working",
+      "operations": [
+        "inspect profile",
+        "preview overlay merge",
+        "save edited copy"
+      ],
+      "formats": [
+        ".json"
+      ],
+      "route": "universe-editor.html",
+      "button": "Open Universe Editor",
+      "outputPaths": [
+        "EditorProfiles/Universe/**"
+      ],
+      "evidence": [
+        "umbrella-app/electron/services/universe-profile-service.js"
+      ],
+      "engine": "Aurora Universe profile reader, overlay merge, and copy writer"
+    },
+    {
+      "id": "mod-manifest",
+      "category": "Archives & Packaging",
+      "title": "Mod Manifest and Load-Order Manager",
+      "status": "working",
+      "operations": [
+        "inspect manifest",
+        "preserve CAK order",
+        "preserve PCK order",
+        "write validated manifest",
+        "refuse multiple enabled CAK providers for the same Sdb/*.sdb path",
+        "refuse enabled CAKs that cannot be scanned for SDB content"
+      ],
+      "formats": [
+        "manifest.json"
+      ],
+      "route": "mod-workshop.html",
+      "button": "Open Mod Workshop",
+      "outputPaths": [
+        "Builds/mods/manifest.json"
+      ],
+      "evidence": [
+        "umbrella-app/electron/services/mod-manifest-manager.js",
+        "umbrella-app/electron/services/cak-collision-service.js"
+      ],
+      "engine": "Aurora mod manifest reader/writer with CAK and PCK order checks plus fail-closed shared SDB provider validation; applies only to manifest-aware loading"
+    },
+    {
+      "id": "folder-audit",
+      "category": "Validation & Preview",
+      "title": "ModsGoHere Folder Audit and File Comparison",
+      "status": "working",
+      "operations": [
+        "inventory",
+        "compare folders",
+        "hash changes",
+        "inspect DDS headers",
+        "flag unexpected paths"
+      ],
+      "formats": [
+        "folders",
+        "all supported payloads"
+      ],
+      "route": "mod-file-inspector.html",
+      "button": "Open Inspector",
+      "outputPaths": [
+        "Reports/**"
+      ],
+      "evidence": [
+        "umbrella-app/electron/main.js",
+        "umbrella-app/app/mod-file-inspector.html"
+      ],
+      "engine": "Read-only Aurora file, hash, DDS-header, and path inspection"
+    },
+    {
+      "id": "character-preview",
+      "category": "Validation & Preview",
+      "title": "Character Model and Texture Preview",
+      "status": "working",
+      "operations": [
+        "preview OBJ",
+        "preview textures",
+        "compare appearance",
+        "capture screenshot"
+      ],
+      "formats": [
+        ".obj",
+        ".png",
+        ".jpg",
+        ".dds"
+      ],
+      "route": "character-viewer.html",
+      "button": "Open Character Viewer",
+      "outputPaths": [
+        "Reports/Screenshots/**"
+      ],
+      "evidence": [
+        "umbrella-app/app/character-viewer.html",
+        "umbrella-app/app/assets/js/character-viewer.js"
+      ],
+      "engine": "Aurora OBJ, PNG, JPG, and DDS preview readers"
+    },
+    {
+      "id": "jsfb-editor",
+      "category": "Advanced Data Editors",
+      "title": "Universal JSFB Inspector",
+      "status": "working",
+      "operations": [
+        "open any .jsfb",
+        "detect identifier and schema",
+        "classify every native table into its section and name the single editor system that owns it",
+        "walk tables, vectors, and fields",
+        "export structure JSON",
+        "route writer-backed tables to dedicated editors",
+        "edit scalar fields with same-width writes into a verified copy",
+        "list every addressable table offset and field id the decoder can reach",
+        "duplicate a record into a separate copy for tables with a tested structural writer"
+      ],
+      "formats": [
+        ".jsfb"
+      ],
+      "route": "jsfb-editor.html",
+      "button": "Open JSFB Editor",
+      "outputPaths": [
+        "Reports/*.json"
+      ],
+      "evidence": [
+        "umbrella-app/electron/services/jsfb-editor-service.js"
+      ],
+      "engine": "Aurora JSFB header, vtable, table, vector, and field readers"
+    },
+    {
+      "id": "roster-editors",
+      "category": "Roster & Profiles",
+      "title": "Roster and Registration Editors",
+      "status": "working",
+      "operations": [
+        "append character mapping",
+        "append profile table/pro rows",
+        "append team rows",
+        "append face-texture rows",
+        "load, edit and transfer native typed moveset graphs",
+        "preview and save linked Default-data entrance/victory/GFX profile JSON with four verified backups",
+        "append CAM move rows",
+        "delete a wrestler registration with typed confirmation and exact-ID guards"
+      ],
+      "formats": [
+        ".jsfb",
+        ".sdb"
+      ],
+      "route": "roster-editors.html",
+      "button": "Open Roster Editors",
+      "outputPaths": [
+        "ModsGoHere/Arena/ArenaData.jsfb",
+        "ModsGoHere/Characters/**",
+        "ModsGoHere/Roster/**",
+        "ModsGoHere/Entrances/EntranceListData.jsfb",
+        "ModsGoHere/Entrances/VictoryListData.jsfb",
+        "ModsGoHere/Movies/MovieDataTable.jsfb",
+        "ModsGoHere/Stable/**",
+        "ModsGoHere/MoveData/**",
+        "ModsGoHere/Sdb/ENG.sdb"
+      ],
+      "evidence": [
+        "umbrella-app/electron/services/roster-editor-service.js",
+        "animation/tools/append_2k26_arena_entry.js",
+        "animation/tools/append_2k26_sdb_string.js"
+      ],
+      "engine": "Aurora preserved-graph JSFB appenders and 2K26 ENG.sdb name writer with backups and before/after proof"
+    },
+    {
+      "id": "clips-editor",
+      "category": "Entrances & Animation",
+      "title": "CLIPS Inspector and Record Editor",
+      "status": "working",
+      "operations": [
+        "list CLIPS records",
+        "search record and bone uint64 IDs",
+        "inspect decoded raw channel samples for one selected frame",
+        "export one record",
+        "replace a matching record into a separate copy",
+        "select an inclusive source frame range and create a sliced copy",
+        "export a selected range as a one-record Aurora .clips slice",
+        "splice an ordered batch of matching slices before a chosen frame in a new container copy",
+        "retime one selected record to a new frame count using Aurora's linear resampler",
+        "verify the selected record changed and all other records stayed byte-identical",
+        "prove non-target records remain byte-identical"
+      ],
+      "formats": [
+        ".clips",
+        ".clip"
+      ],
+      "route": "clips-editor.html",
+      "button": "Open CLIPS Editor",
+      "outputPaths": [
+        "WorkingFiles/CLIPS/**",
+        "ModsGoHere/Animation/**/*.clips"
+      ],
+      "evidence": [
+        "umbrella-app/electron/services/clips-editor-service.js",
+        "umbrella-app/electron/services/clips-editor-service.test.js",
+        "animation/tools/clips-tool.js",
+        "animation/tools/clips-layout.js",
+        "animation/tools/clips-codec/retime-clips-records.test.js"
+      ],
+      "engine": "Aurora CLIPS reader and measured Group90 decoder expose the selected frame's six raw samples per track plus raw extra-channel samples and descriptor metadata. Focused tests verify sample counts, source preservation, selected record identity, and frame bounds. This does not assign bone/shape-key names or channel semantics. Separate-copy slice exporter/batch splicer and inclusive-range linear retimer are also verified; slice carrier is Aurora .clips, The Furnace .cspc. Actor preview, semantic editing, and game acceptance remain open"
+    },
+    {
+      "id": "custom-animation",
+      "category": "Entrances & Animation",
+      "title": "Custom Animation and Clips Pipeline",
+      "status": "working",
+      "operations": [
+        "decode supported source motion",
+        "build imported clips",
+        "retime clips records",
+        "append 2K26 CDEF/CSA/victory entries",
+        "assemble cutscene packages"
+      ],
+      "formats": [
+        ".clips",
+        ".adefs",
+        ".jsfb",
+        ".cak"
+      ],
+      "route": "animation-converter.html",
+      "button": "Open Animation Converter",
+      "outputPaths": [
+        "ModsGoHere/Animation/**",
+        "ModsGoHere/Cutscene/**"
+      ],
+      "evidence": [
+        "animation/tools/clips-codec/build-imported-clips.js",
+        "animation/tools/clips-codec/retime-clips-records.js",
+        "animation/tools/append_2k26_cdef_entry.js"
+      ],
+      "engine": "Aurora CLIPS/ADEFS codecs and 2K26 CDEF/CSA/victory appenders"
+    },
+    {
+      "id": "pyro-lighting",
+      "category": "Audio & Presentation",
+      "title": "Custom Pyro Effects",
+      "status": "experimental",
+      "operations": [
+        "open a character pyro slot list (Particle/Superstar/*.jsfb)",
+        "read every slot and name its .pkfx effect through the 594-effect catalogue",
+        "search the catalogue by effect name",
+        "queue a replacement effect for one or more slots",
+        "write a same-size copy with only the chosen references changed and verify it by reading it back",
+        "save the change report as JSON"
+      ],
+      "formats": [
+        ".jsfb",
+        ".pkfx references"
+      ],
+      "route": "pyro-effects.html",
+      "button": "Open Pyro Editor",
+      "outputPaths": [
+        "chosen output folder/<same file name>.jsfb"
+      ],
+      "evidence": [
+        "umbrella-app/electron/services/pyro-service.js",
+        "umbrella-app/app/data/pyro-effects.json",
+        "umbrella-app/electron/services/pyro-service.test.js"
+      ],
+      "engine": "Aurora character-slot reader, FNV-1a 64 effect catalogue, and in-place same-size reference writer with byte-diff verification",
+      "limits": "Aurora does not add or remove slots and does not write entrance timelines (LightShow / ADefs particle commands are a different registry). Which slot plays when is engine logic: the copy is structurally verified, but in-game playback is not claimed."
+    },
+    {
+      "id": "wge-save-browser",
+      "category": "Roster & Profiles",
+      "title": "WGE/TCAW Container Browser and JSON Member Save As",
+      "status": "working",
+      "operations": [
+        "inspect supported TCAW-shaped container headers",
+        "decrypt and list CINT members with the user-provided key",
+        "decode readable JSON members",
+        "edit readable JSON member bodies",
+        "preserve unedited binary members",
+        "compress, encrypt, reopen, and verify a new copy",
+        "refuse overwriting the source or an existing output"
+      ],
+      "formats": [
+        "WGE/TCAW-shaped container (Steam Cloud compatibility unverified)"
+      ],
+      "route": "save-browser.html",
+      "button": "Open Container Browser",
+      "outputPaths": [
+        "user-selected Save-As copy"
+      ],
+      "evidence": [
+        "animation/tools/aurora-formats/gamesave.js",
+        "umbrella-app/electron/services/gamesave-service.js",
+        "umbrella-app/electron/services/gamesave-service.test.js",
+        "umbrella-app/app/save-browser.html",
+        "umbrella-app/app/assets/js/save-browser.js"
+      ],
+      "engine": "Aurora generic JSON member editor for the supported TCAW-shaped container only; synthetic round-trip evidence, no verified Steam Cloud compatibility, no typed profile semantics, and no game acceptance"
+    },
+    {
+      "id": "prompt-builders",
+      "category": "Prompt Builders",
+      "title": "Prompt Builders (13 creative studios)",
+      "status": "working",
+      "operations": [
+        "build character, attire, mask, belt, arena and faction prompt packs",
+        "choose the creative tool that will carry out the work",
+        "export the finished instructions as a file"
+      ],
+      "formats": [],
+      "route": "creative-studios.html",
+      "button": "Open Prompt Builders",
+      "outputPaths": [
+        "Prompt exports (folder you choose)"
+      ],
+      "evidence": [
+        "umbrella-app/app/creative-studios.html",
+        "umbrella-app/app/app-manifest.json"
+      ],
+      "engine": "Aurora creative studio pages and prompt builders"
+    },
+    {
+      "id": "movie-gfx",
+      "category": "Audio & Presentation",
+      "title": "Character GFX Manager (Titantron, Barricade, Media)",
+      "status": "working",
+      "operations": [
+        "inspect the five prepared-media registrations",
+        "save shared MovieDataTable and SDB GFX changes into the mods folder"
+      ],
+      "formats": [
+        ".jsfb",
+        ".sdb"
+      ],
+      "route": "gfx-manager.html",
+      "button": "Open GFX Manager",
+      "outputPaths": [
+        "ModsGoHere/**"
+      ],
+      "evidence": [
+        "umbrella-app/electron/services/movie-gfx-service.js",
+        "umbrella-app/app/assets/js/gfx-manager-page.js"
+      ],
+      "engine": "Aurora MovieDataTable reader plus SDB GFX registration workflow"
+    },
+    {
+      "id": "mask-studio",
+      "category": "Prompt Builders",
+      "title": "Luchador Mask Studio",
+      "status": "working",
+      "operations": [
+        "build the colour, mask and normal maps a mask texture set needs",
+        "follow the mask art stages from idea to finished texture set"
+      ],
+      "formats": [
+        ".png"
+      ],
+      "route": "luchador-mask-generator.html",
+      "button": "Open Mask Studio",
+      "outputPaths": [
+        "ModsGoHere/Character/**"
+      ],
+      "evidence": [
+        "umbrella-app/app/luchador-mask-generator.html"
+      ],
+      "engine": "Aurora mask art pipeline pages"
+    },
+    {
+      "id": "pac19-explorer",
+      "category": "Archives & Packaging",
+      "title": "WWE 2K19 PAC Explorer and Rebuilder",
+      "status": "working",
+      "operations": [
+        "read HSPC, SHDC, EPAC, EPK8 and PACH containers",
+        "extract selected entries to a separate folder",
+        "build a separate PAC with one supported replacement",
+        "use the Oodle library from the installed game when an entry needs it"
+      ],
+      "formats": [
+        ".pac",
+        ".pach"
+      ],
+      "route": "pac19-explorer.html",
+      "button": "Open PAC Explorer",
+      "outputPaths": [
+        "Separate output folder you choose"
+      ],
+      "evidence": [
+        "umbrella-app/electron/main.js",
+        "umbrella-app/app/assets/js/pac19-explorer.js"
+      ],
+      "engine": "Aurora PAC container reader and single-replacement rebuilder"
+    },
+    {
+      "id": "cak20-explorer",
+      "category": "Archives & Packaging",
+      "title": "WWE 2K20 CAK Workbench",
+      "status": "working",
+      "operations": [
+        "decode bakedfile CAK catalogs",
+        "extract verified file families to a separate folder",
+        "never modify the original archive"
+      ],
+      "formats": [
+        ".cak"
+      ],
+      "route": "cak20-explorer.html",
+      "button": "Open 2K20 Workbench",
+      "outputPaths": [
+        "Separate extraction folder you choose"
+      ],
+      "evidence": [
+        "umbrella-app/electron/cak20-reader.js",
+        "umbrella-app/app/assets/js/cak20-explorer.js"
+      ],
+      "engine": "Aurora 2K20 CAK catalog reader"
+    },
+    {
+      "id": "belt-studio",
+      "category": "Prompt Builders",
+      "title": "Championship Belt Studio",
+      "status": "working",
+      "operations": [
+        "plan main plates, side plates, strap textures, gems and engraving",
+        "choose metal styles and produce a build prompt for the art tool you use"
+      ],
+      "formats": [],
+      "route": "championship-belt-studio.html",
+      "button": "Open Belt Studio",
+      "outputPaths": [
+        "Prompt exports (folder you choose)"
+      ],
+      "evidence": [
+        "umbrella-app/app/championship-belt-studio.html"
+      ],
+      "engine": "Aurora prompt builder"
+    },
+    {
+      "id": "faction-builder",
+      "category": "Prompt Builders",
+      "title": "Faction Pack Builder",
+      "status": "working",
+      "operations": [
+        "build a shared faction identity with distinct member treatments",
+        "export the plan as instructions for the art tool you use"
+      ],
+      "formats": [],
+      "route": "faction-pack-builder.html",
+      "button": "Open Faction Builder",
+      "outputPaths": [
+        "Prompt exports (folder you choose)"
+      ],
+      "evidence": [
+        "umbrella-app/app/faction-pack-builder.html"
+      ],
+      "engine": "Aurora prompt builder"
+    },
+    {
+      "id": "arena-branding",
+      "category": "Prompt Builders",
+      "title": "Arena and Ring Branding Studio",
+      "status": "working",
+      "operations": [
+        "plan an arena identity across ring, ringside, stage, screens and barricades",
+        "keep every visible surface consistent and export the instructions"
+      ],
+      "formats": [],
+      "route": "arena-ring-branding-studio.html",
+      "button": "Open Arena Studio",
+      "outputPaths": [
+        "Prompt exports (folder you choose)"
+      ],
+      "evidence": [
+        "umbrella-app/app/arena-ring-branding-studio.html"
+      ],
+      "engine": "Aurora prompt builder"
+    },
+    {
+      "id": "adefs-editor",
+      "category": "Entrances & Animation",
+      "title": "ADEFS Graph Editor",
+      "status": "working",
+      "operations": [
+        "open an ADEFS container and report its codec, definitions, states, clips and events",
+        "export the parsed report as JSON",
+        "write a copy with a renamed definition identity",
+        "write a copy with a rescaled end frame and matching triggers"
+      ],
+      "formats": [
+        ".adefs"
+      ],
+      "route": "adefs-editor.html",
+      "button": "Open ADefs Editor",
+      "outputPaths": [
+        "Separate .adefs or .json copy you choose"
+      ],
+      "evidence": [
+        "animation/tools/adefs-file.js",
+        "animation/tools/adefs-container.js",
+        "umbrella-app/app/assets/js/adefs-editor.js"
+      ],
+      "engine": "Aurora ADefs container codec, identity writer and frame rescaler"
+    },
+    {
+      "id": "cutscene-editor",
+      "category": "Entrances & Animation",
+      "title": "Cutscene Registry Editor",
+      "status": "working",
+      "operations": [
+        "read the cutscene registry and its cast and fallback list tables",
+        "inspect every field on a selected registry, cast or fallback row",
+        "write a verified same-width field copy with the source untouched",
+        "append a registry row through the existing clips-codec appender",
+        "duplicate a cast or fallback row into a separate copy"
+      ],
+      "formats": [
+        ".jsfb",
+        ".sdb"
+      ],
+      "route": "cutscene-editor.html",
+      "button": "Open Cutscene Editor",
+      "outputPaths": [
+        "New JSFB copy you choose"
+      ],
+      "evidence": [
+        "umbrella-app/electron/services/cutscene-service.js",
+        "animation/tools/cutscene-catalogue.js",
+        "animation/tools/clips-codec/append-cutscene-entry.js"
+      ],
+      "engine": "Aurora clips-codec registry appender, JSFB field/duplicate writers and the ENG.sdb dual-codec reader"
+    },
+    {
+      "id": "match-type-editor",
+      "category": "Match & Rules",
+      "title": "Match Type and Options Editor",
+      "status": "experimental",
+      "operations": [
+        "read all 156 parallel match-type rows from GameTypeData, TagRuleData and MatchCreatorTables",
+        "resolve each composition and rule name through ENG.sdb with the documented dual-codec reader",
+        "inspect every option field on all three tables for a selected match type",
+        "export the full match-type catalogue as a JSON report"
+      ],
+      "formats": [
+        ".jsfb",
+        ".sdb"
+      ],
+      "route": "match-type-editor.html",
+      "button": "Open Match Type Editor",
+      "outputPaths": [
+        "Reports/*.json"
+      ],
+      "evidence": [
+        "umbrella-app/electron/services/match-type-service.js",
+        "animation/tools/match-type-catalogue.js"
+      ],
+      "engine": "Aurora JSFB vector reader plus the ENG.sdb dual-codec reader (2K26 offset-keyed and legacy rolling-XOR)",
+      "limits": "Reads all 156 parallel rows; verified same-width field copy; append path via append-2k26-matchtype-entry.js; offline structural verification only; in-game acceptance is not claimed."
+    },
+    {
+      "id": "team-editor",
+      "category": "Roster & Profiles",
+      "title": "Team and Stable Editor",
+      "status": "working",
+      "operations": [
+        "list teams and their member character ids",
+        "clone a team under a new id into a separate copy",
+        "add or remove a team member into a separate copy",
+        "re-read the output to confirm every other team is unchanged",
+        "rename a team by pointing its ENG.sdb name ids at an existing name (no new strings invented)",
+        "delete a team by compacting the top-level table slot; the removed row bytes stay unreferenced"
+      ],
+      "formats": [
+        ".jsfb"
+      ],
+      "route": "team-editor.html",
+      "button": "Open Team Editor",
+      "outputPaths": [
+        "Separate Stable/TeamsTable.jsfb copy you choose"
+      ],
+      "evidence": [
+        "umbrella-app/electron/services/team-editor-service.js",
+        "umbrella-app/app/assets/js/team-editor.js"
+      ],
+      "engine": "Aurora TeamsTable reader and structural clone/member writer"
+    }
+  ],
+  "parityRoadmap": [
+    {
+      "id": "wge-typed-profiles",
+      "category": "Roster & Profiles",
+      "title": "Typed WGE CAW, attire, moveset, entrance/victory, team, and Universe profiles",
+      "status": "planned",
+      "engine": "Generic JSON-member Save As exists; schema-aware profile mapping, import/export, and game acceptance are not implemented",
+      "route": "save-browser.html",
+      "button": "Open Container Browser (raw JSON only)",
+      "operations": [
+        "identify and validate profile schemas",
+        "edit supported profile fields safely",
+        "transfer supported profiles between save and Default data",
+        "verify profile behavior in game"
+      ],
+      "formats": [
+        "WGE / TCAW save",
+        ".jsfb"
+      ]
+    },
+    {
+      "id": "wrestler-slot",
+      "category": "Roster & Profiles",
+      "title": "Wrestler and attire slot editor",
+      "status": "experimental",
+      "engine": "Roster & Registration Editors UI with CharacterMapping/profile JSFB append and selected-row remap writers, expected-row and duplicate-ID checks, backups, prepared-profile row cloning with entrance/victory links, and explicit entrance/victory template selection during slot creation; coordinated character-package replacement, readable naming, and game acceptance remain incomplete",
+      "route": "roster-editors.html#wrestler",
+      "button": "Open Wrestler Slot Editor",
+      "operations": [
+        "append character mapping",
+        "remap a selected CharacterMapping row with stale-row and duplicate-ID protection",
+        "append profile table rows",
+        "append profile-pro rows",
+        "choose and validate entrance/victory template IDs",
+        "record the editor result in an active Studio project"
+      ],
+      "formats": [
+        ".jsfb"
+      ]
+    },
+    {
+      "id": "attire-inventory",
+      "category": "Roster & Profiles",
+      "title": "Attire Inventory",
+      "status": "experimental",
+      "engine": "Aurora reads measured CostumesTable fields and provides prepared/native attire planning, collision-checked Costume and CharacterMapping writers, shared-SDB/profile preparation, rollback, and Roster & Registration Editor save paths. Render/default-render semantics, automatic asset authoring, complete dependency coverage, current-game acceptance, and coordinated reference-output comparison remain unresolved.",
+      "route": "roster-editors.html#attires",
+      "button": "Open Roster & Registration Editors",
+      "operations": [
+        "list CostumesTable rows by wrestler ID",
+        "show the measured link ID and optional attire number",
+        "show unknown fields without assigning an unverified meaning",
+        "check/register prepared or native attire assets through the supported editor route"
+      ],
+      "formats": [
+        ".jsfb"
+      ],
+      "evidence": [
+        "umbrella-app/electron/services/roster-editor-service.js",
+        "umbrella-app/electron/services/roster-editor-service.test.js"
+      ]
+    },
+    {
+      "id": "default-data",
+      "category": "Roster & Profiles",
+      "title": "Character attributes, AI tendencies, and profile-row tools",
+      "status": "experimental",
+      "engine": "Aurora profile attribute editor: 24 mapped attributes, 26 AI tendencies, four present hit-point ratios, six signed personality traits, named attribute JSON import/export and recovered reference OVR; shared-storage isolation, stale-hash refusal and verified backups. Experimental Default-data entrance/victory/GFX JSON transfer is available in the linked profile editor. Full profile/live-save transfer, paybacks/commentary and current-game/reference-output acceptance remain incomplete",
+      "route": "roster-editors.html#details",
+      "button": "Open Character Details Editor",
+      "operations": [
+        "load and edit mapped Default-profile attributes and AI tendencies",
+        "edit present hit-point ratios and signed personality scales",
+        "preview named attribute JSON in the form and export unsaved mapped values without writing the project",
+        "calculate reference OVR from 24 attributes using the recovered editor coefficients and thresholds",
+        "preserve unmapped AI and trailing bytes",
+        "verify backup and refuse stale attribute saves",
+        "append profile table rows",
+        "append profile-pro rows"
+      ],
+      "formats": [
+        ".jsfb"
+      ]
+    },
+    {
+      "id": "entrance-victory",
+      "category": "Entrances & Animation",
+      "title": "Entrance and victory assignment/template editor",
+      "status": "experimental",
+      "engine": "Experimental Default-data JSON transfer coordinates entrance, victory, Superstar GFX and present character-profile template links with four-file stale checks, verified backups and recoverable save. Copied-v116 service and production-page/preload/service Electron checks preserve other templates and the external source. Profile fields 44/46 must already exist. Full reference output comparison, live saves, production main dialogs, actual installer and game acceptance remain unverified; advanced profiles remain incomplete. Entry Studio separately provides entrance-template search/edit.",
+      "route": "roster-editors.html#entvic",
+      "button": "Open Entrance/Victory Transfer",
+      "operations": [
+        "search, load, and edit supported entrance template fields",
+        "load, edit, import and export mapped Default-data entrance/victory JSON with nested GFX media IDs",
+        "check all four linked outputs before saving",
+        "update or append entrance, victory and Superstar GFX templates while preserving other graphs",
+        "assign present profile entrance/victory links at wire fields 44/46",
+        "save linked files with verified backups, stale-snapshot refusal and recoverable transaction"
+      ],
+      "formats": [
+        ".jsfb",
+        ".json"
+      ]
+    },
+    {
+      "id": "team-stable",
+      "category": "Roster & Profiles",
+      "title": "Team and stable editor",
+      "status": "experimental",
+      "engine": "Aurora Roster & Registration Editors exposes a team/stable clone route backed by the TeamsTable JSFB writer, with collision checks, backup/reopen verification, and active Studio project result recording; member/detail semantics, typed live-save transfer, and game acceptance remain incomplete",
+      "route": "roster-editors.html#teams",
+      "button": "Open Team Editor",
+      "operations": [
+        "append team row",
+        "append team detail record",
+        "record the team-editor result in an active Studio project"
+      ],
+      "formats": [
+        ".jsfb"
+      ]
+    },
+    {
+      "id": "render-nameplate",
+      "category": "Textures & Images",
+      "title": "Render, portrait, and nameplate registration editor",
+      "status": "experimental",
+      "engine": "Aurora Roster & Registration Editors exposes a render/face row clone route backed by the face-texture JSFB writer, with collision checks, backups/reopen verification, and active Studio project result recording; nameplate semantics, asset authoring, typed live-save transfer, and game acceptance remain incomplete",
+      "route": "roster-editors.html#renders",
+      "button": "Open Render/Face Editor",
+      "operations": [
+        "append face-texture registration row",
+        "record the render/face editor result in an active Studio project"
+      ],
+      "formats": [
+        ".jsfb"
+      ]
+    },
+    {
+      "id": "arena-show",
+      "category": "Arenas, Props & Belts",
+      "title": "Arena and show-data editor",
+      "status": "experimental",
+      "engine": "ArenaData slot and English ENG.sdb name writer in Roster & Registration Editors; arena models, show graphics, stage, thumbnail, commentary, and behavior authoring remain incomplete.",
+      "route": "roster-editors.html#arenas",
+      "button": "Open Arena Slot Editor",
+      "operations": [
+        "list numeric ArenaData IDs",
+        "create a new arena ID and English display name",
+        "rename an existing arena with a new English display name",
+        "link the ArenaData name field to the appended SDB record",
+        "automatically allocate and report the new unsigned SDB name ID",
+        "preserve backups and emit before/after hashes"
+      ],
+      "formats": [
+        "ArenaData.jsfb",
+        "ENG.sdb"
+      ]
+    },
+    {
+      "id": "prop-map",
+      "category": "Arenas, Props & Belts",
+      "title": "Arena prop registration and placement editor",
+      "status": "experimental",
+      "engine": "PropsPositions JSFB appender links a numeric match ID to a PropsSet filename hash; separate-copy editor workflow; numeric match meanings and runtime use are not established.",
+      "route": "props-match-editor.html",
+      "button": "Open Arena Props Match Link",
+      "operations": [
+        "inspect five PropsPositions vectors and numeric match-to-PropsSet rows",
+        "select and validate a Prop-identified PropsSet JSFB",
+        "compute the observed lowercase FNV-1a64 hash for Environment/PropsSet/<filename>",
+        "append a match-to-PropsSet row while preserving existing rows",
+        "save a separate PropsPositions copy and reopen it for verification"
+      ],
+      "formats": [
+        "PropsPositions.jsfb",
+        "PropsSet_*.jsfb"
+      ]
+    },
+    {
+      "id": "belt-slot",
+      "category": "Arenas, Props & Belts",
+      "title": "Championship belt slot editor",
+      "status": "planned"
+    },
+    {
+      "id": "movie-gfx",
+      "category": "Audio & Presentation",
+      "title": "Entrance movie and GFX registration editor",
+      "status": "experimental",
+      "engine": "Aurora Movie GFX writer preserves unrelated MovieDataTable rows, adds only selected categories with positive media IDs, inherits unset row fields from compatible seed records, accepts decimal or 0x-prefixed uint64 BK2 hashes, optionally upserts a Superstar GFX template, and writes the shared ModsGoHere/Sdb/ENG.sdb name",
+      "route": "gfx-manager.html",
+      "button": "Open GFX Manager",
+      "operations": [
+        "Add any selected subset of prepared Titantron, banner, apron, stage, and barricade registrations for one character; blank or zero media IDs skip a category",
+        "Enter an optional BK2 hash as decimal or 0x-prefixed hexadecimal; a blank hash is stored as zero",
+        "Add the readable menu name to the shared English SDB",
+        "Auto-assign media IDs using the traced allocation rule",
+        "Optionally create or update the wrestler's Superstar GFX template"
+      ],
+      "formats": [
+        ".jsfb",
+        ".sdb"
+      ]
+    },
+    {
+      "id": "crowd-signs",
+      "category": "Audio & Presentation",
+      "title": "Crowd-sign registration editor",
+      "status": "planned"
+    },
+    {
+      "id": "moveset",
+      "category": "Moves & Gameplay",
+      "title": "Native moveset editor",
+      "status": "experimental",
+      "engine": "Aurora typed 2K26 moveset graph reader/writer and roster editor service with mapped named move/AI/sequence JSON exchange. Reference exporter/parser unknown-slot naming differences are handled explicitly. Offline service and Electron checks preserve other wrestlers and graph-only target data; actual reference output comparison, live-save transfer and game acceptance remain open.",
+      "route": "roster-editors.html#movesets",
+      "button": "Open Moveset Editor",
+      "operations": [
+        "load and edit native move IDs and typed extra data",
+        "import/export Aurora moveset graph JSON",
+        "import/export 401 named slots, 314 move-AI entries, 48 combo-AI entries and 10 AI sequences",
+        "save to a selected existing wrestler with verified backup and stale-file protection"
+      ],
+      "formats": [
+        ".jsfb",
+        ".json"
+      ]
+    },
+    {
+      "id": "move-data",
+      "category": "Moves & Gameplay",
+      "title": "Move-data and custom-move editor",
+      "status": "experimental",
+      "engine": "Aurora CAMMoveData JSFB writer (Advanced Writer) with the Roster & Registration CAM Move Data section; semantic custom-move authoring is not yet claimed",
+      "route": "roster-editors.html#movedata",
+      "button": "Open Move Data Editor",
+      "operations": [
+        "clone a CAM move record with its measured shape"
+      ],
+      "formats": [
+        ".jsfb"
+      ]
+    },
+    {
+      "id": "match-types",
+      "category": "Moves & Gameplay",
+      "title": "Match-type and rule editor",
+      "status": "experimental",
+      "engine": "Aurora match-type catalogue with verified same-width field copies and an append path through append-2k26-matchtype-entry.js",
+      "route": "match-type-editor.html",
+      "button": "Open Match Type Editor",
+      "operations": [
+        "read all 156 parallel match-type rows with composition and rule names",
+        "inspect every option field on the three tables",
+        "write a verified same-width field copy",
+        "append a new match type with its composition and rule names"
+      ],
+      "formats": [
+        ".jsfb",
+        ".sdb"
+      ],
+      "limits": "Reads all 156 parallel match-type rows; verified same-width field copy; append path via append-2k26-matchtype-entry.js; offline structural verification only; in-game acceptance is not claimed. The editor page has not been exercised in the running app."
+    },
+    {
+      "id": "model-material",
+      "category": "Models & Materials",
+      "title": "Model, material, shader, and texture-link editor",
+      "status": "planned"
+    }
+  ],
+  "modsGoHere": {
+    "payloadRoot": "ModsGoHere",
+    "supportFolders": [
+      "Builds",
+      "Backup"
+    ],
+    "directories": [],
+    "requiredBaseFiles": [
+      "Arena/ArenaData.jsfb",
+      "Audio/Generated/BnkPckData.jsfb",
+      "Audio/MusicList.jsfb",
+      "Audio/RingAnnouncer.jsfb",
+      "Characters/CharacterMapping.jsfb",
+      "Characters/CostumesTable.jsfb",
+      "Cutscene/CdefDatabase.jsfb",
+      "Cutscene/CsaDatabase.jsfb",
+      "Cutscene/CutsceneNoRegistry.jsfb",
+      "Cutscene/ListData/CutsceneCastData.jsfb",
+      "Cutscene/ListData/CutsceneFallbackData.jsfb",
+      "Cutscene/ListData/StableEntranceListData.jsfb",
+      "Entrances/EntranceListData.jsfb",
+      "Entrances/VictoryListData.jsfb",
+      "MSC/Global/Soundtracks.jsfb",
+      "MatchCreator/MatchCreatorTables.jsfb",
+      "MoveData/CAMMoveData.jsfb",
+      "Movies/MovieDataTable.jsfb",
+      "Roster/CharMoveSetDataTable.jsfb",
+      "Roster/CharProfileTable.jsfb",
+      "Roster/LocationsData.jsfb",
+      "Roster/RefereeSelect.jsfb",
+      "Rules/GameTypeData.jsfb",
+      "Rules/TagRuleData.jsfb",
+      "Sdb/ENG.sdb",
+      "SharedGameplay/MatchTypeData.jsfb",
+      "Stable/StableAnnounceStrings.jsfb",
+      "Stable/TeamsTable.jsfb"
+    ],
+    "starterFiles": [
+      "project.json",
+      "README.txt"
+    ],
+    "requiredBaseFolders": [
+      "Particle/Superstar"
+    ]
+  }
+}

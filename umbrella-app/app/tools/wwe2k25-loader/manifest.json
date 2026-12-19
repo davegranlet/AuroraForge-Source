@@ -1,0 +1,22 @@
+{
+  "schema": "aurora-forge-app-loader-bundle-v1",
+  "product": "wwe2k25-loader",
+  "loaderVersion": "1.1",
+  "files": [
+    {
+      "relativePath": "dinput8.dll",
+      "sha256": "8DB434FED50A454D98693982C65A4B017994E744BCAE0F76DEEE32524DD94187",
+      "size": 1611264
+    },
+    {
+      "relativePath": "plugins/AuroraForge.CAKModLoader.ftrib",
+      "sha256": "8DF85F88EF117CAE07D9BA3788AB255C5986E3E460F905EDAB7C5972918E3E33",
+      "size": 1615872
+    },
+    {
+      "relativePath": "plugins/AuroraForge.CustomMusicLoader.ftrib",
+      "sha256": "5498E046B22DC4392E55D5382174B1AE94ADA4724B93DF70ECF33546163FB2FD",
+      "size": 1568256
+    }
+  ]
+}

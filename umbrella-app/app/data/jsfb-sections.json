@@ -1,0 +1,740 @@
+{
+  "schemaVersion": "auroraforge-jsfb-sections/v1",
+  "game": "WWE 2K26",
+  "tableCount": 61,
+  "sources": [
+    "61-table editor scope (this map is canonical; the legacy root sorted_jsfb_list.json is retired as a test dependency)",
+    "research/WWE-2K26-JSFB-INVENTORY.md (identifiers, sizes, stated purpose)",
+    "docs/private/aug26/JSFB-WRITE-COVERAGE.md (writer status, 2026-11-11)",
+    "docs/private/aug26/waves-fog-complete-handoff/02-game-system-map/PARTICLE-SYSTEM.md (particle catalogue)",
+    "docs/private/aug26/waves-fog-complete-handoff/02-game-system-map/SYSTEM-MAP.md (props, CreateShow, cutscene chains)",
+    "docs/private/aug26/CURRENT-STATE.md (props, crowd signs, cutscene ListData entries)",
+    "measured identifiers: umbrella-app/app/skeletons/14000-base/BakeMe and 2K26 reference copies under animation/workflows (read-only)"
+  ],
+  "sections": [
+    {
+      "id": "entrances",
+      "title": "Entrances and victories",
+      "purpose": "Registry rows that populate the Create-an-Entrance and victory pickers, including name strings and motion fields.",
+      "coverage": "structural",
+      "gap": "None proven for the registry rows themselves. Animation content, cutscene registration and SDB names are handled by the same Entry Studio flow.",
+      "editor": {
+        "id": "entry-studio",
+        "title": "Entrance Entry Studio",
+        "route": "entry-studio.html"
+      }
+    },
+    {
+      "id": "cutscenes",
+      "title": "Cutscenes",
+      "purpose": "Cutscene registration rows plus the cast and fallback list data the cutscene picker reads.",
+      "coverage": "structural",
+      "gap": "Read, verified same-width field copy, registry append (clips-codec) and cast/fallback row duplication are provided by the Cutscene Editor. No in-game acceptance is claimed.",
+      "editor": {
+        "id": "cutscene-editor",
+        "title": "Cutscene Registry Editor",
+        "route": "cutscene-editor.html"
+      }
+    },
+    {
+      "id": "roster",
+      "title": "Roster and characters",
+      "purpose": "Wrestler identity, profile, attire, location and referee tables.",
+      "coverage": "structural",
+      "gap": "All five tables have a writer inside the Roster and Registration Editors: CharacterMapping and CharProfileTable use dedicated appenders plus duplicate; CostumesTable uses the attire transaction; LocationsData duplicates rows and RefereeSelect duplicates supported rows (sentinel rows without an identity field are refused). No in-game acceptance is claimed.",
+      "editor": {
+        "id": "roster-editors",
+        "title": "Roster and Registration Editors",
+        "route": "roster-editors.html"
+      }
+    },
+    {
+      "id": "movesets",
+      "title": "Movesets and move data",
+      "purpose": "Create-a-Move registration plus the per-character moveset graph.",
+      "coverage": "structural",
+      "gap": "Generic record duplication refuses both shapes by design; the dedicated appenders are the only append path.",
+      "editor": {
+        "id": "roster-editors",
+        "title": "Roster and Registration Editors",
+        "route": "roster-editors.html#movesets"
+      }
+    },
+    {
+      "id": "teams",
+      "title": "Teams and stables",
+      "purpose": "Team/stable registries, stable announcement strings and stable entrance lists.",
+      "coverage": "structural",
+      "gap": "Read, verified same-width field copy and row duplication for StableAnnounceStrings and StableEntranceListData are provided by the Team and Stable Editor, alongside the existing TeamsTable clone/members/rename/delete operations. No in-game acceptance is claimed.",
+      "editor": {
+        "id": "team-editor",
+        "title": "Team and Stable Editor",
+        "route": "team-editor.html"
+      }
+    },
+    {
+      "id": "arenas",
+      "title": "Arenas",
+      "purpose": "Arena registry rows used by the arena picker and environment setup.",
+      "coverage": "structural",
+      "gap": "Record duplication was proven on the real table. There is no dedicated arena-registry editor page yet; the universal JSFB Editor owns it.",
+      "editor": {
+        "id": "jsfb-editor",
+        "title": "Universal JSFB Editor",
+        "route": "jsfb-editor.html"
+      }
+    },
+    {
+      "id": "environment",
+      "title": "Environment and props",
+      "purpose": "Prop placements, per-match prop sets and the global prop asset map.",
+      "coverage": "structural",
+      "gap": "Six non-empty PropsSets duplicate rows, ten empty PropsSets have zero-row vectors (no append applicable), the Casket has a dedicated schema-declared appender, PropsData_AssetMap duplicates 876->877 and PropsPositions is dedicated+duplicate. No in-game acceptance is claimed.",
+      "editor": {
+        "id": "jsfb-editor",
+        "title": "Universal JSFB Editor",
+        "route": "jsfb-editor.html"
+      }
+    },
+    {
+      "id": "shows",
+      "title": "Create-an-Show and crowd signs",
+      "purpose": "Nameplates, designs, menus, music, replay, transitions and crowd-sign registration.",
+      "coverage": "structural",
+      "gap": "Read and verified same-width field copies are available for every CreateShow table; twelve accept the generic duplicate writer and TemplateMenuAssetData has no record vector, so there is no row append to perform. No in-game acceptance is claimed.",
+      "editor": {
+        "id": "jsfb-editor",
+        "title": "Universal JSFB Editor",
+        "route": "jsfb-editor.html"
+      }
+    },
+    {
+      "id": "audio",
+      "title": "Audio and music",
+      "purpose": "Entrance music list, sound-bank package data and menu soundtracks.",
+      "coverage": "structural",
+      "gap": "Read, verified same-width field copies and row duplication for MusicList, BnkPckData and Soundtracks are provided by the Audio Studio; music encoding/PCK/CAK building remains the existing release path. No in-game acceptance is claimed.",
+      "editor": {
+        "id": "audio-studio",
+        "title": "Custom Music Audio Studio",
+        "route": "audio-studio.html"
+      }
+    },
+    {
+      "id": "matches",
+      "title": "Match types and rules",
+      "purpose": "The three parallel match-type tables: composition, rule and per-type option rows.",
+      "coverage": "structural",
+      "gap": "Read, verified same-width field copy and append are all provided by the Match Type and Options Editor across the three parallel tables. No in-game acceptance is claimed for any edited or appended row.",
+      "editor": {
+        "id": "match-type-editor",
+        "title": "Match Type and Options Editor",
+        "route": "match-type-editor.html"
+      }
+    },
+    {
+      "id": "modes",
+      "title": "Modes and shared gameplay",
+      "purpose": "Shared match type data and MyGM mode parameters, separate from the match-type registry.",
+      "coverage": "structural",
+      "gap": "MatchTypeData duplicates 36->37, GMMode/stars has a dedicated 583->584 appender, and GMMode/Params has no root record vector (nested scalar vectors only), so it is read/field-complete. No in-game acceptance is claimed.",
+      "editor": {
+        "id": "jsfb-editor",
+        "title": "Universal JSFB Editor",
+        "route": "jsfb-editor.html"
+      }
+    },
+    {
+      "id": "movies",
+      "title": "Movies and titantrons",
+      "purpose": "Movie/titantron registry rows used by the GFX manager.",
+      "coverage": "structural",
+      "gap": "The Character GFX Manager has a dedicated MovieDataTable GFX row appender plus one ENG.sdb name append, with backup, re-read and rollback tests. In-game playback is not claimed.",
+      "editor": {
+        "id": "movie-gfx",
+        "title": "Character GFX Manager",
+        "route": "gfx-manager.html"
+      }
+    },
+    {
+      "id": "belts",
+      "title": "Championship belts",
+      "purpose": "Belt definitions and the belt asset map.",
+      "coverage": "structural",
+      "gap": "The Universal JSFB Editor reads both belt tables, writes verified same-width field copies and duplicates rows (BeltDataTable 105 -> 106, BeltsData_AssetMap 110 -> 111). Championship Belt Studio remains a prompt builder for belt art, not a table editor. No in-game acceptance is claimed.",
+      "editor": {
+        "id": "jsfb-editor",
+        "title": "Universal JSFB Editor",
+        "route": "jsfb-editor.html"
+      }
+    },
+    {
+      "id": "particles",
+      "title": "Particles, pyro and effects",
+      "purpose": "Gameplay particle catalogue that registers effects (including pyro) and their object entries.",
+      "coverage": "structural",
+      "gap": "The Universal JSFB Editor reads the catalogue, writes verified same-width field copies and duplicates an entry into a new file (152 -> 153 proven). A graphical particle editor and in-game acceptance are not claimed.",
+      "editor": {
+        "id": "jsfb-editor",
+        "title": "Universal JSFB Editor",
+        "route": "jsfb-editor.html"
+      }
+    }
+  ],
+  "tables": [
+    {
+      "path": "Arena/ArenaData.jsfb",
+      "identifier": "Aren",
+      "section": "arenas",
+      "purpose": "Arena registry rows used by the arena picker and environment setup.",
+      "writer": "duplicate",
+      "tool": "animation/tools/jsfb-clone-append.js",
+      "evidence": "research/WWE-2K26-JSFB-INVENTORY.md section 5; JSFB-WRITE-COVERAGE.md (200 to 201)"
+    },
+    {
+      "path": "Audio/Generated/BnkPckData.jsfb",
+      "identifier": "BnkP",
+      "section": "audio",
+      "name": "Sound-bank package data",
+      "purpose": "Sound-bank package data that registers the Wwise bank a music mod loads.",
+      "writer": "duplicate",
+      "tool": "animation/tools/jsfb-clone-append.js",
+      "evidence": "JSFB-WRITE-COVERAGE.md; generic duplicate proven 2026-11-11 (62 to 63 / 15 to 16)"
+    },
+    {
+      "path": "Audio/MusicList.jsfb",
+      "identifier": "Musi",
+      "section": "audio",
+      "purpose": "Entrance music tracks: music ID, title and star name used by the music picker.",
+      "writer": "duplicate",
+      "tool": "animation/tools/jsfb-clone-append.js",
+      "evidence": "research/WWE-2K26-JSFB-INVENTORY.md section 2; JSFB-WRITE-COVERAGE.md (737 to 738)"
+    },
+    {
+      "path": "Belts/_Jtables/BeltDataTable.jsfb",
+      "identifier": "Belt",
+      "section": "belts",
+      "purpose": "Championship belt definitions: belt identity and its referenced assets.",
+      "writer": "duplicate",
+      "tool": "animation/tools/jsfb-clone-append.js",
+      "evidence": "native-fixtures.test.js; v116 112-row file 112->113 (1141 refs), source unchanged"
+    },
+    {
+      "path": "Belts/BeltsData/BeltsData_AssetMap.jsfb",
+      "identifier": "Asse",
+      "section": "belts",
+      "purpose": "Belt asset map from a belt record to its plate, strap and texture assets.",
+      "writer": "duplicate",
+      "tool": "animation/tools/jsfb-clone-append.js",
+      "evidence": "generic duplicate proven 2026-11-11 (105 to 106 / 110 to 111), source unchanged"
+    },
+    {
+      "path": "Characters/CharacterMapping.jsfb",
+      "identifier": "Char",
+      "section": "roster",
+      "purpose": "Character-to-model/asset mapping rows; the wrestler-slot registration table.",
+      "writer": "dedicated+duplicate",
+      "tool": "animation/tools/append-2k26-character-mapping-entry.js",
+      "evidence": "research/WWE-2K26-JSFB-INVENTORY.md section 1; JSFB-WRITE-COVERAGE.md (913 to 914)"
+    },
+    {
+      "path": "Characters/CostumesTable.jsfb",
+      "identifier": "Cost",
+      "section": "roster",
+      "purpose": "Costume/attire rows that link a character to its alternate attires.",
+      "writer": "dedicated",
+      "tool": "umbrella-app/electron/services/roster-editor-service.js (attire transaction)",
+      "evidence": "native-fixtures.test.js; real 1983-row file 1983->1984 via append-2k26-costume-entry.js; attire tests 11/11"
+    },
+    {
+      "path": "CreateShow/CopyrightData.jsfb",
+      "identifier": "StCr",
+      "section": "shows",
+      "purpose": "Create-an-Show copyright and credit records shown on show screens.",
+      "writer": "duplicate",
+      "tool": "animation/tools/jsfb-clone-append.js",
+      "evidence": "generic duplicate proven 2026-11-11 on the CreateShow/CrowdSigns set; source unchanged"
+    },
+    {
+      "path": "CreateShow/EtcDesignData.jsfb",
+      "identifier": "StCr",
+      "section": "shows",
+      "purpose": "Create-an-Show design catalogue entries.",
+      "writer": "duplicate",
+      "tool": "animation/tools/jsfb-clone-append.js",
+      "evidence": "generic duplicate proven 2026-11-11 on the CreateShow/CrowdSigns set; source unchanged"
+    },
+    {
+      "path": "CreateShow/EtcDesignMenuAssetData.jsfb",
+      "identifier": "StCr",
+      "section": "shows",
+      "purpose": "Menu asset references for the Create-an-Show design menu.",
+      "writer": "duplicate",
+      "tool": "animation/tools/jsfb-clone-append.js",
+      "evidence": "generic duplicate proven 2026-11-11 on the CreateShow/CrowdSigns set; source unchanged"
+    },
+    {
+      "path": "CreateShow/MatchupMenuAssetData.jsfb",
+      "identifier": "StCr",
+      "section": "shows",
+      "purpose": "Matchup menu asset references used by show presentation.",
+      "writer": "duplicate",
+      "tool": "animation/tools/jsfb-clone-append.js",
+      "evidence": "generic duplicate proven 2026-11-11 on the CreateShow/CrowdSigns set; source unchanged"
+    },
+    {
+      "path": "CreateShow/MatchUpScreenAsset.jsfb",
+      "identifier": "StCr",
+      "section": "shows",
+      "purpose": "Matchup screen asset graph; a high out-degree hub in the CreateShow set.",
+      "writer": "duplicate",
+      "tool": "animation/tools/jsfb-clone-append.js",
+      "evidence": "generic duplicate proven 2026-11-11 on the CreateShow/CrowdSigns set; source unchanged"
+    },
+    {
+      "path": "CreateShow/MusicMenuAssetData.jsfb",
+      "identifier": "StCr",
+      "section": "shows",
+      "purpose": "Music menu asset references for show music selection.",
+      "writer": "duplicate",
+      "tool": "animation/tools/jsfb-clone-append.js",
+      "evidence": "generic duplicate proven 2026-11-11 on the CreateShow/CrowdSigns set; source unchanged"
+    },
+    {
+      "path": "CreateShow/NameplateAnimeData.jsfb",
+      "identifier": "Anim",
+      "section": "shows",
+      "purpose": "Nameplate animation records referenced by the show nameplate system.",
+      "writer": "duplicate",
+      "tool": "animation/tools/jsfb-clone-append.js",
+      "evidence": "generic duplicate proven 2026-11-11 on the CreateShow/CrowdSigns set; source unchanged"
+    },
+    {
+      "path": "CreateShow/NameplateData.jsfb",
+      "identifier": "StCr",
+      "section": "shows",
+      "purpose": "Nameplate definitions used by Create-an-Show and entrance nameplates.",
+      "writer": "duplicate",
+      "tool": "animation/tools/jsfb-clone-append.js",
+      "evidence": "research/WWE-2K26-JSFB-INVENTORY.md section 5; JSFB-WRITE-COVERAGE.md (147 to 148)"
+    },
+    {
+      "path": "CreateShow/ReplayData.jsfb",
+      "identifier": "StCr",
+      "section": "shows",
+      "purpose": "Replay settings records for show presentation.",
+      "writer": "duplicate",
+      "tool": "animation/tools/jsfb-clone-append.js",
+      "evidence": "generic duplicate proven 2026-11-11 on the CreateShow/CrowdSigns set; source unchanged"
+    },
+    {
+      "path": "CreateShow/ReplayMenuAssetData.jsfb",
+      "identifier": "StCr",
+      "section": "shows",
+      "purpose": "Menu asset references for the replay menu.",
+      "writer": "duplicate",
+      "tool": "animation/tools/jsfb-clone-append.js",
+      "evidence": "generic duplicate proven 2026-11-11 on the CreateShow/CrowdSigns set; source unchanged"
+    },
+    {
+      "path": "CreateShow/TemplateMenuAssetData.jsfb",
+      "identifier": "StCr",
+      "section": "shows",
+      "purpose": "Menu asset references for the show template menu.",
+      "writer": "no-vector",
+      "tool": "",
+      "evidence": "listDuplicateTargets found no record vector (688 B); read/field-complete, no append applicable"
+    },
+    {
+      "path": "CreateShow/TransitionMenuAssetData.jsfb",
+      "identifier": "StCr",
+      "section": "shows",
+      "purpose": "Menu asset references for show transitions.",
+      "writer": "duplicate",
+      "tool": "animation/tools/jsfb-clone-append.js",
+      "evidence": "generic duplicate proven 2026-11-11 on the CreateShow/CrowdSigns set; source unchanged"
+    },
+    {
+      "path": "Cutscene/CutsceneNoRegistry.jsfb",
+      "identifier": "Cuts",
+      "section": "cutscenes",
+      "purpose": "Cutscene registry rows: the cutscene picker list and cutscene registration.",
+      "writer": "dedicated",
+      "tool": "animation/tools/clips-codec (CutsceneNoRegistry append)",
+      "evidence": "research/WWE-2K26-JSFB-INVENTORY.md section 1; JSFB-WRITE-COVERAGE.md refuses the generic writer"
+    },
+    {
+      "path": "Cutscene/ListData/CutsceneCastData.jsfb",
+      "identifier": "Cuts",
+      "section": "cutscenes",
+      "purpose": "Cutscene cast list data: which characters a cutscene sequence uses.",
+      "writer": "duplicate",
+      "tool": "animation/tools/jsfb-clone-append.js",
+      "evidence": "JSFB-WRITE-COVERAGE.md; generic duplicate proven 2026-11-11 (296 to 297)"
+    },
+    {
+      "path": "Cutscene/ListData/CutsceneFallbackData.jsfb",
+      "identifier": "Cuts",
+      "section": "cutscenes",
+      "purpose": "Cutscene fallback mapping data used when a cutscene asset is unavailable.",
+      "writer": "duplicate",
+      "tool": "animation/tools/jsfb-clone-append.js",
+      "evidence": "JSFB-WRITE-COVERAGE.md; generic duplicate proven 2026-11-11 (170 to 171)"
+    },
+    {
+      "path": "Cutscene/ListData/StableEntranceListData.jsfb",
+      "identifier": "Stab",
+      "section": "teams",
+      "purpose": "Stable entrance list rows: the entrance a team or stable uses.",
+      "writer": "duplicate",
+      "tool": "animation/tools/jsfb-clone-append.js",
+      "evidence": "JSFB-WRITE-COVERAGE.md; generic duplicate proven 2026-11-11 (276 to 277 / 20 to 21)"
+    },
+    {
+      "path": "Entrances/EntranceListData.jsfb",
+      "identifier": "Entr",
+      "section": "entrances",
+      "purpose": "Entrance registry rows: picker identity, name strings, motion fields and section rows.",
+      "writer": "dedicated",
+      "tool": "animation/tools/append_2k25_entrance_clone_graph.js",
+      "evidence": "research/WWE-2K26-JSFB-INVENTORY.md section 1; AURORA-FORGE-MASTER-KNOWLEDGE.md proven in-game"
+    },
+    {
+      "path": "Entrances/VictoryListData.jsfb",
+      "identifier": "Vict",
+      "section": "entrances",
+      "purpose": "Victory registry rows: per-entry victory motion fields selected by the victory picker.",
+      "writer": "dedicated",
+      "tool": "animation/tools/append_2k25_victory_clone_graph.js",
+      "evidence": "research/WWE-2K26-JSFB-INVENTORY.md section 1; AURORA-FORGE-MASTER-KNOWLEDGE.md proven in-game"
+    },
+    {
+      "path": "Environment/EnvironmentSetup/PropsPositions.jsfb",
+      "identifier": "Prop",
+      "section": "environment",
+      "purpose": "Prop placement table: where match props sit in the environment.",
+      "writer": "dedicated+duplicate",
+      "tool": "animation/tools/append-props-position.js",
+      "evidence": "JSFB-WRITE-COVERAGE.md (27 to 28); identifier measured"
+    },
+    {
+      "path": "Environment/PropsSet/PropsSet_Ambulance.jsfb",
+      "identifier": "Prop",
+      "section": "environment",
+      "purpose": "Prop set for the Ambulance match.",
+      "writer": "duplicate",
+      "tool": "animation/tools/jsfb-clone-append.js",
+      "evidence": "environment-tables.test.js; duplicate row verified, source unchanged"
+    },
+    {
+      "path": "Environment/PropsSet/PropsSet_BloodlineRules.jsfb",
+      "identifier": "Prop",
+      "section": "environment",
+      "purpose": "Prop set for the Bloodline Rules match.",
+      "writer": "no-vector",
+      "tool": "",
+      "evidence": "zero-row vector (environment-tables.test.js); read/field-complete, no append applicable"
+    },
+    {
+      "path": "Environment/PropsSet/PropsSet_EliminationChamber.jsfb",
+      "identifier": "Prop",
+      "section": "environment",
+      "purpose": "Prop set for the Elimination Chamber match.",
+      "writer": "no-vector",
+      "tool": "",
+      "evidence": "zero-row vector (environment-tables.test.js); read/field-complete, no append applicable"
+    },
+    {
+      "path": "Environment/PropsSet/PropsSet_ExtremeRules.jsfb",
+      "identifier": "Prop",
+      "section": "environment",
+      "purpose": "Prop set for the Extreme Rules match.",
+      "writer": "no-vector",
+      "tool": "",
+      "evidence": "zero-row vector (environment-tables.test.js); read/field-complete, no append applicable"
+    },
+    {
+      "path": "Environment/PropsSet/PropsSet_FallsCountAnywhere.jsfb",
+      "identifier": "Prop",
+      "section": "environment",
+      "purpose": "Prop set for the Falls Count Anywhere match.",
+      "writer": "no-vector",
+      "tool": "",
+      "evidence": "zero-row vector (environment-tables.test.js); read/field-complete, no append applicable"
+    },
+    {
+      "path": "Environment/PropsSet/PropsSet_Gameplay_Casket.jsfb",
+      "identifier": "Prop",
+      "section": "environment",
+      "purpose": "Prop set for the Casket match.",
+      "writer": "dedicated",
+      "tool": "animation/tools/propset-casket-append.js",
+      "evidence": "propset-casket-append.test.js 6/6; ambiguity at root f0 resolved as vector against 81 Prop files; 1->2, refs re-resolved"
+    },
+    {
+      "path": "Environment/PropsSet/PropsSet_Gameplay_Dumpster.jsfb",
+      "identifier": "Prop",
+      "section": "environment",
+      "purpose": "Prop set for the Dumpster match.",
+      "writer": "duplicate",
+      "tool": "animation/tools/jsfb-clone-append.js",
+      "evidence": "environment-tables.test.js; duplicate row verified, source unchanged"
+    },
+    {
+      "path": "Environment/PropsSet/PropsSet_Gameplay_LadderMatch_0.jsfb",
+      "identifier": "Prop",
+      "section": "environment",
+      "purpose": "Prop set for the Ladder match.",
+      "writer": "duplicate",
+      "tool": "animation/tools/jsfb-clone-append.js",
+      "evidence": "environment-tables.test.js; duplicate row verified, source unchanged"
+    },
+    {
+      "path": "Environment/PropsSet/PropsSet_Gameplay_TableMatch_0.jsfb",
+      "identifier": "Prop",
+      "section": "environment",
+      "purpose": "Prop set for the Table match.",
+      "writer": "duplicate",
+      "tool": "animation/tools/jsfb-clone-append.js",
+      "evidence": "environment-tables.test.js; duplicate row verified, source unchanged"
+    },
+    {
+      "path": "Environment/PropsSet/PropsSet_Gameplay_TLCMatch_0.jsfb",
+      "identifier": "Prop",
+      "section": "environment",
+      "purpose": "Prop set for the TLC match.",
+      "writer": "duplicate",
+      "tool": "animation/tools/jsfb-clone-append.js",
+      "evidence": "environment-tables.test.js; duplicate row verified, source unchanged"
+    },
+    {
+      "path": "Environment/PropsSet/PropsSet_HIAC.jsfb",
+      "identifier": "Prop",
+      "section": "environment",
+      "purpose": "Prop set for Hell in a Cell.",
+      "writer": "no-vector",
+      "tool": "",
+      "evidence": "zero-row vector (environment-tables.test.js); read/field-complete, no append applicable"
+    },
+    {
+      "path": "Environment/PropsSet/PropsSet_Inferno.jsfb",
+      "identifier": "Prop",
+      "section": "environment",
+      "purpose": "Prop set for the Inferno match.",
+      "writer": "no-vector",
+      "tool": "",
+      "evidence": "zero-row vector (environment-tables.test.js); read/field-complete, no append applicable"
+    },
+    {
+      "path": "Environment/PropsSet/PropsSet_IQuit.jsfb",
+      "identifier": "Prop",
+      "section": "environment",
+      "purpose": "Prop set for the I Quit match.",
+      "writer": "no-vector",
+      "tool": "",
+      "evidence": "zero-row vector (environment-tables.test.js); read/field-complete, no append applicable"
+    },
+    {
+      "path": "Environment/PropsSet/PropsSet_LastManStanding.jsfb",
+      "identifier": "Prop",
+      "section": "environment",
+      "purpose": "Prop set for the Last Man Standing match.",
+      "writer": "no-vector",
+      "tool": "",
+      "evidence": "zero-row vector (environment-tables.test.js); read/field-complete, no append applicable"
+    },
+    {
+      "path": "Environment/PropsSet/PropsSet_SteelCage.jsfb",
+      "identifier": "Prop",
+      "section": "environment",
+      "purpose": "Prop set for the Steel Cage match.",
+      "writer": "no-vector",
+      "tool": "",
+      "evidence": "zero-row vector (environment-tables.test.js); read/field-complete, no append applicable"
+    },
+    {
+      "path": "Environment/PropsSet/PropsSet_Underground.jsfb",
+      "identifier": "Prop",
+      "section": "environment",
+      "purpose": "Prop set for the Underground match.",
+      "writer": "no-vector",
+      "tool": "",
+      "evidence": "zero-row vector (environment-tables.test.js); read/field-complete, no append applicable"
+    },
+    {
+      "path": "Environment/PropsSet/PropsSet_Wargames.jsfb",
+      "identifier": "Prop",
+      "section": "environment",
+      "purpose": "Prop set for WarGames.",
+      "writer": "duplicate",
+      "tool": "animation/tools/jsfb-clone-append.js",
+      "evidence": "environment-tables.test.js; duplicate row verified, source unchanged"
+    },
+    {
+      "path": "GMMode/Params.jsfb",
+      "identifier": "StAl",
+      "section": "modes",
+      "name": "MyGM parameters",
+      "purpose": "MyGM mode parameters, including the budget choices offered to the player.",
+      "writer": "no-vector",
+      "tool": "",
+      "evidence": "profileTable: no root record vector; root vectors are 1-9 rows of scalar values; nested 12-row float tables are not row registries"
+    },
+    {
+      "path": "GMMode/stars.jsfb",
+      "identifier": "StAl",
+      "section": "modes",
+      "name": "MyGM star ratings",
+      "purpose": "MyGM mode star ratings table.",
+      "writer": "dedicated",
+      "tool": "animation/tools/gm-stars-append.js",
+      "evidence": "gm-stars-append.test.js 7/7; 583->584, 583 rows identical, 2459 refs, strings shifted 1268, byte-exact reconstruction"
+    },
+    {
+      "path": "Logo/CrowdSigns.jsfb",
+      "identifier": "Logo",
+      "section": "shows",
+      "name": "Crowd signs",
+      "purpose": "Crowd-sign logo catalogue entries used by the sign/logo picker.",
+      "writer": "duplicate",
+      "tool": "animation/tools/jsfb-clone-append.js",
+      "evidence": "generic duplicate proven 2026-11-11 on the CreateShow/CrowdSigns set; source unchanged"
+    },
+    {
+      "path": "MatchCreator/MatchCreatorTables.jsfb",
+      "identifier": "Matc",
+      "section": "matches",
+      "purpose": "Match creator option tables and per-rule enable/disable flags.",
+      "writer": "dedicated",
+      "tool": "animation/tools/append-2k26-matchtype-entry.js",
+      "evidence": "research/WWE-2K26-JSFB-INVENTORY.md section 4; JSFB-WRITE-COVERAGE.md dedicated appender"
+    },
+    {
+      "path": "MoveData/CAMMoveData.jsfb",
+      "identifier": "CMov",
+      "section": "movesets",
+      "purpose": "Create-a-Move registration and move-assignment rows; the move menu slot table.",
+      "writer": "dedicated",
+      "tool": "animation/tools/append-2k25-cammove-entry.js",
+      "evidence": "research/WWE-2K26-JSFB-INVENTORY.md section 1; JSFB-WRITE-COVERAGE.md refuses the generic writer"
+    },
+    {
+      "path": "Movies/MovieDataTable.jsfb",
+      "identifier": "Movi",
+      "section": "movies",
+      "purpose": "Movie and titantron data rows used by the GFX manager and tron packages.",
+      "writer": "dedicated",
+      "tool": "umbrella-app/electron/services/movie-gfx-service.js",
+      "evidence": "append-movie-gfx-records.test.js 6/6; movie-gfx-service.test.js 2/2; movie-gfx-service-rollback.test.js 3/3; GFX 3975->3976, Superstar 604->605, ENG.sdb name appended"
+    },
+    {
+      "path": "MSC/Global/Soundtracks.jsfb",
+      "identifier": "Soun",
+      "section": "audio",
+      "purpose": "Global menu soundtrack entries.",
+      "writer": "duplicate",
+      "tool": "animation/tools/jsfb-clone-append.js",
+      "evidence": "JSFB-WRITE-COVERAGE.md; generic duplicate proven 2026-11-11 (62 to 63 / 15 to 16)"
+    },
+    {
+      "path": "Particle/gamejptclconfig.jsfb",
+      "identifier": "Part",
+      "section": "particles",
+      "name": "Gameplay particle catalogue",
+      "purpose": "Gameplay particle catalogue: 168 entries and 38 distinct effects, plus 24 object-hash entries (ids 532-555).",
+      "writer": "duplicate",
+      "tool": "animation/tools/jsfb-clone-append.js",
+      "evidence": "native-fixtures.test.js; v116 168-row file 168->169 (2446 refs); bundled skeleton is a 152-row older copy"
+    },
+    {
+      "path": "Props/PropsData/PropsData_AssetMap.jsfb",
+      "identifier": "Asse",
+      "section": "environment",
+      "purpose": "Global prop asset map: 876 prop names to model, material, config, havok and icon assets.",
+      "writer": "duplicate",
+      "tool": "animation/tools/jsfb-clone-append.js",
+      "evidence": "environment-tables.test.js; 876->877, source unchanged"
+    },
+    {
+      "path": "Roster/CharMoveSetDataTable.jsfb",
+      "identifier": "Char",
+      "section": "movesets",
+      "purpose": "Per-character moveset graphs and moveset slot links.",
+      "writer": "dedicated",
+      "tool": "animation/tools/moveset-2k26.js",
+      "evidence": "moveset-2k26.test.js 3/3 (production path); append-2k25-charmoveset-slot suite is red on a drifted fixture and is not cited"
+    },
+    {
+      "path": "Roster/CharProfileTable.jsfb",
+      "identifier": "Char",
+      "section": "roster",
+      "purpose": "Character profile rows with presentation references.",
+      "writer": "dedicated+duplicate",
+      "tool": "animation/tools/append-2k25-charprofiletable-entry.js",
+      "evidence": "research/WWE-2K26-JSFB-INVENTORY.md section 1; JSFB-WRITE-COVERAGE.md (1026 to 1027)"
+    },
+    {
+      "path": "Roster/LocationsData.jsfb",
+      "identifier": "StLo",
+      "section": "roster",
+      "purpose": "Location table for backstage and arena locations.",
+      "writer": "duplicate",
+      "tool": "animation/tools/jsfb-clone-append.js",
+      "evidence": "JSFB-WRITE-COVERAGE.md; generic duplicate proven 2026-11-11 (800 to 801 / 61 to 62 on supported rows)"
+    },
+    {
+      "path": "Roster/RefereeSelect.jsfb",
+      "identifier": "Refe",
+      "section": "roster",
+      "purpose": "Referee selectable list used by match setup.",
+      "writer": "duplicate",
+      "tool": "animation/tools/jsfb-clone-append.js",
+      "evidence": "JSFB-WRITE-COVERAGE.md; generic duplicate proven 2026-11-11 (800 to 801 / 61 to 62 on supported rows)"
+    },
+    {
+      "path": "Rules/GameTypeData.jsfb",
+      "identifier": "Game",
+      "section": "matches",
+      "purpose": "Game type definitions used by match creation.",
+      "writer": "dedicated+duplicate",
+      "tool": "animation/tools/append-2k26-matchtype-entry.js",
+      "evidence": "research/WWE-2K26-JSFB-INVENTORY.md section 4; JSFB-WRITE-COVERAGE.md (156 to 157)"
+    },
+    {
+      "path": "Rules/TagRuleData.jsfb",
+      "identifier": "TagR",
+      "section": "matches",
+      "purpose": "Tag match rule definitions.",
+      "writer": "dedicated+duplicate",
+      "tool": "animation/tools/append-2k26-matchtype-entry.js",
+      "evidence": "research/WWE-2K26-JSFB-INVENTORY.md section 4; JSFB-WRITE-COVERAGE.md (156 to 157)"
+    },
+    {
+      "path": "SharedGameplay/MatchTypeData.jsfb",
+      "identifier": "Matc",
+      "section": "modes",
+      "purpose": "Shared match type data used by gameplay and match setup.",
+      "writer": "duplicate",
+      "tool": "animation/tools/jsfb-clone-append.js",
+      "evidence": "generic duplicate 36->37 (identity width 1); source unchanged"
+    },
+    {
+      "path": "Stable/StableAnnounceStrings.jsfb",
+      "identifier": "Stab",
+      "section": "teams",
+      "purpose": "Stable-name announcement string records.",
+      "writer": "duplicate",
+      "tool": "animation/tools/jsfb-clone-append.js",
+      "evidence": "JSFB-WRITE-COVERAGE.md; generic duplicate proven 2026-11-11 (276 to 277 / 20 to 21)"
+    },
+    {
+      "path": "Stable/TeamsTable.jsfb",
+      "identifier": "Team",
+      "section": "teams",
+      "purpose": "Teams and stables registry rows with their detail records.",
+      "writer": "dedicated+duplicate",
+      "tool": "animation/tools/append-2k25-teams-entry.js",
+      "evidence": "research/WWE-2K26-JSFB-INVENTORY.md section 1; JSFB-WRITE-COVERAGE.md (50 to 51)"
+    }
+  ]
+}

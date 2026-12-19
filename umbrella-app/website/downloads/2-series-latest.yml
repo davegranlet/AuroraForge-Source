@@ -1,0 +1,8 @@
+version: 2.2.25
+files:
+  - url: AuroraForge-NT100-Setup-2.2.25-x64.exe
+    sha512: sBG7c/GIDmZ0Pjtq2csHwxkpRfSYrfqOmXMtvwltqwudUzEaJvGaoZ8GVgMZ9mneZQDDES8ILmnkVBNr//3mlw==
+    size: 270885553
+path: AuroraForge-NT100-Setup-2.2.25-x64.exe
+sha512: sBG7c/GIDmZ0Pjtq2csHwxkpRfSYrfqOmXMtvwltqwudUzEaJvGaoZ8GVgMZ9mneZQDDES8ILmnkVBNr//3mlw==
+releaseDate: '2026-11-20T23:32:52.756Z'

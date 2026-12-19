@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<title>AuroraForge — Cutscene Editor</title>
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/aurora-crystal.css">
+<style>
+  .ct-summary { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; margin:14px 0; }
+  .ct-summary div { padding:13px 14px; border:1px solid var(--crystal-line); border-radius:10px; background:var(--surface2); }
+  .ct-summary strong { display:block; font-size:20px; overflow-wrap:anywhere; }
+  .ct-summary span { color:var(--text-mute); font-size:11px; text-transform:uppercase; letter-spacing:.06em; }
+  .ct-actions { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin:12px 0; }
+  .ct-table { max-height:340px; overflow:auto; border:1px solid var(--crystal-line); border-radius:10px; }
+  .ct-table table { width:100%; border-collapse:collapse; font-size:12px; }
+  .ct-table th,.ct-table td { padding:6px 8px; border-bottom:1px solid var(--crystal-line); text-align:left; }
+  .ct-table th { position:sticky; top:0; background:var(--surface2); z-index:1; }
+  .ct-table tbody tr { cursor:pointer; }
+  .ct-table tbody tr:hover { background:rgba(129,217,255,.08); }
+  .ct-code { font-family:Consolas,monospace; font-size:12px; color:var(--text-dim); overflow-wrap:anywhere; }
+  .ct-detail { margin-top:12px; padding:12px 14px; border:1px solid var(--crystal-line); border-radius:10px; background:var(--code-bg); display:none; }
+  .ct-detail.open { display:block; }
+  .ct-detail table { width:100%; border-collapse:collapse; font-size:12px; margin-bottom:10px; }
+  .ct-detail th,.ct-detail td { padding:5px 8px; border-bottom:1px solid var(--crystal-line); text-align:left; }
+  .ct-detail tbody tr { cursor:pointer; }
+  .ct-badge { display:inline-flex; padding:3px 9px; border-radius:999px; font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.04em; background:#173a4a; color:#81d9ff; }
+</style>
+</head>
+<body class="desktop-studio-shell">
+<div class="app-shell">
+  <aside class="app-sidebar">
+    <div class="app-brand"><div class="app-mark app-mark-logo"><img src="assets/img/aurora-forge-mark.png" alt="AuroraForge logo"></div><div><div class="app-brand-title">AuroraForge</div><div class="app-brand-sub">by VikingStudios</div></div></div>
+    <nav class="app-side-nav" aria-label="Primary app navigation">
+      <a class="app-nav-link" href="setup.html"><span class="nav-ico">☷</span><span><strong>Setup</strong><small>Games and folders</small></span></a>
+      <a class="app-nav-link active" href="not-tribute.html"><span class="nav-ico">◈</span><span><strong>The Furnace</strong><small>Editors and tools</small></span></a>
+      <a class="app-nav-link" href="about.html"><span class="nav-ico">ⓘ</span><span><strong>About</strong><small>Build and boundaries</small></span></a>
+    </nav>
+    <div class="app-sidebar-card"><div class="mini-label">Cutscenes</div><strong>Registry, cast and fallback</strong><span>Read every cutscene row, inspect its fields, and write verified copies or a new registry row.</span></div>
+  </aside>
+  <main class="app-main">
+    <section class="app-topbar"><div><div class="eyebrow">AuroraForge · Cutscenes</div><h1>Cutscene Editor</h1><p class="sub">Read the cutscene registry and its cast/fallback list tables, inspect every field, and write verified copies or a new registry row.</p></div></section>
+    <div class="wrap app-wrap">
+      <section class="ai-panel app-panel">
+        <div class="section-label" style="margin-top:0;">Folder</div>
+        <p class="ct-code">Choose the mods or BakeMe folder that contains <b>Cutscene/CutsceneNoRegistry.jsfb</b>. The list tables and Sdb/ENG.sdb are read when present; nothing is written into that folder.</p>
+        <div class="ct-actions">
+          <button class="ai-btn" id="ctChooseRoot" type="button">Choose folder…</button>
+          <button class="ai-btn secondary" id="ctLoad" type="button">Load cutscenes</button>
+          <span class="ct-code" id="ctRoot">no folder chosen</span>
+        </div>
+        <div class="ct-summary">
+          <div><span>Registry rows</span><strong id="ctRegistryCount">—</strong></div>
+          <div><span>Cast rows</span><strong id="ctCastCount">—</strong></div>
+          <div><span>Fallback rows</span><strong id="ctFallbackCount">—</strong></div>
+          <div><span>SDB codec</span><strong id="ctCodec">—</strong></div>
+        </div>
+        <div class="ct-code" id="ctSdb">No ENG.sdb read yet.</div>
+      </section>
+
+      <section class="ai-panel app-panel">
+        <div class="section-label" style="margin-top:0;">Cutscene registry</div>
+        <div class="ct-actions">
+          <input id="ctRegistryFilter" type="search" placeholder="filter by id or name" style="min-width:240px">
+          <span class="ct-badge">read / append</span>
+        </div>
+        <div class="ct-table"><table><thead><tr><th>#</th><th>ID</th><th>Name id</th><th>Name</th></tr></thead><tbody id="ctRegistryRows"></tbody></table></div>
+        <div class="ct-actions">
+          <label class="ct-code">template id <input id="ctAppTemplate" type="text" inputmode="numeric" style="width:90px"></label>
+          <label class="ct-code">new id <input id="ctAppId" type="text" inputmode="numeric" style="width:90px"></label>
+          <label class="ct-code">name id <input id="ctAppName" type="text" inputmode="numeric" style="width:120px"></label>
+          <button class="ai-btn" id="ctAppend" type="button">Append registry row…</button>
+        </div>
+      </section>
+
+      <section class="ai-panel app-panel">
+        <div class="section-label" style="margin-top:0;">Cast and fallback lists</div>
+        <div class="ct-actions">
+          <select id="ctListTable"><option value="cast">CutsceneCastData</option><option value="fallback">CutsceneFallbackData</option></select>
+          <input id="ctListFilter" type="search" placeholder="filter by index or name" style="min-width:200px">
+          <span class="ct-badge">read / duplicate</span>
+        </div>
+        <div class="ct-table"><table><thead><tr><th>#</th><th>Name id</th><th>Name</th></tr></thead><tbody id="ctListRows"></tbody></table></div>
+        <div class="ct-actions">
+          <label class="ct-code">new identity <input id="ctDupId" type="text" inputmode="numeric" style="width:100px"></label>
+          <button class="ai-btn" id="ctDuplicate" type="button" disabled>Duplicate selected row…</button>
+        </div>
+      </section>
+
+      <section class="ai-panel app-panel">
+        <div class="section-label" style="margin-top:0;">Selected row</div>
+        <div class="ct-detail" id="ctDetail">
+          <h3 id="ctDetailTitle">Select a row</h3>
+          <div id="ctDetailBody"></div>
+          <div class="ct-actions">
+            <label class="ct-code">table <input id="ctEditTable" type="text" readonly style="width:250px"></label>
+            <label class="ct-code">field <input id="ctEditField" type="text" readonly style="width:60px"></label>
+            <label class="ct-code">width <input id="ctEditWidth" type="text" readonly style="width:50px"></label>
+            <label class="ct-code">slot <input id="ctEditSlot" type="text" placeholder="0" style="width:50px"></label>
+            <label class="ct-code">new value <input id="ctEditValue" type="text" placeholder="decimal, 0x hex, f:1.5, or a path hash" style="width:180px"></label>
+            <button class="ai-btn" id="ctEditSave" type="button" disabled>Save edited copy…</button>
+          </div>
+        </div>
+        <div class="copy-status" id="ctStatus" role="status"></div>
+      </section>
+    </div>
+    <footer class="app-footer">AuroraForge · VikingStudios · Cutscene Editor</footer>
+  </main>
+</div>
+<script src="assets/js/desktop-bridge.js"></script>
+<script src="assets/js/cutscene-editor.js"></script>
+</body>
+</html>

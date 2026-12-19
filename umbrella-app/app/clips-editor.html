@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<title>AuroraForge — CLIPS Editor</title>
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/aurora-crystal.css">
+<style>
+  .clips-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}.clips-actions input{min-width:290px;flex:1;padding:10px;border:1px solid var(--crystal-line);border-radius:8px;background:var(--surface2);color:var(--text)}
+  .clips-summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;margin:14px 0}.clips-summary div{padding:13px;border:1px solid var(--crystal-line);border-radius:10px;background:var(--surface2)}.clips-summary strong{display:block;font-size:19px;overflow-wrap:anywhere}.clips-summary span{color:var(--text-mute);font-size:11px;text-transform:uppercase}
+  .clips-table{max-height:580px;overflow:auto;border:1px solid var(--crystal-line);border-radius:10px}.clips-table table{width:100%;border-collapse:collapse;font-size:12px}.clips-table th,.clips-table td{padding:8px;border-bottom:1px solid var(--crystal-line);text-align:left;white-space:nowrap}.clips-table th{position:sticky;top:0;background:var(--surface2);z-index:1}.clips-table td{font-family:Consolas,monospace;color:var(--text-dim)}.clips-table tr.selected{background:rgba(129,217,255,.09)}
+  .clips-note{padding:12px 14px;border:1px solid #6b5322;border-radius:10px;background:#2a2210;color:#ffd477}.clips-path{font:12px Consolas,monospace;color:var(--text-mute);overflow-wrap:anywhere}.clips-proof{white-space:pre-wrap;font:12px Consolas,monospace;color:var(--text-dim)}
+  .clips-frame-panel{margin-top:14px}.clips-frame-tables{display:grid;grid-template-columns:repeat(auto-fit,minmax(360px,1fr));gap:14px}.clips-frame-tables .clips-table{max-height:420px}.clips-frame-tables h3{margin:10px 0;font-size:14px}
+</style>
+</head>
+<body class="desktop-studio-shell">
+<div class="app-shell">
+  <aside class="app-sidebar">
+    <div class="app-brand"><div class="app-mark app-mark-logo"><img src="assets/img/aurora-forge-mark.png" alt="AuroraForge logo"></div><div><div class="app-brand-title">AuroraForge</div><div class="app-brand-sub">by VikingStudios</div></div></div>
+    <nav class="app-side-nav" aria-label="Primary app navigation">
+      <a class="app-nav-link" href="setup.html"><span class="nav-ico">☷</span><span><strong>Setup</strong><small>Games and folders</small></span></a>
+      <a class="app-nav-link active" href="not-tribute.html"><span class="nav-ico">◈</span><span><strong>The Furnace</strong><small>Editors and tools</small></span></a>
+      <a class="app-nav-link" href="about.html"><span class="nav-ico">ⓘ</span><span><strong>About</strong><small>Build and boundaries</small></span></a>
+    </nav>
+    <div class="app-sidebar-card"><div class="mini-label">Safe CLIPS operations</div><strong>Inspect, export, replace</strong><span>Every write creates a new file and verifies non-target records.</span></div>
+  </aside>
+  <main class="app-main">
+    <section class="app-topbar"><div><div class="eyebrow">The Furnace · Aurora-owned CLIPS tools</div><h1>CLIPS Inspector &amp; Record Editor</h1><p class="sub">List records without truncating 64-bit IDs, find record or bone identifiers, export one record, and replace a matching record into a separately verified copy.</p></div></section>
+    <div class="wrap app-wrap">
+      <section class="ai-panel app-panel">
+        <div class="clips-actions"><button class="ai-btn" id="clipsOpen" type="button">Open .clips</button><span class="clips-path" id="clipsPath">No file opened.</span></div>
+  <div class="clips-note"><strong>Safety boundary:</strong> this editor does not overwrite the source and does not claim pose, keyframe, or runtime semantics. Frame inspection shows decoded raw channel samples and track IDs; channel meanings and names are not inferred. Replacement requires an exported <code>.clip</code> with the same 64-bit record ID. Slice frames use a 0-based inclusive range; Aurora exports a one-record <code>.clips</code> slice. Each imported slice must match the selected clip ID, FPS, tracks, and layout; Aurora inserts them in the file-picker order before the chosen frame. Each operation saves a separate file and verifies record identity and preservation.</div>
+      </section>
+      <section class="ai-panel app-panel" id="clipsSummaryPanel" hidden>
+        <div class="clips-summary"><div><span>Container bytes</span><strong id="clipsBytes">—</strong></div><div><span>Records</span><strong id="clipsCount">—</strong></div><div><span>Selected record</span><strong id="clipsSelected">—</strong></div><div><span>SHA-256</span><strong id="clipsHash">—</strong></div></div>
+        <div class="clips-actions"><input id="clipsQuery" type="text" placeholder="Record index, decimal uint64, or 0x hex record/bone ID"><button class="ai-btn secondary" id="clipsSearch" type="button">Search</button><button class="ai-btn secondary" id="clipsClear" type="button">Show All</button></div>
+        <div class="clips-actions"><button class="ai-btn secondary" id="clipsExport" type="button" disabled>Export Selected Record</button><button class="ai-btn" id="clipsReplace" type="button" disabled>Replace into New Copy</button><label for="clipsStartFrame">Slice from frame</label><input id="clipsStartFrame" type="number" min="0" step="1" value="0" disabled><label for="clipsEndFrame">through frame</label><input id="clipsEndFrame" type="number" min="1" step="1" value="1" disabled><label for="clipsTargetFrames">Output frames</label><input id="clipsTargetFrames" type="number" min="2" max="100000" step="1" value="2" disabled><button class="ai-btn secondary" id="clipsRetime" type="button" disabled>Slice / Retime into New Copy</button><button class="ai-btn secondary" id="clipsExportSlice" type="button" disabled>Export One-Record Slice</button><label for="clipsInsertionFrame">Insert slices before frame</label><input id="clipsInsertionFrame" type="number" min="0" step="1" value="0" disabled><button class="ai-btn" id="clipsSplice" type="button" disabled>Import Slice(s) and Splice into New Copy</button></div>
+        <div class="clips-actions"><label for="clipsInspectFrameIndex">Inspect frame</label><input id="clipsInspectFrameIndex" type="number" min="0" step="1" value="0" disabled><button class="ai-btn secondary" id="clipsInspectFrame" type="button" disabled>Read Raw Channel Values</button></div>
+      </section>
+      <section class="ai-panel app-panel clips-frame-panel" id="clipsFramePanel" hidden>
+        <div class="section-label" style="margin-top:0">Decoded frame samples</div><p class="clips-path" id="clipsFrameInfo">—</p>
+        <div class="clips-frame-tables">
+          <div><h3>Track channels</h3><div class="clips-table"><table><thead><tr><th>Track ID</th><th>Channel 0</th><th>Channel 1</th><th>Channel 2</th><th>Channel 3</th><th>Channel 4</th><th>Channel 5</th></tr></thead><tbody id="clipsTrackRows"></tbody></table></div></div>
+          <div><h3>Extra channels</h3><div class="clips-table"><table><thead><tr><th>Index</th><th>Value</th><th>Width</th><th>Scale</th><th>Rest</th></tr></thead><tbody id="clipsExtraRows"></tbody></table></div></div>
+        </div>
+      </section>
+      <section class="ai-panel app-panel" id="clipsGroup90Panel" hidden>
+        <div class="section-label" style="margin-top:0">Group90 fields (64-bit, one per entry)</div>
+        <div class="clips-actions">
+          <label for="clipsGroup90Offset">From entry</label><input id="clipsGroup90Offset" type="number" min="0" step="1" value="0">
+          <button class="ai-btn secondary" id="clipsGroup90Read" type="button">Read entries</button>
+        </div>
+        <p class="clips-path" id="clipsGroup90Info">Select a record, then read its Group90 entries.</p>
+        <div class="clips-table"><table><thead><tr><th>Entry</th><th>Value</th></tr></thead><tbody id="clipsGroup90Rows"></tbody></table></div>
+        <div class="clips-actions">
+          <label for="clipsGroup90Entry">Entry</label><input id="clipsGroup90Entry" type="number" min="0" step="1" value="0">
+          <label for="clipsGroup90Value">New value</label><input id="clipsGroup90Value" type="text" placeholder="0x0123456789ABCDEF or decimal" style="width:220px">
+          <button class="ai-btn" id="clipsGroup90Save" type="button">Save edited copy…</button>
+        </div>
+        <p class="clips-path">A record id and its FPS are not offered here: the id is referenced by the registry and the FPS changes playback timing, so neither is written as a plain field.</p>
+      </section>
+      <section class="ai-panel app-panel" id="clipsRecordsPanel" hidden>
+        <div class="section-label" style="margin-top:0">Records</div><p class="clips-path" id="clipsResultNote">—</p>
+        <div class="clips-table"><table><thead><tr><th></th><th>#</th><th>64-bit ID</th><th>Bytes</th><th>FPS</th><th>Frames</th><th>Tracks</th><th>G78</th><th>G90</th><th>SHA-256</th></tr></thead><tbody id="clipsRows"></tbody></table></div>
+      </section>
+      <section class="ai-panel app-panel" id="clipsProofPanel" hidden><div class="section-label" style="margin-top:0">Write proof</div><div class="clips-proof" id="clipsProof"></div></section>
+      <div id="clipsStatus" class="copy-status" role="status"></div>
+    </div>
+    <footer class="app-footer">AuroraForge · VikingStudios · CLIPS Editor</footer>
+  </main>
+</div>
+<script src="assets/js/desktop-bridge.js"></script>
+<script src="assets/js/clips-editor.js"></script>
+</body>
+</html>

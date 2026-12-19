@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<title>AuroraForge — JSFB Editor</title>
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/aurora-crystal.css">
+<style>
+  .jsfb-summary { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; margin:14px 0; }
+  .jsfb-summary div { padding:13px 14px; border:1px solid var(--crystal-line); border-radius:10px; background:var(--surface2); }
+  .jsfb-summary strong { display:block; font-size:20px; overflow-wrap:anywhere; }
+  .jsfb-summary span { color:var(--text-mute); font-size:11px; text-transform:uppercase; letter-spacing:.06em; }
+  .jsfb-actions { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin:12px 0; }
+  .jsfb-badge { display:inline-flex; padding:3px 9px; border-radius:999px; font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.04em; }
+  .jsfb-badge.writer { background:#163f2e; color:#72dfa8; }
+  .jsfb-badge.inspect { background:#173a4a; color:#81d9ff; }
+  .jsfb-badge.unknown { background:#3b313d; color:#c9b8cd; }
+  .jsfb-tree { font-family:Consolas,monospace; font-size:12px; line-height:1.5; max-height:620px; overflow:auto; padding:12px; border:1px solid var(--crystal-line); border-radius:10px; background:var(--code-bg); }
+  .jsfb-tree details { margin:2px 0 2px 14px; }
+  .jsfb-tree summary { cursor:pointer; color:var(--text-dim); }
+  .jsfb-tree .jsfb-field { margin:2px 0 2px 14px; color:var(--text-mute); }
+  .jsfb-tree .jsfb-field b { color:var(--text); font-weight:600; }
+  .jsfb-tree code { color:#9fd8ff; }
+  .jsfb-records { max-height:420px; overflow:auto; border:1px solid var(--crystal-line); border-radius:10px; }
+  .jsfb-records table { width:100%; border-collapse:collapse; font-size:12px; }
+  .jsfb-records th,.jsfb-records td { padding:7px 9px; border-bottom:1px solid var(--crystal-line); text-align:left; vertical-align:top; }
+  .jsfb-records th { position:sticky; top:0; background:var(--surface2); z-index:1; }
+  .jsfb-records td { font-family:Consolas,monospace; color:var(--text-dim); }
+  .jsfb-groups { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:10px; }
+  .jsfb-group { padding:12px 14px; border:1px solid var(--crystal-line); border-radius:10px; background:var(--surface2); }
+  .jsfb-group h3 { margin:0 0 4px; font-size:14px; }
+  .jsfb-group small { color:var(--text-mute); }
+  .jsfb-file-list { max-height:240px; overflow:auto; margin:8px 0 0; padding:0; list-style:none; }
+  .jsfb-file-list li { margin:3px 0; }
+  .jsfb-file-list button { width:100%; text-align:left; background:none; border:0; color:#9fd8ff; cursor:pointer; padding:3px 4px; font:11px Consolas,monospace; }
+  .jsfb-file-list button:hover { background:rgba(129,217,255,.08); }
+  .jsfb-muted { color:var(--text-mute); font-size:12px; }
+  .jsfb-alert { padding:12px 14px; border:1px solid #6b5322; border-radius:10px; background:#2a2210; color:#ffd477; margin:12px 0; }
+  .jsfb-code { font-family:Consolas,monospace; font-size:12px; color:var(--text-dim); overflow-wrap:anywhere; }
+  .jsfb-sections { display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:10px; }
+  .jsfb-section { padding:12px 14px; border:1px solid var(--crystal-line); border-radius:10px; background:var(--surface2); }
+  .jsfb-section h3 { margin:0 0 2px; font-size:14px; }
+  .jsfb-section .jsfb-muted { margin:4px 0; font-size:12px; }
+  .jsfb-section-tables { margin:8px 0 0; padding-left:16px; font-size:12px; }
+  .jsfb-section-tables li { margin:4px 0; color:var(--text-mute); }
+  .jsfb-section-tables code { color:#9fd8ff; }
+  .jsfb-badge.field { background:#3a3320; color:#ffd477; }
+  .jsfb-badge.structural { background:#163f2e; color:#72dfa8; }
+</style>
+</head>
+<body class="desktop-studio-shell">
+<div class="app-shell">
+  <aside class="app-sidebar">
+    <div class="app-brand"><div class="app-mark app-mark-logo"><img src="assets/img/aurora-forge-mark.png" alt="AuroraForge logo"></div><div><div class="app-brand-title">AuroraForge</div><div class="app-brand-sub">by VikingStudios</div></div></div>
+    <nav class="app-side-nav" aria-label="Primary app navigation">
+      <a class="app-nav-link" href="setup.html"><span class="nav-ico">☷</span><span><strong>Setup</strong><small>Games and folders</small></span></a>
+      <a class="app-nav-link active" href="not-tribute.html"><span class="nav-ico">◈</span><span><strong>The Furnace</strong><small>Editors and tools</small></span></a>
+      <a class="app-nav-link" href="about.html"><span class="nav-ico">ⓘ</span><span><strong>About</strong><small>Build and boundaries</small></span></a>
+    </nav>
+    <div class="app-sidebar-card"><div class="mini-label">Universal reader</div><strong>Every JSFB, one surface</strong><span>Inspect any table. Writes appear only where Aurora has a tested appender.</span></div>
+  </aside>
+  <main class="app-main">
+    <section class="app-topbar"><div><div class="eyebrow">AuroraForge · JSFB structure</div><h1>JSFB Editor</h1><p class="sub">Open any WWE 2K JSFB table, identify its schema, walk its tables, vectors, and fields, and jump to a dedicated editor when a proven writer exists.</p></div></section>
+    <div class="wrap app-wrap">
+      <section class="ai-panel app-panel" id="jsfbSectionPanel">
+        <div class="section-label" style="margin-top:0;">Table sections and their editors</div>
+        <p class="jsfb-muted">Every native table in editor scope is classified exactly once. Each section names the single editor system that owns it, what is proven today, and what is still a gap. The map comes from the 61-table inventory and the writer-coverage record, not from memory.</p>
+        <div class="jsfb-actions">
+          <input id="jsfbSectionFilter" type="search" placeholder="filter table, section or purpose" style="min-width:260px">
+          <span class="jsfb-code" id="jsfbSectionSummary">loading…</span>
+        </div>
+        <div class="jsfb-sections" id="jsfbSectionGrid"></div>
+      </section>
+
+      <section class="ai-panel app-panel">
+        <div class="section-label" style="margin-top:0;">Open or scan</div>
+        <div class="jsfb-actions">
+          <button class="ai-btn" id="jsfbOpen" type="button">Open JSFB File</button>
+          <button class="ai-btn secondary" id="jsfbScan" type="button">Scan Folder</button>
+          <button class="ai-btn secondary" id="jsfbExport" type="button" disabled>Export Structure</button>
+          <span class="jsfb-muted" id="jsfbSource">No file opened yet.</span>
+        </div>
+        <div class="jsfb-alert"><strong>Read vs write:</strong> this page inspects every JSFB and can edit scalar fields safely: each change is same-width, written to a new copy, and verified so no byte outside the edited fields changes. It can also append one cloned record into a table's own record vector (see Duplicate record) and re-read the result. Table-specific registration writers still live in their dedicated editors.</div>
+      </section>
+
+      <section class="ai-panel app-panel" id="jsfbFieldPanel">
+        <div class="section-label" style="margin-top:0;">Field editor</div>
+        <p class="jsfb-muted">Load the addressable fields, change a value, and save a copy. Numeric fields accept decimal or 0x hex; 8-byte fields accept 16 hex characters (or a path string, which is hashed).</p>
+        <div class="jsfb-actions">
+          <button class="ai-btn" id="jsfbFieldsLoad" type="button" disabled>Load fields</button>
+          <button class="ai-btn secondary" id="jsfbFieldsSave" type="button" disabled>Save edited copy</button>
+          <input id="jsfbFieldsFilter" type="search" placeholder="filter table or field" style="min-width:220px">
+          <span class="jsfb-code" id="jsfbFieldsInfo">no fields loaded</span>
+        </div>
+        <div class="jsfb-records" id="jsfbFieldList" hidden>
+          <table><thead><tr><th>Table</th><th>Field</th><th>Width</th><th>Current</th><th>New value</th></tr></thead><tbody id="jsfbFieldRows"></tbody></table>
+        </div>
+      </section>
+
+      <section class="ai-panel app-panel" id="jsfbDuplicatePanel">
+        <div class="section-label" style="margin-top:0;">Duplicate record</div>
+        <p class="jsfb-muted">Clone one table record into the end of its own record vector, set its identity field, and save a new file. Existing records are left untouched and the result is re-read and verified before the report is shown. The clone shares the template's child tables, vectors and strings instead of cloning them.</p>
+        <div class="jsfb-actions">
+          <button class="ai-btn" id="jsfbDupLoad" type="button" disabled>Load duplicate targets</button>
+          <select id="jsfbDupVector" aria-label="Record vector" disabled style="min-width:340px"></select>
+          <select id="jsfbDupRecord" aria-label="Template record" disabled style="min-width:280px"></select>
+        </div>
+        <div class="jsfb-actions">
+          <label class="jsfb-muted">record table offset <input id="jsfbDupOffset" type="text" placeholder="optional" inputmode="numeric" style="width:110px"></label>
+          <label class="jsfb-muted">identity field <input id="jsfbDupIdField" type="text" value="0" inputmode="numeric" style="width:64px"></label>
+          <label class="jsfb-muted">new identity <input id="jsfbDupNewId" type="text" placeholder="e.g. 14000" style="width:110px"></label>
+          <button class="ai-btn secondary" id="jsfbDupRun" type="button" disabled>Duplicate into new file…</button>
+          <span class="jsfb-code" id="jsfbDupInfo">no targets loaded</span>
+        </div>
+        <details>
+          <summary class="jsfb-muted">Advanced: duplicate an inline struct entry</summary>
+          <p class="jsfb-muted">For vectors of fixed-size structs whose first word is a name-id. Use a value offset reported by the structure tree; the struct size is detected when exactly one size fits.</p>
+          <div class="jsfb-actions">
+            <label class="jsfb-muted">value offset <input id="jsfbDupStructOffset" type="text" inputmode="numeric" style="width:110px"></label>
+            <label class="jsfb-muted">struct size <input id="jsfbDupStructSize" type="text" placeholder="auto" inputmode="numeric" style="width:80px"></label>
+            <label class="jsfb-muted">new value <input id="jsfbDupStructValue" type="text" style="width:110px"></label>
+            <button class="ai-btn secondary" id="jsfbDupStructRun" type="button" disabled>Duplicate struct entry…</button>
+          </div>
+        </details>
+        <pre id="jsfbDupReport" class="jsfb-code" style="white-space:pre-wrap" hidden></pre>
+      </section>
+
+      <section class="ai-panel app-panel" id="jsfbComparePanel">
+        <div class="section-label" style="margin-top:0;">Compare two tables</div>
+        <p class="jsfb-muted">Compare a stock or base table against a modded one. Aurora reports record counts, added/removed/changed records, nested vector changes, string differences, and the raw bytes of every changed field. No field names are assigned, so this is evidence for a future writer rather than an editor.</p>
+        <div class="jsfb-actions">
+          <button class="ai-btn secondary" id="jsfbCompareA" type="button">Choose Base Table</button>
+          <button class="ai-btn secondary" id="jsfbCompareB" type="button">Choose Changed Table</button>
+          <button class="ai-btn" id="jsfbCompareRun" type="button" disabled>Compare</button>
+          <button class="ai-btn secondary" id="jsfbCompareExport" type="button" disabled>Export Report</button>
+        </div>
+        <div class="jsfb-actions"><span class="jsfb-code" id="jsfbCompareAInfo">base: none</span><span class="jsfb-code" id="jsfbCompareBInfo">changed: none</span></div>
+        <div id="jsfbCompareSummary" class="jsfb-code" style="white-space:pre-wrap" hidden></div>
+        <div class="jsfb-records" id="jsfbCompareChanges" hidden><table><thead><tr><th>Record</th><th>Change</th><th>Base</th><th>Changed</th></tr></thead><tbody id="jsfbCompareRows"></tbody></table></div>
+      </section>
+
+      <section class="ai-panel app-panel" id="jsfbInspectionPanel" hidden>
+        <div class="section-label" style="margin-top:0;">Detected table</div>
+        <h2 id="jsfbSchemaName">—</h2>
+        <p id="jsfbSchemaPurpose" class="jsfb-muted">—</p>
+        <div class="jsfb-actions"><span class="jsfb-badge" id="jsfbSchemaBadge">—</span><a class="ai-btn" id="jsfbSchemaAction" href="#" hidden>Open Dedicated Editor</a><span class="jsfb-code" id="jsfbIdentifier"></span></div>
+        <div class="jsfb-code" id="jsfbSectionInfo" hidden></div>
+        <div class="jsfb-summary">
+          <div><span>Bytes</span><strong id="jsfbBytes">—</strong></div>
+          <div><span>Root fields</span><strong id="jsfbFields">—</strong></div>
+          <div><span>Root offset</span><strong id="jsfbRoot">—</strong></div>
+          <div><span>Vector records</span><strong id="jsfbRecordCount">—</strong></div>
+        </div>
+        <div class="jsfb-code" id="jsfbSha">—</div>
+      </section>
+
+      <section class="ai-panel app-panel" id="jsfbTreePanel" hidden>
+        <div class="section-label" style="margin-top:0;">Structure tree</div>
+        <p class="jsfb-muted">Tables, vectors, field offsets, and scalar previews. Repeated or truncated branches are marked. Raw values are inspection only.</p>
+        <div class="jsfb-tree" id="jsfbTree"></div>
+      </section>
+
+      <section class="ai-panel app-panel" id="jsfbRecordsPanel" hidden>
+        <div class="section-label" style="margin-top:0;">Root vector records</div>
+        <p class="jsfb-muted" id="jsfbRecordsNote">—</p>
+        <div class="jsfb-records"><table><thead><tr><th>#</th><th>Offset</th><th>VTable</th><th>Object bytes</th><th>Field preview</th></tr></thead><tbody id="jsfbRecords"></tbody></table></div>
+      </section>
+
+      <section class="ai-panel app-panel" id="jsfbScanPanel" hidden>
+        <div class="section-label" style="margin-top:0;">Scanned JSFB files</div>
+        <p class="jsfb-muted" id="jsfbScanSummary">—</p>
+        <div class="jsfb-groups" id="jsfbGroups"></div>
+      </section>
+
+      <div id="jsfbStatus" class="copy-status" role="status"></div>
+    </div>
+    <footer class="app-footer">AuroraForge · VikingStudios · JSFB Editor</footer>
+  </main>
+</div>
+<script src="assets/js/desktop-bridge.js"></script>
+<script src="assets/js/jsfb-editor.js"></script>
+</body>
+</html>

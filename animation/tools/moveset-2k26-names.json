@@ -1,0 +1,1606 @@
+[
+  {
+    "exportKey": "Front_Light_Attack_Towards",
+    "parserKey": "Front_Light_Attack_Towards"
+  },
+  {
+    "exportKey": "Front_Light_Attack_Neutral",
+    "parserKey": "Front_Light_Attack_Neutral"
+  },
+  {
+    "exportKey": "Front_Light_Attack_Away",
+    "parserKey": "Front_Light_Attack_Away"
+  },
+  {
+    "exportKey": "Front_Heavy_Attack_Towards",
+    "parserKey": "Front_Heavy_Attack_Towards"
+  },
+  {
+    "exportKey": "Front_Heavy_Attack_Neutral",
+    "parserKey": "Front_Heavy_Attack_Neutral"
+  },
+  {
+    "exportKey": "Front_Heavy_Attack_Away",
+    "parserKey": "Front_Heavy_Attack_Away"
+  },
+  {
+    "exportKey": "Front_Running_Light_Attack",
+    "parserKey": "Front_Running_Light_Attack"
+  },
+  {
+    "exportKey": "Front_Running_Heavy_Attack",
+    "parserKey": "Front_Running_Heavy_Attack"
+  },
+  {
+    "exportKey": "Front_Running_Grab",
+    "parserKey": "Front_Running_Grab"
+  },
+  {
+    "exportKey": "Rear_Heavy_Attack",
+    "parserKey": "Rear_Heavy_Attack"
+  },
+  {
+    "exportKey": "Rear_Running_Light_Attack",
+    "parserKey": "Rear_Running_Light_Attack"
+  },
+  {
+    "exportKey": "Rear_Running_Heavy_Attack",
+    "parserKey": "Rear_Running_Heavy_Attack"
+  },
+  {
+    "exportKey": "Rear_Running_Grab",
+    "parserKey": "Rear_Running_Grab"
+  },
+  {
+    "exportKey": "Front_Light_Grapple_Neutral",
+    "parserKey": "Front_Light_Grapple_Neutral"
+  },
+  {
+    "exportKey": "Front_Light_Grapple_Up",
+    "parserKey": "Front_Light_Grapple_Up"
+  },
+  {
+    "exportKey": "Front_Light_Grapple_Left",
+    "parserKey": "Front_Light_Grapple_Left"
+  },
+  {
+    "exportKey": "Front_Light_Grapple_Right",
+    "parserKey": "Front_Light_Grapple_Right"
+  },
+  {
+    "exportKey": "Front_Light_Grapple_Down",
+    "parserKey": "Front_Light_Grapple_Down"
+  },
+  {
+    "exportKey": "Front_Heavy_Grapple_Neutral",
+    "parserKey": "Front_Heavy_Grapple_Neutral"
+  },
+  {
+    "exportKey": "Front_Heavy_Grapple_Up",
+    "parserKey": "Front_Heavy_Grapple_Up"
+  },
+  {
+    "exportKey": "Front_Heavy_Grapple_Left",
+    "parserKey": "Front_Heavy_Grapple_Left"
+  },
+  {
+    "exportKey": "Front_Heavy_Grapple_Right",
+    "parserKey": "Front_Heavy_Grapple_Right"
+  },
+  {
+    "exportKey": "Front_Heavy_Grapple_Down",
+    "parserKey": "Front_Heavy_Grapple_Down"
+  },
+  {
+    "exportKey": "Rear_Light_Grapple_B_then_X",
+    "parserKey": "Rear_Light_Grapple_B_then_X"
+  },
+  {
+    "exportKey": "Rear_Light_Grapple_B_then_Up_X",
+    "parserKey": "Rear_Light_Grapple_B_then_Up_X"
+  },
+  {
+    "exportKey": "Rear_Light_Grapple_B_Then_Left_X",
+    "parserKey": "Rear_Light_Grapple_B_Then_Left_X"
+  },
+  {
+    "exportKey": "Rear_Light_Grapple_B_Then_Right_X",
+    "parserKey": "Rear_Light_Grapple_B_Then_Right_X"
+  },
+  {
+    "exportKey": "Rear_Light_Grapple_B_Then_Down_X",
+    "parserKey": "Rear_Light_Grapple_B_Then_Down_X"
+  },
+  {
+    "exportKey": "Rear_Heavy_Grapple_B_then_A",
+    "parserKey": "Rear_Heavy_Grapple_B_then_A"
+  },
+  {
+    "exportKey": "Rear_Heavy_Grapple_B_then_Up_A",
+    "parserKey": "Rear_Heavy_Grapple_B_then_Up_A"
+  },
+  {
+    "exportKey": "Rear_Heavy_Grapple_B_Then_Left_A",
+    "parserKey": "Rear_Heavy_Grapple_B_Then_Left_A"
+  },
+  {
+    "exportKey": "Rear_Heavy_Grapple_B_Then_Right_A",
+    "parserKey": "Rear_Heavy_Grapple_B_Then_Right_A"
+  },
+  {
+    "exportKey": "Rear_Heavy_Grapple_B_Then_Down_A",
+    "parserKey": "Rear_Heavy_Grapple_B_Then_Down_A"
+  },
+  {
+    "exportKey": "Signature_In_Ring_RT_X_1",
+    "parserKey": "Signature_In_Ring_RT_X_1"
+  },
+  {
+    "exportKey": "Signature_In_Ring_RT_X_2",
+    "parserKey": "Signature_In_Ring_RT_X_2"
+  },
+  {
+    "exportKey": "Signature_In_Ring_RT_X_3",
+    "parserKey": "Signature_In_Ring_RT_X_3"
+  },
+  {
+    "exportKey": "Signature_In_Ring_RT_X_4",
+    "parserKey": "Signature_In_Ring_RT_X_4"
+  },
+  {
+    "exportKey": "Signature_In_Ring_RT_X_5",
+    "parserKey": "Signature_In_Ring_RT_X_5"
+  },
+  {
+    "exportKey": "Signature_Ringside_RT_X_1",
+    "parserKey": "Signature_Ringside_RT_X_1"
+  },
+  {
+    "exportKey": "Signature_Ringside_RT_X_2",
+    "parserKey": "Signature_Ringside_RT_X_2"
+  },
+  {
+    "exportKey": "Finisher_In_Ring_RT_A_1",
+    "parserKey": "Finisher_In_Ring_RT_A_1"
+  },
+  {
+    "exportKey": "Finisher_In_Ring_RT_A_2",
+    "parserKey": "Finisher_In_Ring_RT_A_2"
+  },
+  {
+    "exportKey": "Finisher_In_Ring_RT_A_3",
+    "parserKey": "Finisher_In_Ring_RT_A_3"
+  },
+  {
+    "exportKey": "Finisher_In_Ring_RT_A_4",
+    "parserKey": "Finisher_In_Ring_RT_A_4"
+  },
+  {
+    "exportKey": "Finisher_In_Ring_RT_A_5",
+    "parserKey": "Finisher_In_Ring_RT_A_5"
+  },
+  {
+    "exportKey": "Finisher_Ringside_RT_A_1",
+    "parserKey": "Finisher_Ringside_RT_A_1"
+  },
+  {
+    "exportKey": "Finisher_Ringside_RT_A_2",
+    "parserKey": "Finisher_Ringside_RT_A_2"
+  },
+  {
+    "exportKey": "Finisher_Ringside_2_RT_A",
+    "parserKey": "Finisher_Ringside_2_RT_A"
+  },
+  {
+    "exportKey": "Kneeling_Front_X",
+    "parserKey": "Kneeling_Front_X"
+  },
+  {
+    "exportKey": "Kneeling_Front_A",
+    "parserKey": "Kneeling_Front_A"
+  },
+  {
+    "exportKey": "Kneeling_Front_LT_Then_X_A",
+    "parserKey": "Kneeling_Front_LT_Then_X_A"
+  },
+  {
+    "exportKey": "Kneeling_Front_B_Then_X",
+    "parserKey": "Kneeling_Front_B_Then_X"
+  },
+  {
+    "exportKey": "Kneeling_Front_B_Then_A",
+    "parserKey": "Kneeling_Front_B_Then_A"
+  },
+  {
+    "exportKey": "Unknown_",
+    "parserKey": "Unknown_"
+  },
+  {
+    "exportKey": "Kneeling_Rear_B_Then_X",
+    "parserKey": "Kneeling_Rear_B_Then_X"
+  },
+  {
+    "exportKey": "Kneeling_Rear_B_Then_A",
+    "parserKey": "Kneeling_Rear_B_Then_A"
+  },
+  {
+    "exportKey": "Unknown__1",
+    "parserKey": "Unknown__1"
+  },
+  {
+    "exportKey": "Seated_Front_A",
+    "parserKey": "Seated_Front_A"
+  },
+  {
+    "exportKey": "Seated_Front_B",
+    "parserKey": "Seated_Front_B"
+  },
+  {
+    "exportKey": "Seated_Front_LT_Then_X_A",
+    "parserKey": "Seated_Front_LT_Then_X_A"
+  },
+  {
+    "exportKey": "Seated_Rear_A",
+    "parserKey": "Seated_Rear_A"
+  },
+  {
+    "exportKey": "Seated_Rear_B",
+    "parserKey": "Seated_Rear_B"
+  },
+  {
+    "exportKey": "Supine_Face_Up_Upper_A",
+    "parserKey": "Supine_Face_Up_Upper_A"
+  },
+  {
+    "exportKey": "Supine_Face_Up_Upper_B_Then_X",
+    "parserKey": "Supine_Face_Up_Upper_B_Then_X"
+  },
+  {
+    "exportKey": "Supine_Face_Up_Upper_B_Then_A",
+    "parserKey": "Supine_Face_Up_Upper_B_Then_A"
+  },
+  {
+    "exportKey": "Unknown__2",
+    "parserKey": "Unknown__2"
+  },
+  {
+    "exportKey": "Supine_Face_Up_Side_A",
+    "parserKey": "Supine_Face_Up_Side_A"
+  },
+  {
+    "exportKey": "Supine_Face_Up_Side_B_Then_X",
+    "parserKey": "Supine_Face_Up_Side_B_Then_X"
+  },
+  {
+    "exportKey": "Supine_Face_Up_Side_B_Then_A",
+    "parserKey": "Supine_Face_Up_Side_B_Then_A"
+  },
+  {
+    "exportKey": "Unknown__3",
+    "parserKey": "Unknown__3"
+  },
+  {
+    "exportKey": "Supine_Face_Up_Lower_A",
+    "parserKey": "Supine_Face_Up_Lower_A"
+  },
+  {
+    "exportKey": "Supine_Face_Up_Lower_B_Then_X",
+    "parserKey": "Supine_Face_Up_Lower_B_Then_X"
+  },
+  {
+    "exportKey": "Supine_Face_Up_Lower_B_Then_A",
+    "parserKey": "Supine_Face_Up_Lower_B_Then_A"
+  },
+  {
+    "exportKey": "Unknown__4",
+    "parserKey": "Unknown__4"
+  },
+  {
+    "exportKey": "Prone_Face_Down_Upper_A",
+    "parserKey": "Prone_Face_Down_Upper_A"
+  },
+  {
+    "exportKey": "Prone_Face_Down_Upper_B_Then_X",
+    "parserKey": "Prone_Face_Down_Upper_B_Then_X"
+  },
+  {
+    "exportKey": "Prone_Face_Down_Upper_B_Then_A",
+    "parserKey": "Prone_Face_Down_Upper_B_Then_A"
+  },
+  {
+    "exportKey": "Unknown__5",
+    "parserKey": "Unknown__5"
+  },
+  {
+    "exportKey": "Prone_Face_Down_Side_A",
+    "parserKey": "Prone_Face_Down_Side_A"
+  },
+  {
+    "exportKey": "Prone_Face_Down_Side_B_Then_X",
+    "parserKey": "Prone_Face_Down_Side_B_Then_X"
+  },
+  {
+    "exportKey": "Prone_Face_Down_Side_B_Then_A",
+    "parserKey": "Prone_Face_Down_Side_B_Then_A"
+  },
+  {
+    "exportKey": "Unknown__6",
+    "parserKey": "Unknown__6"
+  },
+  {
+    "exportKey": "Prone_Face_Down_Lower_A",
+    "parserKey": "Prone_Face_Down_Lower_A"
+  },
+  {
+    "exportKey": "Prone_Face_Down_Lower_B_Then_X",
+    "parserKey": "Prone_Face_Down_Lower_B_Then_X"
+  },
+  {
+    "exportKey": "Prone_Face_Down_Lower_B_Then_A",
+    "parserKey": "Prone_Face_Down_Lower_B_Then_A"
+  },
+  {
+    "exportKey": "Unknown__7",
+    "parserKey": "Unknown__7"
+  },
+  {
+    "exportKey": "Unknown__8",
+    "parserKey": "Unknown__8"
+  },
+  {
+    "exportKey": "Irish_Whip_Rebound_Attack_X",
+    "parserKey": "Irish_Whip_Rebound_Attack_X"
+  },
+  {
+    "exportKey": "Irish_Whip_Rebound_Attack_A",
+    "parserKey": "Irish_Whip_Rebound_Attack_A"
+  },
+  {
+    "exportKey": "Irish_Whip_Rebound_Attack_B",
+    "parserKey": "Irish_Whip_Rebound_Attack_B"
+  },
+  {
+    "exportKey": "Irish_Whip_Rebound_Action_LB",
+    "parserKey": "Irish_Whip_Rebound_Action_LB"
+  },
+  {
+    "exportKey": "Irish_Whip_Rebound_Action_LB_1",
+    "parserKey": "Irish_Whip_Rebound_Action_LB_1"
+  },
+  {
+    "exportKey": "Irish_Whip_Pullback_Attack_X",
+    "parserKey": "Irish_Whip_Pullback_Attack_X"
+  },
+  {
+    "exportKey": "Irish_Whip_Pullback_Attack_A",
+    "parserKey": "Irish_Whip_Pullback_Attack_A"
+  },
+  {
+    "exportKey": "Carry_B_Then_RB_UP",
+    "parserKey": "Carry_B_Then_RB_UP"
+  },
+  {
+    "exportKey": "Carry_B_Then_RB_LEFT",
+    "parserKey": "Carry_B_Then_RB_LEFT"
+  },
+  {
+    "exportKey": "Carry_B_Then_RB_RIGHT",
+    "parserKey": "Carry_B_Then_RB_RIGHT"
+  },
+  {
+    "exportKey": "Carry_B_Then_RB_DOWN",
+    "parserKey": "Carry_B_Then_RB_DOWN"
+  },
+  {
+    "exportKey": "Corner_Leaning_Front_X",
+    "parserKey": "Corner_Leaning_Front_X"
+  },
+  {
+    "exportKey": "Corner_Leaning_Front_A",
+    "parserKey": "Corner_Leaning_Front_A"
+  },
+  {
+    "exportKey": "Corner_Leaning_Front_LT_Then_X",
+    "parserKey": "Corner_Leaning_Front_LT_Then_X"
+  },
+  {
+    "exportKey": "Corner_Leaning_Front_LT_Then_A",
+    "parserKey": "Corner_Leaning_Front_LT_Then_A"
+  },
+  {
+    "exportKey": "Corner_Leaning_Front_LT_Then_B",
+    "parserKey": "Corner_Leaning_Front_LT_Then_B"
+  },
+  {
+    "exportKey": "Corner_Leaning_Front_B_Then_RIGHT_A",
+    "parserKey": "Corner_Leaning_Front_B_Then_RIGHT_A"
+  },
+  {
+    "exportKey": "Corner_Leaning_Front_B_Then_A",
+    "parserKey": "Corner_Leaning_Front_B_Then_A"
+  },
+  {
+    "exportKey": "Corner_Leaning_Front_B_Then_Left_A",
+    "parserKey": "Corner_Leaning_Front_B_Then_Left_A"
+  },
+  {
+    "exportKey": "Corner_Leaning_Rear_X",
+    "parserKey": "Corner_Leaning_Rear_X"
+  },
+  {
+    "exportKey": "Corner_Leaning_Rear_A",
+    "parserKey": "Corner_Leaning_Rear_A"
+  },
+  {
+    "exportKey": "Corner_Leaning_Rear_LT_Then_X_A",
+    "parserKey": "Corner_Leaning_Rear_LT_Then_X_A"
+  },
+  {
+    "exportKey": "Corner_Leaning_Rear_B_Then_RIGHT_A",
+    "parserKey": "Corner_Leaning_Rear_B_Then_RIGHT_A"
+  },
+  {
+    "exportKey": "Corner_Leaning_Rear_B_Then_A",
+    "parserKey": "Corner_Leaning_Rear_B_Then_A"
+  },
+  {
+    "exportKey": "Corner_Leaning_Rear_B_Then_LEFT_A",
+    "parserKey": "Corner_Leaning_Rear_B_Then_LEFT_A"
+  },
+  {
+    "exportKey": "Corner_Seated_A",
+    "parserKey": "Corner_Seated_A"
+  },
+  {
+    "exportKey": "Corner_Seated_B",
+    "parserKey": "Corner_Seated_B"
+  },
+  {
+    "exportKey": "Corner_Seated_LT_Then_X_A",
+    "parserKey": "Corner_Seated_LT_Then_X_A"
+  },
+  {
+    "exportKey": "Unknown__9",
+    "parserKey": "Unknown__9"
+  },
+  {
+    "exportKey": "Corner_Top_Rope_Stunned_Front_A",
+    "parserKey": "Corner_Top_Rope_Stunned_Front_A"
+  },
+  {
+    "exportKey": "Corner_Top_Rope_Stunned_Front_B",
+    "parserKey": "Corner_Top_Rope_Stunned_Front_B"
+  },
+  {
+    "exportKey": "Corner_Top_Rope_Stunned_Rear_A",
+    "parserKey": "Corner_Top_Rope_Stunned_Rear_A"
+  },
+  {
+    "exportKey": "Corner_Top_Rope_Stunned_Rear_B",
+    "parserKey": "Corner_Top_Rope_Stunned_Rear_B"
+  },
+  {
+    "exportKey": "Corner_Tree_of_Woe_A",
+    "parserKey": "Corner_Tree_of_Woe_A"
+  },
+  {
+    "exportKey": "Corner_Tree_of_Woe_LT_Then_X_A",
+    "parserKey": "Corner_Tree_of_Woe_LT_Then_X_A"
+  },
+  {
+    "exportKey": "Rope_Leaning_X",
+    "parserKey": "Rope_Leaning_X"
+  },
+  {
+    "exportKey": "Rope_Leaning_A",
+    "parserKey": "Rope_Leaning_A"
+  },
+  {
+    "exportKey": "Rope_Leaning_LT_Then_X_A",
+    "parserKey": "Rope_Leaning_LT_Then_X_A"
+  },
+  {
+    "exportKey": "Rope_Leaning_B_Then_RIGHT_A",
+    "parserKey": "Rope_Leaning_B_Then_RIGHT_A"
+  },
+  {
+    "exportKey": "Rope_Leaning_B_Then_A",
+    "parserKey": "Rope_Leaning_B_Then_A"
+  },
+  {
+    "exportKey": "Rope_Leaning_B_Then_LEFT_A",
+    "parserKey": "Rope_Leaning_B_Then_LEFT_A"
+  },
+  {
+    "exportKey": "Rope_Middle_Rope_A",
+    "parserKey": "Rope_Middle_Rope_A"
+  },
+  {
+    "exportKey": "Unknown__10",
+    "parserKey": "Unk_1"
+  },
+  {
+    "exportKey": "Apron_From_Ring_Front_A",
+    "parserKey": "Apron_From_Ring_Front_A"
+  },
+  {
+    "exportKey": "Apron_From_Ring_Front_B_Then_A",
+    "parserKey": "Apron_From_Ring_Front_B_Then_A"
+  },
+  {
+    "exportKey": "Apron_From_Ring_Front_B_Then_B",
+    "parserKey": "Apron_From_Ring_Front_B_Then_B"
+  },
+  {
+    "exportKey": "Apron_From_Ring_Back_B",
+    "parserKey": "Apron_From_Ring_Back_B"
+  },
+  {
+    "exportKey": "Apron_From_Apron_To_Ring_A",
+    "parserKey": "Apron_From_Apron_To_Ring_A"
+  },
+  {
+    "exportKey": "Apron_From_Apron_To_Ring_B",
+    "parserKey": "Apron_From_Apron_To_Ring_B"
+  },
+  {
+    "exportKey": "Apron_From_Apron_To_Ringside_LT_Then_X_A",
+    "parserKey": "Apron_From_Apron_To_Ringside_LT_Then_X_A"
+  },
+  {
+    "exportKey": "Apron_From_Apron_To_Ringside_LT_Then_X_A_1",
+    "parserKey": "Apron_From_Apron_To_Ringside_LT_Then_X_A_1"
+  },
+  {
+    "exportKey": "Diving_Middle_Rope_X",
+    "parserKey": "Diving_Middle_Rope_X"
+  },
+  {
+    "exportKey": "Diving_Middle_Rope_A",
+    "parserKey": "Diving_Middle_Rope_A"
+  },
+  {
+    "exportKey": "Unknown__11",
+    "parserKey": "Unknown__10"
+  },
+  {
+    "exportKey": "Diving_Middle_Rope_X_Supine",
+    "parserKey": "Diving_Middle_Rope_X_Supine"
+  },
+  {
+    "exportKey": "Diving_Barricade_X_A",
+    "parserKey": "Diving_Barricade_X_A"
+  },
+  {
+    "exportKey": "Diving_Barricade_X_A_Supine",
+    "parserKey": "Diving_Barricade_X_A_Supine"
+  },
+  {
+    "exportKey": "Diving_Top_Rope_X",
+    "parserKey": "Diving_Top_Rope_X"
+  },
+  {
+    "exportKey": "Diving_Top_Rope_A",
+    "parserKey": "Diving_Top_Rope_A"
+  },
+  {
+    "exportKey": "Unknown__12",
+    "parserKey": "Unknown__11"
+  },
+  {
+    "exportKey": "Diving_Top_Rope_X_Supine",
+    "parserKey": "Diving_Top_Rope_X_Supine"
+  },
+  {
+    "exportKey": "Diving_Top_Rope_A_Supine",
+    "parserKey": "Diving_Top_Rope_A_Supine"
+  },
+  {
+    "exportKey": "Unknown__13",
+    "parserKey": "Unknown__12"
+  },
+  {
+    "exportKey": "Springboard_To_Ring_Standing_LB_X",
+    "parserKey": "Springboard_To_Ring_Standing_LB_X"
+  },
+  {
+    "exportKey": "Springboard_To_Ring_Standing_LT_Then_LS_X",
+    "parserKey": "Springboard_To_Ring_Standing_LT_Then_LS_X"
+  },
+  {
+    "exportKey": "Springboard_To_Ring_Standing_LB_X_Corner_standing",
+    "parserKey": "Springboard_To_Ring_Standing_LB_X_Corner_standing"
+  },
+  {
+    "exportKey": "Springboard_To_Ring_Standing_LB_X_Corner_Running",
+    "parserKey": "Springboard_To_Ring_Standing_LB_X_Corner_Running"
+  },
+  {
+    "exportKey": "Springboard_To_Ring_Standing_LB_X_From_Apron",
+    "parserKey": "Springboard_To_Ring_Standing_LB_X_From_Apron"
+  },
+  {
+    "exportKey": "Springboard_To_Ring_Face_Up_LB_X",
+    "parserKey": "Springboard_To_Ring_Face_Up_LB_X"
+  },
+  {
+    "exportKey": "Springboard_To_Ring_Face_Up_LT_Then_LS_X",
+    "parserKey": "Springboard_To_Ring_Face_Up_LT_Then_LS_X"
+  },
+  {
+    "exportKey": "Springboard_To_Ring_Face_Up_LB_X_Corner_standing",
+    "parserKey": "Springboard_To_Ring_Face_Up_LB_X_Corner_standing"
+  },
+  {
+    "exportKey": "Springboard_To_Ring_Face_Up_LB_X_Corner_Running",
+    "parserKey": "Springboard_To_Ring_Face_Up_LB_X_Corner_Running"
+  },
+  {
+    "exportKey": "Springboard_To_Ring_Face_Up_LB_X_From_Apron",
+    "parserKey": "Springboard_To_Ring_Face_Up_LB_X_From_Apron"
+  },
+  {
+    "exportKey": "Springboard_To_Ringside_Standing_LB_X",
+    "parserKey": "Springboard_To_Ringside_Standing_LB_X"
+  },
+  {
+    "exportKey": "Springboard_To_Ringside_Standing_LT_Then_LS_X",
+    "parserKey": "Springboard_To_Ringside_Standing_LT_Then_LS_X"
+  },
+  {
+    "exportKey": "Springboard_To_Ringside_Standing_LB_Then_X",
+    "parserKey": "Springboard_To_Ringside_Standing_LB_Then_X"
+  },
+  {
+    "exportKey": "Springboard_To_Ringside_Face_Up_LB_X",
+    "parserKey": "Springboard_To_Ringside_Face_Up_LB_X"
+  },
+  {
+    "exportKey": "Springboard_To_Ringside_Face_Up_LT_Then_LS_X",
+    "parserKey": "Springboard_To_Ringside_Face_Up_LT_Then_LS_X"
+  },
+  {
+    "exportKey": "Springboard_To_Ringside_Face_Up_LB_Then_X",
+    "parserKey": "Springboard_To_Ringside_Face_Up_LB_Then_X"
+  },
+  {
+    "exportKey": "Unknown__14",
+    "parserKey": "unk_2"
+  },
+  {
+    "exportKey": "Unknown__15",
+    "parserKey": "unk_3"
+  },
+  {
+    "exportKey": "Unknown__16",
+    "parserKey": "unk_4"
+  },
+  {
+    "exportKey": "Unknown__17",
+    "parserKey": "unk_5"
+  },
+  {
+    "exportKey": "Other_Attacks_Barricade_A",
+    "parserKey": "Other_Attacks_Barricade_A"
+  },
+  {
+    "exportKey": "Holds_Submission_RT_B_Standing",
+    "parserKey": "Holds_Submission_RT_B_Standing"
+  },
+  {
+    "exportKey": "Holds_Submission_RT_B_Upper_Body_Ground",
+    "parserKey": "Holds_Submission_RT_B_Upper_Body_Ground"
+  },
+  {
+    "exportKey": "Holds_Submission_RT_B_Side_Ground",
+    "parserKey": "Holds_Submission_RT_B_Side_Ground"
+  },
+  {
+    "exportKey": "Holds_Submission_TR_B_Lower_Body_Ground",
+    "parserKey": "Holds_Submission_TR_B_Lower_Body_Ground"
+  },
+  {
+    "exportKey": "Unlisted_Holds_",
+    "parserKey": "Unlisted_Holds_"
+  },
+  {
+    "exportKey": "Unlisted_Holds__1",
+    "parserKey": "Unlisted_Holds__1"
+  },
+  {
+    "exportKey": "Unlisted_Rollup_1_",
+    "parserKey": "Unlisted_Rollup_1_"
+  },
+  {
+    "exportKey": "Unlisted_Rollup_2_",
+    "parserKey": "Unlisted_Rollup_2_"
+  },
+  {
+    "exportKey": "Unknown__18",
+    "parserKey": "Unknown__13"
+  },
+  {
+    "exportKey": "Unknown__19",
+    "parserKey": "Unknown__14"
+  },
+  {
+    "exportKey": "Finisher_Announcer_Table_RT_A",
+    "parserKey": "Finisher_Announcer_Table_RT_A"
+  },
+  {
+    "exportKey": "Finisher_1_vs_2_Finisher_RT_A",
+    "parserKey": "Finisher_1_vs_2_Finisher_RT_A"
+  },
+  {
+    "exportKey": "Finisher_Catching_Finisher_RT_A",
+    "parserKey": "Finisher_Catching_Finisher_RT_A"
+  },
+  {
+    "exportKey": "Match_Types_Table_RT_A_Table_Finisher_1",
+    "parserKey": "Match_Types_Table_RT_A_Table_Finisher_1"
+  },
+  {
+    "exportKey": "Match_Types_Table_RT_A_Table_Finisher_2",
+    "parserKey": "Match_Types_Table_RT_A_Table_Finisher_2"
+  },
+  {
+    "exportKey": "Finisher_Ledge_RT_A",
+    "parserKey": "Finisher_Ledge_RT_A"
+  },
+  {
+    "exportKey": "Match_Types_Rumble_RT_A",
+    "parserKey": "Match_Types_Rumble_RT_A"
+  },
+  {
+    "exportKey": "Match_Types_Rumble_RT_Hold_A",
+    "parserKey": "Match_Types_Rumble_RT_Hold_A"
+  },
+  {
+    "exportKey": "Match_Types_Rumble_RT_A_Apron",
+    "parserKey": "Match_Types_Rumble_RT_A_Apron"
+  },
+  {
+    "exportKey": "Match_Types_Rumble_RT_Hold_A_Apron",
+    "parserKey": "Match_Types_Rumble_RT_Hold_A_Apron"
+  },
+  {
+    "exportKey": "Match_Types_HIAC_A_Ledge_Throw",
+    "parserKey": "Match_Types_HIAC_A_Ledge_Throw"
+  },
+  {
+    "exportKey": "Match_Types_HIAC_RT_A",
+    "parserKey": "Match_Types_HIAC_RT_A"
+  },
+  {
+    "exportKey": "Tag_Mixed_Tag_Finishers_RT_A",
+    "parserKey": "Tag_Mixed_Tag_Finishers_RT_A"
+  },
+  {
+    "exportKey": "Tag_Mixed_Tag_Finishers_RT_A_1",
+    "parserKey": "Tag_Mixed_Tag_Finishers_RT_A_1"
+  },
+  {
+    "exportKey": "Other_Attacks_Comeback_RT_Y",
+    "parserKey": "Other_Attacks_Comeback_RT_Y"
+  },
+  {
+    "exportKey": "Movement_Recovery_RB",
+    "parserKey": "Movement_Recovery_RB"
+  },
+  {
+    "exportKey": "Other_Attacks_Freeze_RT_Y",
+    "parserKey": "Other_Attacks_Freeze_RT_Y"
+  },
+  {
+    "exportKey": "Movement_Enter_Ring_LS_Hold_RB",
+    "parserKey": "Movement_Enter_Ring_LS_Hold_RB"
+  },
+  {
+    "exportKey": "Movement_Enter_Ring_LS_RB",
+    "parserKey": "Movement_Enter_Ring_LS_RB"
+  },
+  {
+    "exportKey": "Movement_Exit_Ring_LS_Hold_RB",
+    "parserKey": "Movement_Exit_Ring_LS_Hold_RB"
+  },
+  {
+    "exportKey": "Movement_Exit_Ring_LS_RB",
+    "parserKey": "Movement_Exit_Ring_LS_RB"
+  },
+  {
+    "exportKey": "Unlisted_Apron_Exit_",
+    "parserKey": "Unlisted_Apron_Exit_"
+  },
+  {
+    "exportKey": "Movement_Climb_Top_Rope_LS_LT",
+    "parserKey": "Movement_Climb_Top_Rope_LS_LT"
+  },
+  {
+    "exportKey": "Movement_Climb_Top_Rope_LS_RT_LT",
+    "parserKey": "Movement_Climb_Top_Rope_LS_RT_LT"
+  },
+  {
+    "exportKey": "Tag_Team_Double_Team_LSUp_A",
+    "parserKey": "Tag_Team_Double_Team_LSUp_A"
+  },
+  {
+    "exportKey": "Tag_Team_Double_Team_LSLeft_A",
+    "parserKey": "Tag_Team_Double_Team_LSLeft_A"
+  },
+  {
+    "exportKey": "Tag_Team_Double_Team_LSRight_A",
+    "parserKey": "Tag_Team_Double_Team_LSRight_A"
+  },
+  {
+    "exportKey": "Tag_Team_Double_Team_LSDown_A",
+    "parserKey": "Tag_Team_Double_Team_LSDown_A"
+  },
+  {
+    "exportKey": "Tag_Team_Normal_Tag_Attacks_LSUp_A",
+    "parserKey": "Tag_Team_Normal_Tag_Attacks_LSUp_A"
+  },
+  {
+    "exportKey": "Tag_Team_Normal_Tag_Attacks_LSLeft_A",
+    "parserKey": "Tag_Team_Normal_Tag_Attacks_LSLeft_A"
+  },
+  {
+    "exportKey": "Tag_Team_Normal_Tag_Attacks_LSRight_A",
+    "parserKey": "Tag_Team_Normal_Tag_Attacks_LSRight_A"
+  },
+  {
+    "exportKey": "Tag_Team_Normal_Tag_Attacks_LSDown_A",
+    "parserKey": "Tag_Team_Normal_Tag_Attacks_LSDown_A"
+  },
+  {
+    "exportKey": "Tag_Team_Mixed_Tag_Attacks_LSUp_A",
+    "parserKey": "Tag_Team_Mixed_Tag_Attacks_LSUp_A"
+  },
+  {
+    "exportKey": "Tag_Team_Mixed_Tag_Attacks_LSLeft_A",
+    "parserKey": "Tag_Team_Mixed_Tag_Attacks_LSLeft_A"
+  },
+  {
+    "exportKey": "Tag_Team_Mixed_Tag_Attacks_LSRight_A",
+    "parserKey": "Tag_Team_Mixed_Tag_Attacks_LSRight_A"
+  },
+  {
+    "exportKey": "Tag_Team_Mixed_Tag_Attacks_LSDown_A",
+    "parserKey": "Tag_Team_Mixed_Tag_Attacks_LSDown_A"
+  },
+  {
+    "exportKey": "Unlisted_Leg_Catch_1_",
+    "parserKey": "Unlisted_Leg_Catch_1_"
+  },
+  {
+    "exportKey": "Unlisted_Leg_Catch_1__1",
+    "parserKey": "Unlisted_Leg_Catch_1__1"
+  },
+  {
+    "exportKey": "Unknown__20",
+    "parserKey": "Unknown__15"
+  },
+  {
+    "exportKey": "Holds_Submission_RT_B_Foot_Catch",
+    "parserKey": "Holds_Submission_RT_B_Foot_Catch"
+  },
+  {
+    "exportKey": "Unlisted_Reversal_",
+    "parserKey": "Unlisted_Reversal_"
+  },
+  {
+    "exportKey": "Match_Types_Ladder_X",
+    "parserKey": "Match_Types_Ladder_X"
+  },
+  {
+    "exportKey": "Match_Types_Ladder_A",
+    "parserKey": "Match_Types_Ladder_A"
+  },
+  {
+    "exportKey": "Match_Types_Ladder_B",
+    "parserKey": "Match_Types_Ladder_B"
+  },
+  {
+    "exportKey": "Match_Types_Ladder_RT_A",
+    "parserKey": "Match_Types_Ladder_RT_A"
+  },
+  {
+    "exportKey": "Match_Types_Ladder_RT_Hold_A",
+    "parserKey": "Match_Types_Ladder_RT_Hold_A"
+  },
+  {
+    "exportKey": "Match_Types_Table_A_B",
+    "parserKey": "Match_Types_Table_A_B"
+  },
+  {
+    "exportKey": "Match_Types_Table_A_B_Table_In_Corner",
+    "parserKey": "Match_Types_Table_A_B_Table_In_Corner"
+  },
+  {
+    "exportKey": "Match_Types_Table_A_Table_Corner_Attack",
+    "parserKey": "Match_Types_Table_A_Table_Corner_Attack"
+  },
+  {
+    "exportKey": "Match_Types_Table_A_Opponent_on_Ropes",
+    "parserKey": "Match_Types_Table_A_Opponent_on_Ropes"
+  },
+  {
+    "exportKey": "Unknown__21",
+    "parserKey": "Unknown__16"
+  },
+  {
+    "exportKey": "Match_Types_Table_A_Opponent_on_Apron",
+    "parserKey": "Match_Types_Table_A_Opponent_on_Apron"
+  },
+  {
+    "exportKey": "Unknown__22",
+    "parserKey": "unk_6"
+  },
+  {
+    "exportKey": "Other_Attacks_Barricade_B",
+    "parserKey": "Other_Attacks_Barricade_B"
+  },
+  {
+    "exportKey": "Diving_Barricade_X_A_1",
+    "parserKey": "Diving_Barricade_X_A_1"
+  },
+  {
+    "exportKey": "Diving_Barricade_X_A_Supine_Opponent",
+    "parserKey": "Diving_Barricade_X_A_Supine_Opponent"
+  },
+  {
+    "exportKey": "Diving_Equipment_Box_X_A",
+    "parserKey": "Diving_Equipment_Box_X_A"
+  },
+  {
+    "exportKey": "Diving_Equipment_Box_X_A_Supine_Opponent",
+    "parserKey": "Diving_Equipment_Box_X_A_Supine_Opponent"
+  },
+  {
+    "exportKey": "Diving_Ledge_X_A",
+    "parserKey": "Diving_Ledge_X_A"
+  },
+  {
+    "exportKey": "Diving_Ledge_X_A_Supine_Opponent",
+    "parserKey": "Diving_Ledge_X_A_Supine_Opponent"
+  },
+  {
+    "exportKey": "Taunts_Standing_DPADLeft",
+    "parserKey": "Taunts_Standing_DPADLeft"
+  },
+  {
+    "exportKey": "Taunts_Standing_DPADLeft_1",
+    "parserKey": "Taunts_Standing_DPADLeft_1"
+  },
+  {
+    "exportKey": "Taunts_Standing_DPADLeft_2",
+    "parserKey": "Taunts_Standing_DPADLeft_2"
+  },
+  {
+    "exportKey": "Taunts_Standing_DPADLeft_3",
+    "parserKey": "Taunts_Standing_DPADLeft_3"
+  },
+  {
+    "exportKey": "Taunts_Standing_RT_DPADLeft",
+    "parserKey": "Taunts_Standing_RT_DPADLeft"
+  },
+  {
+    "exportKey": "Taunts_Corner_DPADLeft",
+    "parserKey": "Taunts_Corner_DPADLeft"
+  },
+  {
+    "exportKey": "Taunts_Corner_DPADLeft_1",
+    "parserKey": "Taunts_Corner_DPADLeft_1"
+  },
+  {
+    "exportKey": "Taunts_Corner_RT_DPADLeft",
+    "parserKey": "Taunts_Corner_RT_DPADLeft"
+  },
+  {
+    "exportKey": "Taunts_Top_Rope_DPADLeft",
+    "parserKey": "Taunts_Top_Rope_DPADLeft"
+  },
+  {
+    "exportKey": "Taunts_Top_Rope_DPADLeft_1",
+    "parserKey": "Taunts_Top_Rope_DPADLeft_1"
+  },
+  {
+    "exportKey": "Taunts_Top_Rope_RT_DPADLeft",
+    "parserKey": "Taunts_Top_Rope_RT_DPADLeft"
+  },
+  {
+    "exportKey": "Unlisted_",
+    "parserKey": "Unlisted_"
+  },
+  {
+    "exportKey": "Unlisted__1",
+    "parserKey": "Unlisted__1"
+  },
+  {
+    "exportKey": "Unlisted__2",
+    "parserKey": "Unlisted__2"
+  },
+  {
+    "exportKey": "Taunts_Middle_Rope_DPADLeft",
+    "parserKey": "Taunts_Middle_Rope_DPADLeft"
+  },
+  {
+    "exportKey": "Taunts_Middle_Rope_DPADLeft_1",
+    "parserKey": "Taunts_Middle_Rope_DPADLeft_1"
+  },
+  {
+    "exportKey": "Taunts_Middle_Rope_RT_DPADLeft",
+    "parserKey": "Taunts_Middle_Rope_RT_DPADLeft"
+  },
+  {
+    "exportKey": "Taunts_Apron_Facing_Ring_DPADLeft",
+    "parserKey": "Taunts_Apron_Facing_Ring_DPADLeft"
+  },
+  {
+    "exportKey": "Taunts_Apron_Facing_Ring_DPADLeft_1",
+    "parserKey": "Taunts_Apron_Facing_Ring_DPADLeft_1"
+  },
+  {
+    "exportKey": "Taunts_Apron_Facing_Ring_RT_DPADLeft",
+    "parserKey": "Taunts_Apron_Facing_Ring_RT_DPADLeft"
+  },
+  {
+    "exportKey": "Taunts_Apron_Facing_Ringside_DPADLeft",
+    "parserKey": "Taunts_Apron_Facing_Ringside_DPADLeft"
+  },
+  {
+    "exportKey": "Taunts_Apron_Facing_Ringside_DPADLeft_1",
+    "parserKey": "Taunts_Apron_Facing_Ringside_DPADLeft_1"
+  },
+  {
+    "exportKey": "Taunts_Apron_Facing_Ringside_RT_DPADLeft",
+    "parserKey": "Taunts_Apron_Facing_Ringside_RT_DPADLeft"
+  },
+  {
+    "exportKey": "Taunts_Standing_DPADRight",
+    "parserKey": "Taunts_Standing_DPADRight"
+  },
+  {
+    "exportKey": "Taunts_Standing_DPADRight_1",
+    "parserKey": "Taunts_Standing_DPADRight_1"
+  },
+  {
+    "exportKey": "Taunts_Standing_DPADRight_2",
+    "parserKey": "Taunts_Standing_DPADRight_2"
+  },
+  {
+    "exportKey": "Taunts_Standing_DPADRight_3",
+    "parserKey": "Taunts_Standing_DPADRight_3"
+  },
+  {
+    "exportKey": "Taunts_Standing_RT_DPADRight",
+    "parserKey": "Taunts_Standing_RT_DPADRight"
+  },
+  {
+    "exportKey": "Taunts_Standing_Opponent_Grounded_DPADRight",
+    "parserKey": "Taunts_Standing_Opponent_Grounded_DPADRight"
+  },
+  {
+    "exportKey": "Taunts_Standing_Opponent_Grounded_DPADRight_1",
+    "parserKey": "Taunts_Standing_Opponent_Grounded_DPADRight_1"
+  },
+  {
+    "exportKey": "Taunts_Standing_Opponent_Grounded_DPADRight_2",
+    "parserKey": "Taunts_Standing_Opponent_Grounded_DPADRight_2"
+  },
+  {
+    "exportKey": "Taunts_Standing_Opponent_Grounded_DPADRight_3",
+    "parserKey": "Taunts_Standing_Opponent_Grounded_DPADRight_3"
+  },
+  {
+    "exportKey": "Taunts_Standing_Opponent_Grounded_RT_DPADRight",
+    "parserKey": "Taunts_Standing_Opponent_Grounded_RT_DPADRight"
+  },
+  {
+    "exportKey": "Taunts_Corner_DPADRight",
+    "parserKey": "Taunts_Corner_DPADRight"
+  },
+  {
+    "exportKey": "Taunts_Corner_DPADRight_1",
+    "parserKey": "Taunts_Corner_DPADRight_1"
+  },
+  {
+    "exportKey": "Taunts_Corner_RT_DPADRight",
+    "parserKey": "Taunts_Corner_RT_DPADRight"
+  },
+  {
+    "exportKey": "Taunts_Top_Rope_DPADRight",
+    "parserKey": "Taunts_Top_Rope_DPADRight"
+  },
+  {
+    "exportKey": "Taunts_Top_Rope_DPADRight_1",
+    "parserKey": "Taunts_Top_Rope_DPADRight_1"
+  },
+  {
+    "exportKey": "Taunts_Top_Rope_RT_DPADRight",
+    "parserKey": "Taunts_Top_Rope_RT_DPADRight"
+  },
+  {
+    "exportKey": "Unlisted__3",
+    "parserKey": "Unlisted__3"
+  },
+  {
+    "exportKey": "Unlisted__4",
+    "parserKey": "Unlisted__4"
+  },
+  {
+    "exportKey": "Unlisted__5",
+    "parserKey": "Unlisted__5"
+  },
+  {
+    "exportKey": "Taunts_Middle_Rope_DPADRight",
+    "parserKey": "Taunts_Middle_Rope_DPADRight"
+  },
+  {
+    "exportKey": "Taunts_Middle_Rope_DPADRight_1",
+    "parserKey": "Taunts_Middle_Rope_DPADRight_1"
+  },
+  {
+    "exportKey": "Taunts_Middle_Rope_RT_DPADRight",
+    "parserKey": "Taunts_Middle_Rope_RT_DPADRight"
+  },
+  {
+    "exportKey": "Taunts_Apron_Facing_Ring_DPADRight",
+    "parserKey": "Taunts_Apron_Facing_Ring_DPADRight"
+  },
+  {
+    "exportKey": "Taunts_Apron_Facing_Ring_DPADRight_1",
+    "parserKey": "Taunts_Apron_Facing_Ring_DPADRight_1"
+  },
+  {
+    "exportKey": "Taunts_Apron_Facing_Ring_RT_DPADRight",
+    "parserKey": "Taunts_Apron_Facing_Ring_RT_DPADRight"
+  },
+  {
+    "exportKey": "Taunts_Apron_Facing_Ringside_DPADRight",
+    "parserKey": "Taunts_Apron_Facing_Ringside_DPADRight"
+  },
+  {
+    "exportKey": "Taunts_Apron_Facing_Ringside_DPADRight_1",
+    "parserKey": "Taunts_Apron_Facing_Ringside_DPADRight_1"
+  },
+  {
+    "exportKey": "Taunts_Apron_Facing_Ringside_RT_DPADRight",
+    "parserKey": "Taunts_Apron_Facing_Ringside_RT_DPADRight"
+  },
+  {
+    "exportKey": "Taunts_Wake_Up_In_Ring_DPADUp",
+    "parserKey": "Taunts_Wake_Up_In_Ring_DPADUp"
+  },
+  {
+    "exportKey": "Taunts_Wake_Up_In_Corner_DPADUp",
+    "parserKey": "Taunts_Wake_Up_In_Corner_DPADUp"
+  },
+  {
+    "exportKey": "Taunts_Wake_Up_Top_Rope_to_Ring_DPADUp",
+    "parserKey": "Taunts_Wake_Up_Top_Rope_to_Ring_DPADUp"
+  },
+  {
+    "exportKey": "Taunts_Wake_Up_Top_Rope_to_Ringside_DPADUp",
+    "parserKey": "Taunts_Wake_Up_Top_Rope_to_Ringside_DPADUp"
+  },
+  {
+    "exportKey": "Taunts_Wake_Up_Middle_Rope_DPADUp",
+    "parserKey": "Taunts_Wake_Up_Middle_Rope_DPADUp"
+  },
+  {
+    "exportKey": "Taunts_Wake_Up_Apron_to_Ring_DPADUp",
+    "parserKey": "Taunts_Wake_Up_Apron_to_Ring_DPADUp"
+  },
+  {
+    "exportKey": "Taunts_Wake_Up_Apron_To_Ringside_DPADUp",
+    "parserKey": "Taunts_Wake_Up_Apron_To_Ringside_DPADUp"
+  },
+  {
+    "exportKey": "Taunt_Underground_Match_DPADLeft",
+    "parserKey": "Taunt_Underground_Match_DPADLeft"
+  },
+  {
+    "exportKey": "Taunt_Underground_Match_DPADLeft_1",
+    "parserKey": "Taunt_Underground_Match_DPADLeft_1"
+  },
+  {
+    "exportKey": "Taunt_Underground_Match_DPADLeft_2",
+    "parserKey": "Taunt_Underground_Match_DPADLeft_2"
+  },
+  {
+    "exportKey": "Taunt_Underground_Match_DPADRight_Opponent_Standing",
+    "parserKey": "Taunt_Underground_Match_DPADRight_Opponent_Standing"
+  },
+  {
+    "exportKey": "Taunt_Underground_Match_DPADRight_Opponent_Standing_1",
+    "parserKey": "Taunt_Underground_Match_DPADRight_Opponent_Standing_1"
+  },
+  {
+    "exportKey": "Taunt_Underground_Match_RT_DPADRight_Opponent_Standing",
+    "parserKey": "Taunt_Underground_Match_RT_DPADRight_Opponent_Standing"
+  },
+  {
+    "exportKey": "Taunt_Underground_Match_DPADRight_Opponent_Grounded",
+    "parserKey": "Taunt_Underground_Match_DPADRight_Opponent_Grounded"
+  },
+  {
+    "exportKey": "Taunt_Underground_Match_DPADRight_Opponent_Grounded_1",
+    "parserKey": "Taunt_Underground_Match_DPADRight_Opponent_Grounded_1"
+  },
+  {
+    "exportKey": "Taunt_Underground_Match_RT_DPADRight_Opponent_Grounded",
+    "parserKey": "Taunt_Underground_Match_RT_DPADRight_Opponent_Grounded"
+  },
+  {
+    "exportKey": "Prematch_Warmup_Prematch1",
+    "parserKey": "Prematch_Warmup_Prematch1"
+  },
+  {
+    "exportKey": "Prematch_Warmup_Prematch2",
+    "parserKey": "Prematch_Warmup_Prematch2"
+  },
+  {
+    "exportKey": "Prematch_Warmup_Prematch3",
+    "parserKey": "Prematch_Warmup_Prematch3"
+  },
+  {
+    "exportKey": "Prematch_Title_Match_Champion_Prematch_Champion",
+    "parserKey": "Prematch_Title_Match_Champion_Prematch_Champion"
+  },
+  {
+    "exportKey": "Prematch_Title_Match_Challenger_Prematch_1_Challenger",
+    "parserKey": "Prematch_Title_Match_Challenger_Prematch_1_Challenger"
+  },
+  {
+    "exportKey": "Prematch_Title_Match_Challenger_Prematch_2_Challenger",
+    "parserKey": "Prematch_Title_Match_Challenger_Prematch_2_Challenger"
+  },
+  {
+    "exportKey": "WeightDetection_",
+    "parserKey": "WeightDetection_"
+  },
+  {
+    "exportKey": "WeightDetection__1",
+    "parserKey": "WeightDetection__1"
+  },
+  {
+    "exportKey": "WeightDetection__2",
+    "parserKey": "WeightDetection__2"
+  },
+  {
+    "exportKey": "WeightDetection__3",
+    "parserKey": "WeightDetection__3"
+  },
+  {
+    "exportKey": "WeightDetection__4",
+    "parserKey": "WeightDetection__4"
+  },
+  {
+    "exportKey": "WeightDetection__5",
+    "parserKey": "WeightDetection__5"
+  },
+  {
+    "exportKey": "WeightDetection__6",
+    "parserKey": "WeightDetection__6"
+  },
+  {
+    "exportKey": "WeightDetection__7",
+    "parserKey": "WeightDetection__7"
+  },
+  {
+    "exportKey": "WeightDetection__8",
+    "parserKey": "WeightDetection__8"
+  },
+  {
+    "exportKey": "WeightDetection__9",
+    "parserKey": "WeightDetection__9"
+  },
+  {
+    "exportKey": "WeightDetection__10",
+    "parserKey": "WeightDetection__10"
+  },
+  {
+    "exportKey": "WeightDetection__11",
+    "parserKey": "WeightDetection__11"
+  },
+  {
+    "exportKey": "WeightDetection__12",
+    "parserKey": "WeightDetection__12"
+  },
+  {
+    "exportKey": "WeightDetection__13",
+    "parserKey": "WeightDetection__13"
+  },
+  {
+    "exportKey": "WeightDetection__14",
+    "parserKey": "WeightDetection__14"
+  },
+  {
+    "exportKey": "WeightDetection__15",
+    "parserKey": "WeightDetection__15"
+  },
+  {
+    "exportKey": "WeightDetection__16",
+    "parserKey": "WeightDetection__16"
+  },
+  {
+    "exportKey": "WeightDetection__17",
+    "parserKey": "WeightDetection__17"
+  },
+  {
+    "exportKey": "WeightDetection__18",
+    "parserKey": "WeightDetection__18"
+  },
+  {
+    "exportKey": "WeightDetection__19",
+    "parserKey": "WeightDetection__19"
+  },
+  {
+    "exportKey": "WeightDetection__20",
+    "parserKey": "WeightDetection__20"
+  },
+  {
+    "exportKey": "WeightDetection__21",
+    "parserKey": "WeightDetection__21"
+  },
+  {
+    "exportKey": "WeightDetection__22",
+    "parserKey": "WeightDetection__22"
+  },
+  {
+    "exportKey": "WeightDetection__23",
+    "parserKey": "WeightDetection__23"
+  },
+  {
+    "exportKey": "WeightDetection__24",
+    "parserKey": "WeightDetection__24"
+  },
+  {
+    "exportKey": "WeightDetection__25",
+    "parserKey": "WeightDetection__25"
+  },
+  {
+    "exportKey": "WeightDetection__26",
+    "parserKey": "WeightDetection__26"
+  },
+  {
+    "exportKey": "WeightDetection__27",
+    "parserKey": "WeightDetection__27"
+  },
+  {
+    "exportKey": "WeightDetection__28",
+    "parserKey": "WeightDetection__28"
+  },
+  {
+    "exportKey": "WeightDetection__29",
+    "parserKey": "WeightDetection__29"
+  },
+  {
+    "exportKey": "WeightDetection__30",
+    "parserKey": "WeightDetection__30"
+  },
+  {
+    "exportKey": "WeightDetection__31",
+    "parserKey": "WeightDetection__31"
+  },
+  {
+    "exportKey": "WeightDetection__32",
+    "parserKey": "WeightDetection__32"
+  },
+  {
+    "exportKey": "WeightDetection__33",
+    "parserKey": "WeightDetection__33"
+  },
+  {
+    "exportKey": "WeightDetection__34",
+    "parserKey": "WeightDetection__34"
+  },
+  {
+    "exportKey": "WeightDetection__35",
+    "parserKey": "WeightDetection__35"
+  },
+  {
+    "exportKey": "ComboEnder_LSAway",
+    "parserKey": "ComboEnder_LSAway"
+  },
+  {
+    "exportKey": "ComboEnder_LSAway_1",
+    "parserKey": "ComboEnder_LSAway_1"
+  },
+  {
+    "exportKey": "ComboEnder_LSAway_2",
+    "parserKey": "ComboEnder_LSAway_2"
+  },
+  {
+    "exportKey": "ComboEnder_LSAway_3",
+    "parserKey": "ComboEnder_LSAway_3"
+  },
+  {
+    "exportKey": "ComboEnder_LSAway_4",
+    "parserKey": "ComboEnder_LSAway_4"
+  },
+  {
+    "exportKey": "ComboEnder_LSAway_5",
+    "parserKey": "ComboEnder_LSAway_5"
+  },
+  {
+    "exportKey": "ComboEnder_LSAway_6",
+    "parserKey": "ComboEnder_LSAway_6"
+  },
+  {
+    "exportKey": "ComboEnder_LSAway_7",
+    "parserKey": "ComboEnder_LSAway_7"
+  },
+  {
+    "exportKey": "ComboEnder_LSAway_8",
+    "parserKey": "ComboEnder_LSAway_8"
+  },
+  {
+    "exportKey": "ComboEnder_LSAway_9",
+    "parserKey": "ComboEnder_LSAway_9"
+  },
+  {
+    "exportKey": "ComboEnder_LSAway_10",
+    "parserKey": "ComboEnder_LSAway_10"
+  },
+  {
+    "exportKey": "ComboEnder_LSAway_11",
+    "parserKey": "ComboEnder_LSAway_11"
+  },
+  {
+    "exportKey": "ComboEnder_LSAway_12",
+    "parserKey": "ComboEnder_LSAway_12"
+  },
+  {
+    "exportKey": "ComboEnder_LSAway_13",
+    "parserKey": "ComboEnder_LSAway_13"
+  },
+  {
+    "exportKey": "ComboEnder_LSAway_14",
+    "parserKey": "ComboEnder_LSAway_14"
+  },
+  {
+    "exportKey": "ComboEnder_LSAway_15",
+    "parserKey": "ComboEnder_LSAway_15"
+  },
+  {
+    "exportKey": "ComboEnder_LSMiddle",
+    "parserKey": "ComboEnder_LSMiddle"
+  },
+  {
+    "exportKey": "ComboEnder_LSMiddle_1",
+    "parserKey": "ComboEnder_LSMiddle_1"
+  },
+  {
+    "exportKey": "ComboEnder_LSMiddle_2",
+    "parserKey": "ComboEnder_LSMiddle_2"
+  },
+  {
+    "exportKey": "ComboEnder_LSMiddle_3",
+    "parserKey": "ComboEnder_LSMiddle_3"
+  },
+  {
+    "exportKey": "ComboEnder_LSMiddle_4",
+    "parserKey": "ComboEnder_LSMiddle_4"
+  },
+  {
+    "exportKey": "ComboEnder_LSMiddle_5",
+    "parserKey": "ComboEnder_LSMiddle_5"
+  },
+  {
+    "exportKey": "ComboEnder_LSMiddle_6",
+    "parserKey": "ComboEnder_LSMiddle_6"
+  },
+  {
+    "exportKey": "ComboEnder_LSMiddle_7",
+    "parserKey": "ComboEnder_LSMiddle_7"
+  },
+  {
+    "exportKey": "ComboEnder_LSMiddle_8",
+    "parserKey": "ComboEnder_LSMiddle_8"
+  },
+  {
+    "exportKey": "ComboEnder_LSMiddle_9",
+    "parserKey": "ComboEnder_LSMiddle_9"
+  },
+  {
+    "exportKey": "ComboEnder_LSMiddle_10",
+    "parserKey": "ComboEnder_LSMiddle_10"
+  },
+  {
+    "exportKey": "ComboEnder_LSMiddle_11",
+    "parserKey": "ComboEnder_LSMiddle_11"
+  },
+  {
+    "exportKey": "ComboEnder_LSMiddle_12",
+    "parserKey": "ComboEnder_LSMiddle_12"
+  },
+  {
+    "exportKey": "ComboEnder_LSMiddle_13",
+    "parserKey": "ComboEnder_LSMiddle_13"
+  },
+  {
+    "exportKey": "ComboEnder_LSMiddle_14",
+    "parserKey": "ComboEnder_LSMiddle_14"
+  },
+  {
+    "exportKey": "ComboEnder_LSMiddle_15",
+    "parserKey": "ComboEnder_LSMiddle_15"
+  },
+  {
+    "exportKey": "ComboEnder_LSTowards",
+    "parserKey": "ComboEnder_LSTowards"
+  },
+  {
+    "exportKey": "ComboEnder_LSTowards_1",
+    "parserKey": "ComboEnder_LSTowards_1"
+  },
+  {
+    "exportKey": "ComboEnder_LSTowards_2",
+    "parserKey": "ComboEnder_LSTowards_2"
+  },
+  {
+    "exportKey": "ComboEnder_LSTowards_3",
+    "parserKey": "ComboEnder_LSTowards_3"
+  },
+  {
+    "exportKey": "ComboEnder_LSTowards_4",
+    "parserKey": "ComboEnder_LSTowards_4"
+  },
+  {
+    "exportKey": "ComboEnder_LSTowards_5",
+    "parserKey": "ComboEnder_LSTowards_5"
+  },
+  {
+    "exportKey": "ComboEnder_LSTowards_6",
+    "parserKey": "ComboEnder_LSTowards_6"
+  },
+  {
+    "exportKey": "ComboEnder_LSTowards_7",
+    "parserKey": "ComboEnder_LSTowards_7"
+  },
+  {
+    "exportKey": "ComboEnder_LSTowards_8",
+    "parserKey": "ComboEnder_LSTowards_8"
+  },
+  {
+    "exportKey": "ComboEnder_LSTowards_9",
+    "parserKey": "ComboEnder_LSTowards_9"
+  },
+  {
+    "exportKey": "ComboEnder_LSTowards_10",
+    "parserKey": "ComboEnder_LSTowards_10"
+  },
+  {
+    "exportKey": "ComboEnder_LSTowards_11",
+    "parserKey": "ComboEnder_LSTowards_11"
+  },
+  {
+    "exportKey": "ComboEnder_LSTowards_12",
+    "parserKey": "ComboEnder_LSTowards_12"
+  },
+  {
+    "exportKey": "ComboEnder_LSTowards_13",
+    "parserKey": "ComboEnder_LSTowards_13"
+  },
+  {
+    "exportKey": "ComboEnder_LSTowards_14",
+    "parserKey": "ComboEnder_LSTowards_14"
+  },
+  {
+    "exportKey": "ComboEnder_LSTowards_15",
+    "parserKey": "ComboEnder_LSTowards_15"
+  },
+  {
+    "exportKey": "ComboChain_LSAway",
+    "parserKey": "ComboChain_LSAway"
+  },
+  {
+    "exportKey": "ComboChain_LSMiddle",
+    "parserKey": "ComboChain_LSMiddle"
+  },
+  {
+    "exportKey": "ComboChain_LSTowards",
+    "parserKey": "ComboChain_LSTowards"
+  }
+]

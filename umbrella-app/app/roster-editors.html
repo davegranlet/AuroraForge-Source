@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<title>AuroraForge — Roster & Registration Editors</title>
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/aurora-crystal.css">
+<style>
+  .re-alert { padding:12px 14px; border:1px solid #6b5322; border-radius:10px; background:#2a2210; color:#ffd477; margin:12px 0; }
+  .re-actions { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin:12px 0; }
+  .re-path { font-family:Consolas,monospace; font-size:12px; color:var(--text-dim); overflow-wrap:anywhere; }
+  .re-table-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:10px; margin:12px 0; }
+  .re-table-card { padding:11px 13px; border:1px solid var(--crystal-line); border-radius:10px; background:var(--surface2); }
+  .re-table-card strong { display:block; font-size:13px; }
+  .re-table-card small { display:block; color:var(--text-mute); font-size:11px; margin-top:3px; overflow-wrap:anywhere; }
+  .re-table-card .ok { color:#72dfa8; } .re-table-card .missing { color:#ff9b9b; }
+  .re-form-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:12px; margin:12px 0; }
+  .re-form-grid label { display:flex; flex-direction:column; gap:5px; font-size:12px; color:var(--text-mute); }
+  .re-form-grid input,.re-form-grid select { background:var(--code-bg); color:var(--text); border:1px solid var(--crystal-line); border-radius:7px; padding:8px 9px; font:13px Consolas,monospace; }
+  .re-check { display:flex; gap:8px; align-items:flex-start; margin:8px 0; font-size:13px; color:var(--text-dim); }
+  .re-check input { margin-top:3px; }
+  .re-section { margin-top:14px; padding-top:14px; border-top:1px solid var(--crystal-line); }
+  .re-section h2 { margin:0 0 4px; }
+  .re-section p { margin:0; color:var(--text-mute); font-size:12px; }
+  .re-result { max-height:420px; overflow:auto; padding:12px; border:1px solid var(--crystal-line); border-radius:10px; background:var(--code-bg); font:12px Consolas,monospace; color:var(--text-dim); white-space:pre-wrap; overflow-wrap:anywhere; }
+  .re-disabled { opacity:.55; }
+  .re-roster-tools { display:flex; gap:10px; align-items:center; margin:10px 0; }
+  .re-roster-tools input { background:var(--code-bg); color:var(--text); border:1px solid var(--crystal-line); border-radius:7px; padding:8px 9px; font:13px Consolas,monospace; }
+  .re-roster-list { max-height:320px; overflow:auto; display:grid; grid-template-columns:repeat(auto-fill,minmax(110px,1fr)); gap:6px; }
+  .re-roster-id { padding:7px 9px; background:var(--code-bg); border:1px solid var(--crystal-line); border-radius:6px; font:12px Consolas,monospace; }
+</style>
+</head>
+<body class="desktop-studio-shell">
+<div class="app-shell">
+  <aside class="app-sidebar">
+    <div class="app-brand"><div class="app-mark app-mark-logo"><img src="assets/img/aurora-forge-mark.png" alt="AuroraForge logo"></div><div><div class="app-brand-title">AuroraForge</div><div class="app-brand-sub">by VikingStudios</div></div></div>
+    <nav class="app-side-nav" aria-label="Primary app navigation">
+      <a class="app-nav-link" href="setup.html"><span class="nav-ico">☷</span><span><strong>Setup</strong><small>Games and folders</small></span></a>
+      <a class="app-nav-link active" href="not-tribute.html"><span class="nav-ico">◈</span><span><strong>The Furnace</strong><small>Editors and tools</small></span></a>
+      <a class="app-nav-link" href="about.html"><span class="nav-ico">ⓘ</span><span><strong>About</strong><small>Build and boundaries</small></span></a>
+    </nav>
+    <div class="app-sidebar-card"><div class="mini-label">Preserved-graph writers</div><strong>Clone one row. Keep every old row.</strong><span>Every write is backed up outside the payload before the changed table is saved.</span></div>
+  </aside>
+  <main class="app-main">
+    <section class="app-topbar"><div><div class="eyebrow">AuroraForge · WWE 2K26 registration tables</div><h1>Roster &amp; Registration Editors</h1><p class="sub">Dedicated screens for wrestler slots, attire inventory, character details, teams, renders/faces, movesets, and CAM move data.</p></div></section>
+    <div class="wrap app-wrap">
+      <section class="ai-panel app-panel">
+        <div class="section-label" style="margin-top:0;">Project folder</div>
+        <div class="re-actions">
+          <button class="ai-btn" id="reChoose" type="button">Choose ModsGoHere / Project Folder</button>
+          <span class="re-path" id="reRoot">No project selected.</span>
+        </div>
+        <p class="es-muted">Shared English SDB: <code id="reSharedSdb">not configured</code></p>
+        <p class="es-muted">The selected project sets the app-wide shared SDB location. English names are written only to its ModsGoHere/Sdb/ENG.sdb; choose a project folder that contains ModsGoHere or that folder itself.</p>
+        <div class="re-alert"><strong>Experimental preserved-graph writers.</strong> These screens clone an existing row and append it. They preserve every old row, write a backup outside the payload, and report before/after SHA-256. Structural success does not prove that a new slot appears in game; test a rollback and a controlled in-game slot before calling it production-safe.</div>
+      </section>
+
+      <section class="ai-panel app-panel" id="reStatusPanel" hidden>
+        <div class="section-label" style="margin-top:0;">Detected tables</div>
+        <div class="re-table-grid" id="reTables"></div>
+      </section>
+
+      <section class="ai-panel app-panel re-section" id="rosterListPanel" hidden>
+        <h2>Roster Slots</h2>
+        <p id="rosterListCount">CharacterMapping IDs read from the selected project.</p>
+        <div class="re-roster-tools"><label for="rosterFilter">Filter by ID</label><input id="rosterFilter" type="search" inputmode="numeric" placeholder="Type an ID"></div>
+        <div class="re-roster-list" id="rosterList" aria-live="polite"></div>
+      </section>
+
+      <section class="ai-panel app-panel re-section" id="characterMappingEditor" hidden>
+        <h2>Character Mapping Editor</h2>
+        <p>Change fields on one selected mapping row. Blank or absent fields are not created. Unknown fields keep their unknown labels. This operation does not edit character files or rewrite the related roster profile; those effects need separate verified support.</p>
+        <div class="re-form-grid"><label>Mapping row <select id="cmRow"></select></label></div>
+        <div class="re-form-grid" id="cmFields"></div>
+        <div class="re-actions"><button class="ai-btn" id="cmSave" type="button" disabled>Save Character Mapping Changes</button><span class="re-path" id="cmHint"></span></div>
+        <div class="re-section">
+          <h3>Save New Mapping Row</h3>
+          <p>Clones the selected row's schema and current field values under a new wrestler ID. This updates CharacterMapping only; it does not create a complete character slot or save the related roster profile.</p>
+          <div class="re-form-grid"><label>New wrestler ID <input id="cmNewId" type="number" min="0" max="65535" value="15000"></label></div>
+          <div class="re-actions"><button class="ai-btn secondary" id="cmSaveNew" type="button" disabled>Save New Mapping Row</button></div>
+        </div>
+        <div class="re-section">
+          <h3>Replace the selected wrestler ID</h3>
+          <p>Changes only the selected mapping row's wrestler-ID field (u16). It refuses a new ID that already exists in this table (the refusal names both rows) and refuses a row that no longer holds the ID this form loaded. The ID is also checked against CharProfileTable, CharProfilePro, FaceTextures and CostumesTable when those tables exist; an ID owned by any of them is refused so two characters cannot silently share a slot. Profiles, movesets, faces, attires, and the shared SDB are not changed.</p>
+          <div class="re-form-grid"><label>Replacement wrestler ID <input id="cmReplaceId" type="number" min="0" max="65535" placeholder="Enter the new ID"></label></div>
+          <div class="re-actions"><button class="ai-btn secondary" id="cmReplaceApply" type="button" disabled>Replace Wrestler ID</button><span class="re-path" id="cmReplaceHint">Choose a mapping row.</span></div>
+        </div>
+      </section>
+
+      <section class="ai-panel app-panel re-section" id="attires" hidden>
+        <h2>Attire Inventory</h2>
+        <p>Reads the measured CostumesTable link ID, wrestler ID, attire number, and raw <code>unk_1</code> value. Alternate slots can be duplicated or removed below, and a new native attire can be registered with <strong>Add a native alternate attire</strong>.</p>
+        <div class="re-form-grid"><label>Wrestler <select id="attireWrestler"></select></label></div>
+        <p id="attireInventoryHint" class="re-path"></p>
+        <p id="attireInventoryCount">Choose a wrestler.</p>
+        <div class="re-roster-list" id="attireInventoryRows" aria-live="polite"></div>
+        <div class="re-section" id="attireEntryEditor">
+          <h3>Duplicate or remove an attire entry</h3>
+          <p><strong>Duplicate</strong> re-registers the selected CostumesTable row under a free alternate slot. It writes <code>Characters/CostumesTable.jsfb</code>, <code>Characters/CharacterMapping.jsfb</code> and <code>Roster/CharProfileTable.jsfb</code>: the new slot reuses the source attire's measured asset hashes and menu string, so no character files are copied and the shared <code>Sdb/ENG.sdb</code> is not written. <strong>Remove</strong> deletes the same three linked rows for an alternate attire; the outfit files and the menu string stay in place, and each table is rewritten through a backup/journal transaction in the project's <code>.aurora-backups</code> folder. Removal shrinks each table by four bytes and leaves the old row bytes unreferenced. Default attire slot 0 is refused by both operations.</p>
+          <div class="re-form-grid">
+            <label>Wrestler <select id="attireEditWrestler"></select></label>
+            <label>CostumesTable row <select id="attireEditRow"></select></label>
+            <label>New alternate slot for duplicate (blank = next free) <input id="attireDupSlot" type="number" min="1" max="25" placeholder="Next free slot"></label>
+          </div>
+          <div class="re-actions">
+            <button class="ai-btn secondary" id="attireDuplicateApply" type="button" disabled>Duplicate Attire Registration</button>
+            <button class="ai-btn secondary" id="attireRemoveApply" type="button" disabled>Remove Attire Registration</button>
+            <span class="re-path" id="attireEditHint">Choose a wrestler and costume row.</span>
+          </div>
+          <div class="re-form-grid"><label style="display:flex;gap:8px;align-items:center"><input id="attireWorkOnCopy" type="checkbox"> Work on a copy of the project (original tables stay untouched)</label></div>
+        </div>
+        <h3>Add a native alternate attire</h3>
+        <p>Choose a native single-outfit folder containing its attire MCD/MTLS pair and BaseModel folder, or register files already arranged in this project. Source files are preserved. Supported material references are updated for the new paths; unknown reference layouts are refused. Mesh conversion is not performed; use files prepared for this wrestler.</p>
+        <p>Native file intake is experimental. Aurora's baker generates texture metadata for supported block-compressed 2D DDS files. Embedded outfit references and game playback still require validation.</p>
+        <div class="re-form-grid">
+          <label>Asset location <select id="addAttireAssetMode"><option value="prepared">Files already in this project</option><option value="import">Copy a native outfit folder</option></select></label>
+          <label>Original game folder (only if the source lost its Characters layout) <input id="addAttireSourceVirtual" type="text" placeholder="characters/original_wrestler/default_attire"></label>
+          <label>Wrestler <select id="addAttireWrestler"></select></label>
+          <label>Menu name <input id="addAttireName" type="text" placeholder="Alternate outfit name"></label>
+          <label>Prepared folder name <input id="addAttireFolder" type="text" placeholder="MyOutfit"></label>
+          <label>Alternate slot <input id="addAttireSlot" type="number" min="1" max="25" placeholder="Choose next free slot"></label>
+          <label>Menu render <select id="addAttireRender"><option value="default">Reuse existing default render</option><option value="custom">Prepared custom DDS render</option></select></label>
+        </div>
+        <div class="re-actions"><button class="ai-btn secondary" id="addAttireChooseSource" type="button">Choose Outfit Folder</button><span id="addAttireSourcePath" class="re-path">No source selected.</span></div>
+        <div class="re-actions"><button class="ai-btn secondary" id="addAttireChooseRender" type="button">Choose Custom DDS</button><span id="addAttireRenderPath" class="re-path">No custom render selected.</span></div>
+        <div class="re-actions"><button class="ai-btn secondary" id="addAttireCheck" type="button" disabled>Check Attire</button><button class="ai-btn" id="addAttireSave" type="button" disabled>Add Attire and Menu Name</button></div>
+        <p id="addAttireHint" class="re-path" role="status"></p>
+      </section>
+
+      <section class="ai-panel app-panel re-section" id="wrestler">
+        <h2>1. Wrestler Slot</h2>
+        <p>Append a CharacterMapping row, then optionally clone the profile-table, profile-pro, and face-texture rows with the same new ID. A readable name is written to the one shared <code>Sdb/ENG.sdb</code> and linked through the cloned profile row's measured name field (index 7).</p>
+        <div class="re-form-grid">
+          <label>New wrestler ID <input id="wsNewId" type="number" min="0" max="65535" value="15000"></label>
+          <label>Template wrestler ID <select id="wsTemplateId"></select></label>
+          <label>Readable name (optional) <input id="wsName" type="text" placeholder="e.g. AURORA TEST"></label>
+          <label>Entrance template ID (optional) <input id="wsEntranceTemplateId" type="number" min="0" max="65535" placeholder="Keep copied link"></label>
+          <label>Victory template ID (optional) <input id="wsVictoryTemplateId" type="number" min="0" max="65535" placeholder="Keep copied link"></label>
+        </div>
+        <label class="re-check"><input type="checkbox" id="wsProfileTable" checked> Append a CharProfileTable row</label>
+        <label class="re-check"><input type="checkbox" id="wsProfilePro" checked> Append a CharProfilePro row</label>
+        <label class="re-check"><input type="checkbox" id="wsFaceTexture" checked> Append a FaceTextures row</label>
+        <div class="re-actions"><button class="ai-btn" id="wsApply" type="button" disabled>Create Wrestler Slot</button><span class="re-path" id="wsHint"></span></div>
+        <p class="re-path">A readable name requires the CharProfileTable row and a configured shared ModsGoHere/Sdb/ENG.sdb. Names already used by another wrestler are refused; an unused existing string is reused instead of duplicated.</p>
+      </section>
+
+      <section class="ai-panel app-panel re-section" id="deleteWrestlerPanel" hidden>
+        <h2>Delete a Wrestler Slot</h2>
+        <div class="re-alert"><strong>Destructive, offline project edit.</strong> Deleting a slot removes its roster registration from this project. It is not an in-game delete and it does not remove character/outfit files. A hash-verified backup and transaction journal are written to the project's <code>.aurora-backups</code> folder before any table is replaced.</div>
+        <p>Deleting wrestler slot <em>N</em> removes every <code>CharacterMapping</code> row for <em>N</em> (all attires), its one linked <code>CharProfileTable</code> row (the row's profile-attire entries become unreachable with it), and only when they are provably linked: its <code>CostumesTable</code> rows, its <code>FaceTextures</code> row and a <code>CharProfilePro</code> row carrying the measured mirrored wrestler ID. The shared <code>Sdb/ENG.sdb</code> menu string, movesets, entrance/victory data, teams, arena data and character assets are <strong>not</strong> changed; existing team, moveset, entrance or victory records may still name the deleted ID. A slot with more than one attire is refused unless every attire is explicitly included. Native IDs below 100 and 65535 are protected.</p>
+        <div class="re-form-grid">
+          <label>Wrestler ID to delete <input id="deleteWrestlerId" type="number" min="100" max="65534" placeholder="e.g. 14002"></label>
+          <label>Type <code>DELETE &lt;id&gt;</code> to confirm <input id="deleteWrestlerConfirm" type="text" autocomplete="off" placeholder="DELETE 14002"></label>
+        </div>
+        <label class="re-check"><input type="checkbox" id="deleteWrestlerRemoveAll"> This slot has more than one attire — delete every attire</label>
+        <label class="re-check"><input type="checkbox" id="deleteWrestlerWorkOnCopy"> Work on a copy of the project (original tables stay untouched)</label>
+        <div class="re-actions"><button class="ai-btn secondary" id="deleteWrestlerApply" type="button" disabled>Delete Wrestler Slot</button><span class="re-path" id="deleteWrestlerHint">Enter the wrestler ID to inspect it.</span></div>
+      </section>
+
+      <section class="ai-panel app-panel re-section" id="details">
+        <h2>Character Attributes</h2>
+        <p>Load a wrestler's Default profile from this project, then edit mapped attributes, AI tendencies, hit-point ratios, and personality traits. Attribute bytes are indexes 0–23, AI tendencies are indexes 24–50 (index 43 is unmapped and read-only), hit-point ratios are the four optional HP bytes, and personality traits use −100 to +100. Personality labels show the negative and positive ends of each scale. Unmapped bytes, optional fields you have not set, and trailing data stay unchanged. This edits project data, not the live game save. Profile transfer and in-game acceptance remain separate work.</p>
+        <div class="re-form-grid"><label>Wrestler <select id="attributeWrestler"></select></label></div>
+        <div class="re-actions"><button class="ai-btn secondary" id="attributeLoad" type="button" disabled>Load Attributes</button><button class="ai-btn" id="attributeSave" type="button" disabled>Save Attribute Changes</button></div>
+        <div class="re-actions"><button class="ai-btn secondary" id="attributeImport" type="button" disabled>Import Attribute JSON</button><button class="ai-btn secondary" id="attributeExport" type="button" disabled>Export Attribute JSON</button><button class="ai-btn secondary" id="attributeCalculate" type="button" disabled>Calculate Reference OVR</button></div>
+        <p id="attributeRating" class="re-path">Load attributes to calculate the reference overall rating.</p>
+        <p>Import loads mapped JSON values into this form; Save applies them to the selected wrestler. Export includes the current form values without saving the project. These files transfer mapped attributes only. The reference JSON uses historical Ground Grap/Ground Strike key ordering; imports report ignored fields. Reference OVR follows the observed editor formula and is not a verified game rating.</p>
+        <p id="attributeHint" class="re-path" role="status"></p>
+        <div class="re-form-grid" id="attributeFields"></div>
+        <h2>2. Character Details</h2>
+        <p>Append or clone the character profile rows used by the roster and presentation tables.</p>
+        <div class="re-form-grid">
+          <label>New character ID <input id="cdNewId" type="number" min="0" max="65535" value="15010"></label>
+          <label>Template character ID <select id="cdTemplateId"></select></label>
+        </div>
+        <label class="re-check"><input type="checkbox" id="cdProfileTable" checked> CharProfileTable row</label>
+        <label class="re-check"><input type="checkbox" id="cdProfilePro" checked> CharProfilePro row</label>
+        <div class="re-actions"><button class="ai-btn" id="cdApply" type="button" disabled>Create Character Details</button><span class="re-path" id="cdHint"></span></div>
+        <div class="section-label">Character type (UNLOCK/TYPE)</div>
+        <div class="re-form-grid">
+          <label>Wrestler ID <input id="typeWrestlerId" type="number" min="0" max="65535" value="273"></label>
+          <label>Type <select id="typeValue">
+            <option value="0">LOCKED</option>
+            <option value="1" selected>WRESTLER</option>
+            <option value="2">MANAGER</option>
+            <option value="3">NPC</option>
+            <option value="4">UNK4</option>
+            <option value="5">REFEREE</option>
+          </select></label>
+        </div>
+        <div class="re-actions"><button class="ai-btn secondary" id="typeLoad" type="button">Load type</button><button class="ai-btn" id="typeSave" type="button">Save type</button><span class="re-path" id="typeHint"></span></div>
+      </section>
+
+      <section class="ai-panel app-panel re-section" id="teams">
+        <h2>3. Teams &amp; Stables</h2>
+        <p>Clone a team row and its detail record with a new team ID.</p>
+        <div class="re-form-grid">
+          <label>New team ID <input id="teamNewId" type="number" min="0" max="65535" value="15020"></label>
+          <label>Template team ID <select id="teamTemplateId"></select></label>
+        </div>
+        <div class="re-actions"><button class="ai-btn" id="teamApply" type="button" disabled>Create Team Row</button><span class="re-path" id="teamHint"></span></div>
+      </section>
+
+      <section class="ai-panel app-panel re-section" id="renders">
+        <h2>4. Renders &amp; Faces</h2>
+        <p>Clone the face-texture registration row. The face hash is copied from the template; recalibrate the visual asset separately.</p>
+        <div class="re-form-grid">
+          <label>New face ID <input id="renderNewId" type="number" min="0" max="65535" value="15030"></label>
+          <label>Template face ID <select id="renderTemplateId"></select></label>
+        </div>
+        <div class="re-actions"><button class="ai-btn" id="renderApply" type="button" disabled>Create Render/Face Row</button><span class="re-path" id="renderHint"></span></div>
+      </section>
+
+      <section class="ai-panel app-panel re-section" id="entvic">
+        <h2>Entrance &amp; Victory Profile Transfer — Experimental</h2>
+        <p>Load a wrestler's project settings, import or edit profile JSON, then check and save the linked entrance, victory, GFX and character-profile records together. Missing JSON values use zero defaults. The project needs all four tables. Live saves are not supported; in-game acceptance remains unverified. The shared SDB is unchanged.</p>
+        <label>Wrestler <select id="evWrestler"></select></label>
+        <div class="re-actions"><button class="ai-btn" id="evLoad" type="button" disabled>Load Profile</button><button class="ai-btn" id="evImport" type="button" disabled>Import JSON</button><button class="ai-btn" id="evExport" type="button" disabled>Export JSON</button><button class="ai-btn" id="evCheck" type="button" disabled>Check Transfer</button><button class="ai-btn" id="evSave" type="button" disabled>Save Linked Files</button></div>
+        <p id="evHint">Load a profile to begin.</p><label>Profile JSON <textarea id="evDocument" rows="14" spellcheck="false" style="width:100%;font-family:monospace" disabled></textarea></label>
+      </section>
+      <section class="ai-panel app-panel re-section" id="movesets">
+        <h2>5. Native Moveset Editor — Experimental</h2>
+        <div class="re-form-grid">
+          <label>Wrestler <select id="msWrestler"></select></label>
+          <label>Export format <select id="msFormat"><option value="tribute" selected>Named moveset JSON</option><option value="aurora">Complete Aurora graph JSON</option></select></label>
+          <label>Named JSON import <select id="msImportMode"><option value="replace" selected>Replace supported settings</option><option value="merge">Apply only supplied settings</option></select></label>
+        </div>
+        <p>Import or export named moves, AI settings and sequences, or use complete Aurora graph JSON to transfer every supported field. Import previews changes; Save applies them with a backup. Named imports preserve fields outside that format in either mode; graph imports replace the complete moveset and ignore the named-import mode. This editor changes project data, not live game saves or the shared SDB. Named-format comparison and in-game acceptance remain pending.</p>
+        <p>Replace uses reference defaults for missing supported settings: missing named slots become zero. Apply only supplied settings keeps omitted values.</p>
+        <div class="re-actions"><button class="ai-btn" id="msLoad" type="button" disabled>Load Moveset</button><button class="ai-btn" id="msImport" type="button" disabled>Import Moveset JSON</button><button class="ai-btn" id="msExport" type="button" disabled>Export Moveset JSON</button><button class="ai-btn" id="msApply" type="button" disabled>Save Moveset</button><span class="re-path" id="msHint"></span></div>
+        <label>Typed moveset JSON <textarea id="msDocument" rows="18" spellcheck="false" style="width:100%;font-family:monospace" disabled></textarea></label>
+      </section>
+
+      <section class="ai-panel app-panel re-section" id="movedata">
+        <h2>6. CAM Move Data</h2>
+        <p>Clone a CAM move record with the same measured shape. The shape supplies the required vsize/osize; the template supplies the cloned payload.</p>
+        <div class="re-form-grid">
+          <label>Record shape <select id="mdShape"></select></label>
+          <label>Template motion ID <select id="mdTemplateMotion"></select></label>
+          <label>New motion ID <input id="mdNewId" type="number" min="0" max="65535" value="15040"></label>
+        </div>
+        <div class="re-actions"><button class="ai-btn" id="mdApply" type="button" disabled>Create CAM Move Row</button><span class="re-path" id="mdHint"></span></div>
+      </section>
+
+      <section class="ai-panel app-panel re-section" id="arenas">
+        <h2>7. Arena Slots and Names</h2>
+        <p>Create a new arena ID and English display name. Aurora adds the name to ENG.sdb and links the ArenaData row to it. Arena models, stage, thumbnail, commentary, and other show assets still need their own setup.</p>
+        <div class="re-form-grid">
+          <label>Template arena ID <select id="arenaTemplateId"></select></label>
+          <label>New arena ID <input id="arenaNewId" type="number" min="0" max="65535" value="200"></label>
+          <label>New arena name <input id="arenaName" type="text" placeholder="Enter the arena name"></label>
+        </div>
+        <div class="re-actions"><button class="ai-btn" id="arenaApply" type="button" disabled>Create Arena ID and Name</button><span class="re-path" id="arenaHint"></span></div>
+        <div class="re-section" id="arenaRename">
+          <h3>Rename an existing arena</h3>
+          <p>Creates a new English SDB string and changes only the selected ArenaData row’s name link. The old name string remains in ENG.sdb.</p>
+          <div class="re-form-grid">
+            <label>Arena ID <select id="arenaRenameId"></select></label>
+            <label>Replacement name <input id="arenaRenameName" type="text" placeholder="Enter the new arena name"></label>
+          </div>
+          <div class="re-actions"><button class="ai-btn secondary" id="arenaRenameApply" type="button" disabled>Rename Arena</button><span class="re-path" id="arenaRenameHint"></span></div>
+        </div>
+      </section>
+
+      <section class="ai-panel app-panel re-section" id="reResultPanel" hidden>
+        <div class="section-label" style="margin-top:0;">Write proof</div>
+        <div class="re-result" id="reResult"></div>
+      </section>
+
+      <section class="ai-panel app-panel re-section">
+        <div class="section-label" style="margin-top:0;">Locations and referees</div>
+        <p class="re-note">Read <code>Roster/LocationsData.jsfb</code> and <code>Roster/RefereeSelect.jsfb</code>. Field copies and duplicated rows are written to files you choose; the source folder is never modified. Rows without an identity field can be inspected but not duplicated.</p>
+        <div class="re-actions">
+          <button class="ai-btn secondary" id="rosterTablesChooseRoot" type="button">Choose folder…</button>
+          <button class="ai-btn" id="rosterTablesLoad" type="button">Load roster tables</button>
+          <select id="rosterTablesTable">
+            <option value="Roster/LocationsData.jsfb">LocationsData</option>
+            <option value="Roster/RefereeSelect.jsfb">RefereeSelect</option>
+          </select>
+          <span class="re-path" id="rosterTablesSummary"></span>
+        </div>
+        <div style="max-height:320px;overflow:auto;border:1px solid #2a3a4a;border-radius:8px">
+          <table style="width:100%;border-collapse:collapse;font-size:12px">
+            <thead><tr><th style="text-align:left;padding:6px 8px">#</th><th style="text-align:left;padding:6px 8px">Identity</th><th style="text-align:left;padding:6px 8px">Supported</th><th style="text-align:left;padding:6px 8px">Fields</th></tr></thead>
+            <tbody id="rosterTablesRows"><tr><td colspan="4" style="padding:8px">Load the roster tables to list rows.</td></tr></tbody>
+          </table>
+        </div>
+        <div class="re-actions">
+          <label>New identity for duplicate <input id="rosterTablesNewId" type="number" min="1" step="1" placeholder="e.g. 40000"></label>
+          <button class="ai-btn secondary" id="rosterTablesDuplicate" type="button" disabled>Duplicate selected row…</button>
+        </div>
+        <div id="rosterTablesDetail" class="re-note">Select a row to inspect its fields.</div>
+        <div class="re-actions">
+          <label>Field <input id="rosterTablesField" type="text" readonly></label>
+          <label>New value <input id="rosterTablesValue" type="text" placeholder="decimal, 0x hex, or f:1.5"></label>
+          <button class="ai-btn secondary" id="rosterTablesSave" type="button" disabled>Save edited copy…</button>
+        </div>
+        <div id="rosterTablesStatus" class="copy-status" role="status"></div>
+      </section>
+
+      <section class="ai-panel app-panel re-section" id="tableFields">
+        <h2>9. Table field editor</h2>
+        <p>Every addressable field of the selected registration table, with reference fields marked. A save writes a separate copy, reads the value back and leaves the source untouched. A record with no four-byte slot is refused with its size. Very large tables list a bounded view and say so.</p>
+        <div class="re-form-grid">
+          <label>Table <select id="tfKey"></select></label>
+          <label>Table offset <input id="tfTable" type="number" min="0" step="1" value="0"></label>
+          <label class="re-actions"><button class="ai-btn secondary" id="tfList" type="button">List fields</button></label>
+        </div>
+        <p id="tfNote">Choose a table and list its fields.</p>
+        <div id="tfRows" class="re-table-wrap"></div>
+        <div class="re-form-grid">
+          <label>Slot <input id="tfSlot" type="text" placeholder="0"></label>
+          <label>New value <input id="tfValue" type="text" placeholder="decimal, 0x hex, f:1.5, or a path hash"></label>
+          <label class="re-actions"><button class="ai-btn" id="tfSave" type="button" disabled>Save edited copy…</button></label>
+        </div>
+      </section>
+
+      <div id="reStatus" class="copy-status" role="status"></div>
+    </div>
+    <footer class="app-footer">AuroraForge · VikingStudios · Roster &amp; Registration Editors</footer>
+  </main>
+</div>
+<script src="assets/js/desktop-bridge.js"></script>
+<script src="assets/js/roster-editors.js"></script>
+<script src="assets/js/roster-tables.js"></script>
+</body>
+</html>

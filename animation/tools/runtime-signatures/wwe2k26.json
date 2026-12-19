@@ -1,0 +1,318 @@
+{
+ "schema": "aurora-forge/runtime-signatures/v1",
+ "game": "WWE 2K26",
+ "imageBase": "0x140000000",
+ "updatedAt": "2026-11-02",
+ "notes": [
+  "Anchors are verified against the exact installed image and fail closed: a capability with a failed anchor must stay disabled.",
+  "Resolved means only that the bytes are present. It does not mean a hook exists, has been tested, or is safe to enable.",
+  "The archive anchors below are the same ones the shipped loader profile uses; they are recorded here so the survey and the loader agree."
+ ],
+ "builds": [
+  {
+   "name": "Steam 2026-10-28",
+   "sha256": "7f9c2461bdb4a662d8a25012baeaec73ce0c7f0429c6b77395bbe9232f63fdd5",
+   "bytes": 1027510048,
+   "verifiedAt": "2026-11-02",
+   "evidence": "loaders/Secure-DataCtrlLink-WWE2K26/src/core/profiles.cpp kProfiles entry 'Steam 2026-10-28'; anchors independently re-read from the installed image on 2026-11-02"
+  }
+ ],
+ "capabilities": [
+  {
+   "id": "archive-mount",
+   "title": "CAK mount hook",
+   "area": "archive",
+   "status": "resolved",
+   "evidence": "src/core/profiles.cpp mount_rva 0x28146E1",
+   "anchors": [
+    {
+     "kind": "rvaBytes",
+     "label": "mount prologue",
+     "rva": "0x28146E1",
+     "hex": "53555657415641574883EC78488B054CC9E6014833C44889442460418BE9418B"
+    }
+   ]
+  },
+  {
+   "id": "archive-signature",
+   "title": "CAK signature check",
+   "area": "archive",
+   "status": "resolved",
+   "evidence": "src/core/profiles.cpp signature_rva 0x281484C",
+   "anchors": [
+    {
+     "kind": "rvaBytes",
+     "label": "signature block",
+     "rva": "0x281484C",
+     "hex": "4046743E72FF4885C0480F44FEEB20488B15CE1C4E01E839E7FFFF488BFE48B9"
+    }
+   ]
+  },
+  {
+   "id": "archive-phase",
+   "title": "CAK phase hook",
+   "area": "archive",
+   "status": "resolved",
+   "evidence": "src/core/profiles.cpp phase_rva 0x27E3AA0",
+   "anchors": [
+    {
+     "kind": "rvaBytes",
+     "label": "phase prologue",
+     "rva": "0x27E3AA0",
+     "hex": "48895C241048896C241856574155415641574883EC70C5F829742460488B057D"
+    }
+   ]
+  },
+  {
+   "id": "mod-registry-pointer",
+   "title": "Mod registry pointer slot",
+   "area": "archive",
+   "status": "resolved",
+   "evidence": "src/core/profiles.cpp registry_pointer_rva 0x4D7A920",
+   "anchors": [
+    {
+     "kind": "rvaBytes",
+     "label": "registry slot",
+     "rva": "0x4D7A920",
+     "hex": "1F144C8D1DF32F09025A488D05080000004C0F46D841FFE3C7415B589D488B34"
+    }
+   ]
+  },
+  {
+   "id": "qol-skip-intro-movie-anchor",
+   "title": "Intro movie name anchor",
+   "area": "qol",
+   "status": "resolved",
+   "evidence": "The reference NoIntroNews.asi logs 'could not find WWE18_OPEN_0 string' as its own failure mode, so it locates the intro path through that literal. The literal occurs exactly once in the installed image.",
+   "anchors": [
+    {
+     "kind": "string",
+     "label": "intro movie name",
+     "value": "WWE18_OPEN_0",
+     "expectOccurrences": 1
+    }
+   ]
+  },
+  {
+   "id": "qol-skip-intro-load-function",
+   "title": "Intro movie load function",
+   "area": "qol",
+   "status": "resolved",
+   "evidence": "The single RIP-relative reference to the WWE18_OPEN_0 literal is at RVA 0x1A5EEBC, inside the function that starts at RVA 0x1A5EEA0. That function builds the movie name and calls the generic asset loader at RVA 0x1D88350 (156 direct call sites, so the callee is shared). The function itself has no direct callers, so it is reached through a pointer or vtable slot.",
+   "hints": [
+    "The generic loader at 0x1D88350 is shared; do not treat it as intro-specific.",
+    "The next step is the slot that points at 0x1A5EEA0."
+   ],
+   "anchors": [
+    {
+     "kind": "string",
+     "label": "intro movie name",
+     "value": "WWE18_OPEN_0",
+     "expectOccurrences": 1
+    },
+    {
+     "kind": "rvaBytes",
+     "label": "function prologue",
+     "rva": "0x1A5EEA0",
+     "hex": "48895C2410574883EC30488B058F21C2024833C44889442428488BD94C8D05DD"
+    },
+    {
+     "kind": "rvaBytes",
+     "label": "name reference site",
+     "rva": "0x1A5EEBC",
+     "hex": "4C8D05DDF36102488B4910488D54242033FF41B10148897C2420E875943200"
+    }
+   ]
+  },
+  {
+   "id": "qol-skip-boot-movie-patch",
+   "title": "Boot movie skip patch site",
+   "area": "qol",
+   "status": "resolved",
+   "implementation": "installed-runtime-verified",
+   "artifacts": {
+    "plugin": "loaders/Secure-DataCtrlLink-WWE2K26/src/plugins/qol_skip/qol_skip.cpp",
+    "built": "loaders/Secure-DataCtrlLink-WWE2K26/build/plugins/AuroraForge.QoLSkip.ftrib",
+    "sha256": "a8b25fb4e0a5c74aef552d08992019f9c12d6eeb708c25f57a7fbd279cf742de",
+    "registeredIn": "src/core/addon_registry.hpp"
+   },
+   "evidence": "FUN_0x1A5EEA0 is the boot intro handler. It loads the movie named WWE18_OPEN_0 through the shared named-asset loader FUN_0x1D88350, rejects the object unless its type byte at +0x134 is 7, calls FUN_0x1E8BFD0, and only then writes the completion state this+0x50 = 0xAEBB86A0. That constant occurs exactly once in the whole image, at this instruction, which confirms the function is the boot-movie completion path. Forcing the completion write skips the movie and still reports it finished.",
+   "hints": [
+    "The 2-byte candidate replaces 'test al, al' at RVA 0x1A5EEDB with a short jump to the completion write at RVA 0x1A5EF02.",
+    "A 5-byte alternative replaces the load call at RVA 0x1A5EED6 with a jump to the same site, so the asset is never opened.",
+    "Neither candidate has been applied or tested in game. The reference tool also patches a separate release-notes gate that Aurora has not located."
+   ],
+   "patch": {
+    "siteRva": "0x1A5EEDB",
+    "originalHex": "84C0",
+    "candidateHex": "EB25",
+    "targetRva": "0x1A5EF02",
+    "alternative": {
+     "siteRva": "0x1A5EED6",
+     "originalHex": "E875943200",
+     "candidateHex": "E927000000",
+     "targetRva": "0x1A5EF02"
+    },
+    "applied": true,
+    "runtimeVerified": true,
+    "runtimeObservation": "Game loaded normally and the boot intro movie was skipped on 2026-11-02."
+   },
+   "anchors": [
+    {
+     "kind": "rvaBytes",
+     "label": "handler prologue",
+     "rva": "0x1A5EEA0",
+     "hex": "48895C2410574883EC30488B058F21C2024833C44889442428488BD94C8D05DD"
+    },
+    {
+     "kind": "rvaBytes",
+     "label": "branch to patch",
+     "rva": "0x1A5EEDB",
+     "hex": "84C0742A488B4C24204885C9741980B93401000007480F45CF"
+    },
+    {
+     "kind": "rvaBytes",
+     "label": "completion write",
+     "rva": "0x1A5EF02",
+     "hex": "C74350A086BBAE488B4C24284833CCE8DA65AD01488B5C24484883C4305FC3"
+    },
+    {
+     "kind": "rvaBytes",
+     "label": "named-asset loader",
+     "rva": "0x1D88350",
+     "hex": "405553564157488DAC2498FEFFFF4881EC68020000488B05D48C8F024833C4"
+    },
+    {
+     "kind": "rvaBytes",
+     "label": "state check",
+     "rva": "0x1E8BFD0",
+     "hex": "80B93B040000007503B001C3"
+    }
+   ]
+  },
+  {
+   "id": "qol-skip-news-gate",
+   "title": "Release-notes / news gate",
+   "area": "qol",
+   "status": "candidate-located",
+   "evidence": "The reference tool's own patch table was read out of its bytes: the news gate expects `40 53 48` and replaces it with `31 C0 C3` (xor eax,eax; ret), and the attention gate expects `40 53 48` and replaces it with `B0 01 C3` (mov al,1; ret). Its news/attention finder scans the 12-byte signature `40 53 48 83 EC 20 48 89 CB B1 01 E8`, which occurs exactly once in the installed image at RVA 0xEA92550. That address is a confirmed function start: the preceding bytes are `C3 66 90` (ret + nop padding), and the function prologue is exactly the 3 bytes the patch expects.",
+   "hints": [
+    "The function at RVA 0xEA92550 takes one argument, calls 0x141933180 with cl=1, tests al, and branches on the result — a boolean gate.",
+    "Which of the two patches (return false vs return true) belongs to news versus attention still needs one disassembly pass.",
+    "A second unique signature `4D 85 DB 74 6E 49 63 5B 38` at RVA 0x1A090F9 is mid-function, not a gate start."
+   ],
+   "anchors": [
+    {
+     "kind": "rvaBytes",
+     "label": "news/attention gate prologue",
+     "rva": "0xEA92550",
+     "hex": "40534883EC204889CBB101E8200CEAF2"
+    }
+   ]
+  },
+  {
+   "id": "freecam-camera-pose",
+   "title": "Camera pose override (freecam)",
+   "area": "camera",
+   "status": "unresolved",
+   "evidence": "The reference Director Hub hooks a camera vtable and validates the override; its symbols name the interfaces ICameraPoseBackend and WWE2K26Build25071347Backend, and it fails closed on 'native signature mismatch'. Aurora has no verified vtable or function anchor for the camera pose consumer.",
+   "hints": [
+    "The image contains 110 'Camera', 47 'HUD', 22 'Pause', 91 'Finisher', and 29 'Squash' literals but no 'freecam', 'FreeHR', or 'Finisher' debug symbols that name a hook target.",
+    "The Victory lane already identified the camera dispatcher at FUN_1415FE740 (RVA 0x15FE740): it scans a scene-object table of 0x100 entries and selects entries whose class byte at +0x4CC8 matches the bitmask 0x80082.",
+    "Aurora has the camera contract (c0 track 0 = pose, track 1 = focus, track 2 = lens) but not the runtime consumer. A controlled differential or a capture of the dispatcher's selected object is the next gate."
+   ],
+   "anchors": []
+  },
+  {
+   "id": "hud-visibility",
+   "title": "HUD hide/show",
+   "area": "presentation",
+   "status": "unresolved",
+   "evidence": "The reference Director Hub exposes HideHUDKey and an 'Entrance HUD hook', which it enables only on user action. No Aurora anchor exists for the HUD draw path.",
+   "hints": [
+    "The reference tool distinguishes an entrance HUD hook from a match HUD path, so there may be two consumers."
+   ],
+   "anchors": []
+  },
+  {
+   "id": "motion-pause",
+   "title": "Motion pause",
+   "area": "animation",
+   "status": "unresolved",
+   "evidence": "The reference tool binds MotionPauseKey per mode (Regular Entrance, Create An Entrance, Match). Aurora has no verified anchor for the motion time source.",
+   "hints": [
+    "Aurora already parses motion timing for CLIPS and ADefs; the runtime time source is the missing link."
+   ],
+   "anchors": []
+  },
+  {
+   "id": "infinite-finishers",
+   "title": "Infinite finishers",
+   "area": "gameplay",
+   "status": "unresolved",
+   "evidence": "The reference Infinite Finishers ships as a standalone .exe with no documented behaviour. No anchor, and no statement of whether it patches save data, profile data, or runtime memory.",
+   "hints": [
+    "Static inspection is needed before any Aurora equivalent is designed."
+   ],
+   "anchors": []
+  },
+  {
+   "id": "thumbtack-limit",
+   "title": "Thumbtack count and pour tuning",
+   "area": "gameplay",
+   "status": "resolved",
+   "implementation": "installed-runtime-verified",
+   "evidence": "Re-anchored for the installed Steam 2026-10-28 build (0x6AD18546) on 2026-11-10: four wrapper prologues verified at 0x279D4B0/0x27B1690/0x27B2A70/0x27B7AA0 (.data2, not .text), instance-array locator 0x26E78C0 with disp32 0x023667E6, manager global 0x4A4E0B0 (writer 0x1782DA3, ctor 0x18BDB60), vtable slot 0x40526F8 -> 0x18BE780, capacity mirrors +0xE4/+0xF14/+0x1D44 = 0x2000, instance bytes +0x393C = 0x1A0000. +0xA4 was refuted and is no longer written. Evidence: addons/thumbtacklimit/{T1-FINDINGS,T2-FINDINGS,REANCHOR-2026-11-10}.md. RUNTIME CONFIRMED 2026-11-10: owner observed a clearly wider pour spread; log shows configuration loaded, 27/27 fields changed, readback spread=(400.00,60.00) velocity=(400.00,80.00) settle=2.00. COUNT CONTROL ADDED 2026-11-11: hooks the SpawnThumbtacksStart handler at 0x016F1660 and overrides its second argument (the per-pour count, 450 observed) by TacksMultiplier or an exact TacksPerBag value; owner confirmed roughly double the tacks. Staged plugin b8cbbe0c, loader 609b1f9d.",
+   "anchors": [
+    {
+     "kind": "rvaBytes",
+     "label": "wrapper-validator prologue",
+     "rva": "0x279D4B0",
+     "hex": "40534883EC5080791901488BD97516488B49104885C9742A"
+    },
+    {
+     "kind": "rvaBytes",
+     "label": "wrapper-create prologue",
+     "rva": "0x27B1690",
+     "hex": "48895C241848896C2420565741564881ECB0000000"
+    },
+    {
+     "kind": "rvaBytes",
+     "label": "wrapper-bind prologue",
+     "rva": "0x27B2A70",
+     "hex": "405553564157488D6C24C14881EC88000000"
+    },
+    {
+     "kind": "rvaBytes",
+     "label": "wrapper-update prologue",
+     "rva": "0x27B7AA0",
+     "hex": "48895C24205556574883EC70"
+    },
+    {
+     "kind": "rvaBytes",
+     "label": "instance-array locator",
+     "rva": "0x26E78C0",
+     "hex": "4C8BC1488B0DE6673602"
+    },
+    {
+     "kind": "rvaBytes",
+     "label": "manager vtable slot 0",
+     "rva": "0x40526F8",
+     "hex": "80E78B4101000000"
+    }
+   ],
+   "verifiedAt": "2026-11-10"
+  },
+  {
+   "id": "squash-match",
+   "title": "Squash match rules",
+   "area": "gameplay",
+   "status": "unresolved",
+   "evidence": "The reference TRIBUTE Squash Match exposes a documented INI (squash on/off, finishers-for-giant, 1v1 restriction, session and break minutes, giant signature/payback retention) and a 112-entry squashables ID list, but no anchor for the damage or health path.",
+   "hints": [
+    "Aurora can already read the INI and the ID list as text; only the runtime decision point is missing."
+   ],
+   "anchors": []
+  }
+ ]
+}

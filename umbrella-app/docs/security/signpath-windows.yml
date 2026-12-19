@@ -1,0 +1,98 @@
+# DRAFT — not active. Lives outside `.github/workflows` on purpose so it does not
+# run. Move it to `.github/workflows/signpath-windows.yml` once SignPath approves the
+# project and the slugs below are filled in.
+#
+# SignPath Foundation signs open-source projects through their own signing service.
+# Their GitHub action submits an already-built artifact and returns the signed file.
+# Two things to confirm with SignPath when they approve:
+#   1. whether they require the build to run on their hosted runners instead of
+#      GitHub-hosted ones (they verify the binary matches the public source);
+#   2. the exact action input names for the current action version.
+#
+# Secrets required:
+#   SIGNPATH_API_TOKEN   - from the SignPath account
+#
+# Slugs come from the SignPath project settings:
+#   SIGNPATH_ORG_ID, SIGNPATH_PROJECT, SIGNPATH_POLICY, SIGNPATH_ARTIFACT_CONFIG
+
+name: Sign 2-Series Windows release
+
+on:
+  push:
+    tags:
+      - 'v2.2.*'
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-sign:
+    runs-on: windows-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+          cache-dependency-path: umbrella-app/package-lock.json
+
+      - name: Derive version from tag
+        shell: pwsh
+        run: |
+          $version = $env:GITHUB_REF_NAME -replace '^v', ''
+          "AURORA_RELEASE_VERSION=$version" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+          Write-Host "Building $version"
+
+      - name: Install
+        working-directory: umbrella-app
+        run: npm ci
+
+      - name: Verify source
+        working-directory: umbrella-app
+        run: npm run verify
+
+      - name: Build loaders
+        working-directory: umbrella-app
+        run: node scripts/build-loader-only-installer.js
+
+      - name: Build release
+        working-directory: umbrella-app
+        run: npm run build:free-2-series
+
+      - name: Collect artifacts
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path unsigned | Out-Null
+          Copy-Item "umbrella-app/build/releases/$env:AURORA_RELEASE_VERSION/AuroraForge-NT100-Setup-$env:AURORA_RELEASE_VERSION-x64.exe" unsigned/
+          Copy-Item "umbrella-app/build/releases/$env:AURORA_RELEASE_VERSION/AuroraForge-WWE2K26-Loaders-Setup-$env:AURORA_RELEASE_VERSION.exe" unsigned/
+          Get-ChildItem unsigned | ForEach-Object {
+            "{0}  {1}" -f (Get-FileHash $_.FullName -Algorithm SHA256).Hash, $_.Name
+          }
+
+      - name: Submit signing request
+        uses: signpath/github-action-submit-signing-request@v1
+        with:
+          api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
+          organization-id: ${{ vars.SIGNPATH_ORG_ID }}
+          project-slug: ${{ vars.SIGNPATH_PROJECT }}
+          signing-policy-slug: ${{ vars.SIGNPATH_POLICY }}
+          artifact-configuration-slug: ${{ vars.SIGNPATH_ARTIFACT_CONFIG }}
+          input-artifact-path: unsigned
+          output-artifact-path: signed
+          wait-for-completion: true
+
+      - name: Verify signatures
+        shell: pwsh
+        run: |
+          Get-ChildItem signed -Filter *.exe | ForEach-Object {
+            $sig = Get-AuthenticodeSignature $_.FullName
+            Write-Host ("{0}: {1} / {2}" -f $_.Name, $sig.Status, $sig.SignerCertificate.Subject)
+            if ($sig.Status -ne 'Valid') { throw "Signature invalid for $($_.Name)" }
+          }
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: signed-windows
+          path: signed/*.exe

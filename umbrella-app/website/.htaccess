@@ -1,0 +1,13 @@
+# Stable channel download URLs; targets change when a newer build is published.
+Redirect 302 /downloads/2-series/windows https://github.com/davegranlet/AuroraForge-NT100-2-Series-Releases/releases/download/v2.2.25/AuroraForge-NT100-Setup-2.2.25-x64.exe
+Redirect 302 /downloads/2-series/linux https://github.com/davegranlet/AuroraForge-NT100-2-Series-Releases/releases/download/v2.2.25/AuroraForge-NT100-2.2.25-Linux-x64.tar.gz
+Redirect 302 /downloads/2-series/loaders https://github.com/davegranlet/AuroraForge-NT100-Releases/releases/download/wwe26-loader-v1.73/wwe26-loader-v1.73.exe
+Redirect 302 /downloads/3-series/windows https://github.com/davegranlet/AuroraForge-NT100-Releases/releases/download/v3.0.55/AuroraForge-NT100-Setup-3.0.55-x64.exe
+Redirect 302 /downloads/3-series/linux https://github.com/davegranlet/AuroraForge-NT100-Releases/releases/download/v3.0.55/AuroraForge-NT100-3.0.55-Linux-x64.tar.gz
+Redirect 302 /downloads/3-series/loaders https://github.com/davegranlet/AuroraForge-NT100-Releases/releases/download/wwe26-loader-v1.73/wwe26-loader-v1.73.exe
+
+
+# Neutral front door: the app talks to this domain only. verifier.php relays the three
+# verifier calls to the hosted worker server-side, so no worker hostname is shipped.
+RewriteEngine On
+RewriteRule ^api/(verify|oauth/start|oauth/callback|oauth/verify)/?$ verifier.php [L,QSA]

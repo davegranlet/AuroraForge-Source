@@ -1,0 +1,6 @@
+.env
+reports/
+node_modules/
+npm-debug.log*
+# Discord id -> Patreon id join for role reconciliation (private member data).
+patreon-discord-links.json

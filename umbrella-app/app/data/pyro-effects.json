@@ -1,0 +1,4167 @@
+{
+ "schemaVersion": 1,
+ "generatedFrom": ".local/particle-system/v2/pyro-inventory.json",
+ "hashRule": "fnv1a64 of the lowercased forward-slash asset path",
+ "game": "wwe2k26",
+ "total": 594,
+ "effects": [
+  {
+   "path": "Particle/Popcorn/Game/Particles/CAR/3125/vfx_3125_smk_stage_slope_hanging.pkfx",
+   "hash": "7735d1e65d7bed11",
+   "bytes": 46022,
+   "refs": 1,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/CAR/3125/vfx_3125_smk_stage_slope_large.pkfx",
+   "hash": "8d11a44811edfeb0",
+   "bytes": 51664,
+   "refs": 1,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/CAR/3125/vfx_3125_SmokeRing01.pkfx",
+   "hash": "e9eefda75a238964",
+   "bytes": 48934,
+   "refs": 2,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/CAR/3125/vfx_3125_SmokeStage01_b.pkfx",
+   "hash": "69a007cbd5b4d207",
+   "bytes": 37253,
+   "refs": 1,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/CAR/3125/vfx_3125_SmokeStage02_b.pkfx",
+   "hash": "29959b847e3b39c0",
+   "bytes": 63446,
+   "refs": 2,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/CAR/3265/vfx_CAR_black_smk.pkfx",
+   "hash": "ae56e346597a353b",
+   "bytes": 121347,
+   "refs": 1,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Env/2k25_env_FX/vfx_env_smk_background.pkfx",
+   "hash": "f9a9237962e8d721",
+   "bytes": 24562,
+   "refs": 0,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Env/2k26_env_FX/2k26_amb_smk/vfx_env_smk_2k26.pkfx",
+   "hash": "a695b155373524b2",
+   "bytes": 22964,
+   "refs": 59,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Env/2k26_env_FX/2k26_lava_smk/vfx_car_smoke_2k26_vertical_sm.pkfx",
+   "hash": "6cd9228b837a8225",
+   "bytes": 41234,
+   "refs": 6,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Env/2k26_env_FX/2k26_lava_smk/vfx_lava_ember_env_2k26.pkfx",
+   "hash": "187293f34acef1cf",
+   "bytes": 47535,
+   "refs": 0,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Env/2k26_env_FX/2k26_lava_smk/vfx_lava_smoke_dense_2k26_vertical_sm.pkfx",
+   "hash": "0d81d70c6789f261",
+   "bytes": 43797,
+   "refs": 0,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Env/2k26_env_FX/2k26_lava_smk/vfx_lava_smoke_dense_2k26_vertical.pkfx",
+   "hash": "66dcca4d8faad8c4",
+   "bytes": 26763,
+   "refs": 0,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Env/2k26_env_FX/2k26_lava_smk/vfx_lava_smoke_dense_2k26_white.pkfx",
+   "hash": "666285832eea40e7",
+   "bytes": 19169,
+   "refs": 0,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Env/2k26_env_FX/2k26_lava_smk/vfx_lava_smoke_dense_2k26.pkfx",
+   "hash": "49b2c0c6aa94da09",
+   "bytes": 19313,
+   "refs": 0,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Env/2k26_env_FX/2k26_lava_smk/vfx_lava_smoke_dense_base_2k26.pkfx",
+   "hash": "5e75f38ecdcf43e9",
+   "bytes": 19983,
+   "refs": 0,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Env/2k26_env_FX/2k26_sparks_light/vfx_sparks_falloff_light_2k26.pkfx",
+   "hash": "3a537be9be8f72ae",
+   "bytes": 44169,
+   "refs": 4,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Env/2k26_env_FX/2k26_sparks_light/vfx_sparks_light_2k26.pkfx",
+   "hash": "e520be412357516b",
+   "bytes": 61457,
+   "refs": 4,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Env/2k26_env_FX/2k26_sparks_light/vfx_sparks_light_side_2k26.pkfx",
+   "hash": "4d8f1c5b4126aaa1",
+   "bytes": 131334,
+   "refs": 2,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Env/Orion_amb_FX/amb_fluid/vfx_amb_fountain.pkfx",
+   "hash": "6e49c5c522638bce",
+   "bytes": 91747,
+   "refs": 0,
+   "byName": false
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Env/Orion_amb_FX/amb_Insects_FX/vfx_orion_fireflies_small.pkfx",
+   "hash": "2be2dda89679ce3c",
+   "bytes": 36574,
+   "refs": 1,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Env/Orion_amb_FX/amb_Insects_FX/vfx_orion_fireflys.pkfx",
+   "hash": "6f2f029cbe4a1fd9",
+   "bytes": 43443,
+   "refs": 40,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Env/Orion_amb_FX/amb_magic_Fx/vfx_orion_teleport_lg.pkfx",
+   "hash": "dd39889ee850bd0e",
+   "bytes": 124673,
+   "refs": 1,
+   "byName": false
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Env/Orion_amb_FX/amb_magic_Fx/vfx_orion_teleport.pkfx",
+   "hash": "0e461eff0a8fbab4",
+   "bytes": 136484,
+   "refs": 0,
+   "byName": false
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Env/Orion_amb_FX/amb_orion_smk/orion_scrapyard_steam_XFacing.pkfx",
+   "hash": "a2ee4afec31b629e",
+   "bytes": 21005,
+   "refs": 1,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Env/Orion_amb_FX/amb_orion_smk/orion_scrapyard_steam.pkfx",
+   "hash": "e33c066a278898cd",
+   "bytes": 21005,
+   "refs": 1,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Env/Orion_amb_FX/amb_orion_smk/orion_smk_boat.pkfx",
+   "hash": "8868b9142983649f",
+   "bytes": 35188,
+   "refs": 1,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Env/Orion_amb_FX/amb_orion_smk/orion_smk_building_fast.pkfx",
+   "hash": "bcb5a3ec924c2d20",
+   "bytes": 33198,
+   "refs": 4,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Env/Orion_amb_FX/amb_orion_smk/vfx_wwe25_PaulBearer.pkfx",
+   "hash": "6e114d638519293c",
+   "bytes": 48887,
+   "refs": 0,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Env/Orion_amb_FX/amb_pyro_fx/vfx_orion_candle.pkfx",
+   "hash": "ca98a0f816f38687",
+   "bytes": 13355,
+   "refs": 498,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Env/Orion_amb_FX/amb_pyro_fx/vfx_orion_car_fire_big.pkfx",
+   "hash": "b1eea4762bd9d1a2",
+   "bytes": 85255,
+   "refs": 1,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Env/Orion_amb_FX/amb_pyro_fx/vfx_orion_car_fire.pkfx",
+   "hash": "d06567a5456d9191",
+   "bytes": 85241,
+   "refs": 2,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Env/Orion_amb_FX/amb_pyro_fx/vfx_orion_fireplace.pkfx",
+   "hash": "daa2999088fd7ce7",
+   "bytes": 100335,
+   "refs": 7,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Env/Orion_amb_FX/amb_pyro_fx/vfx_orion_flame_lg.pkfx",
+   "hash": "898494f1e367a1e7",
+   "bytes": 61107,
+   "refs": 17,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Env/Orion_amb_FX/amb_pyro_fx/vfx_orion_flame_sml.pkfx",
+   "hash": "08f8458fb5469e7a",
+   "bytes": 25154,
+   "refs": 28,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Env/Orion_amb_FX/orion_fx_lod_example.pkfx",
+   "hash": "96eeba71f5883349",
+   "bytes": 47218,
+   "refs": 0,
+   "byName": false
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Env/Orion_amb_FX/orion_smk_lingering_01.pkfx",
+   "hash": "8b81cf796e5d76d1",
+   "bytes": 22083,
+   "refs": 1,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Env/Orion_amb_FX/vfx_2k26_fire_palettes.pkfx",
+   "hash": "50c21f98f1c9f1ee",
+   "bytes": 65053,
+   "refs": 1,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Env/Orion_amb_FX/vfx_2k26_fireDead_palettes.pkfx",
+   "hash": "8bce7cd375643358",
+   "bytes": 78080,
+   "refs": 1,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Env/Orion_amb_FX/vfx_2k26_fireStart_palettes.pkfx",
+   "hash": "7938ce7c3d0180b2",
+   "bytes": 63137,
+   "refs": 1,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Env/Orion_amb_FX/vfx_2k26_matchFlame_palettes.pkfx",
+   "hash": "2834daf5e35bf32e",
+   "bytes": 32289,
+   "refs": 1,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Env/Orion_amb_FX/vfx_2k26_spark_palettes.pkfx",
+   "hash": "edda352889828f8f",
+   "bytes": 157763,
+   "refs": 0,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Env/Orion_amb_FX/vfx_lava_burst_small_26.pkfx",
+   "hash": "06c9ce56a827400d",
+   "bytes": 166787,
+   "refs": 0,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Env/Orion_amb_FX/vfx_lava_burst_small.pkfx",
+   "hash": "f89dbdaeaefde344",
+   "bytes": 25416,
+   "refs": 0,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Env/Orion_amb_FX/vfx_lava_smoke_dense.pkfx",
+   "hash": "3293b22137f315b1",
+   "bytes": 28809,
+   "refs": 0,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Env/Orion_amb_FX/vfx_orion_aztec_torches.pkfx",
+   "hash": "9a52de6925bd5df3",
+   "bytes": 30325,
+   "refs": 53,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Env/Orion_amb_FX/vfx_orion_medTorch.pkfx",
+   "hash": "1f971fe4d7d80097",
+   "bytes": 49842,
+   "refs": 26,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Env/Orion_amb_FX/vfx_orion_throne_torches.pkfx",
+   "hash": "58039a77bdba53e6",
+   "bytes": 47370,
+   "refs": 0,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Env/Orion_amb_FX/vfx_orion_volcano_torches.pkfx",
+   "hash": "8594b737b1cf018a",
+   "bytes": 35097,
+   "refs": 0,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Env/Orion_amb_FX/vfx_wwe26_fireExtinguisher_palettes.pkfx",
+   "hash": "50412ae76c6ae2f7",
+   "bytes": 26929,
+   "refs": 1,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Env/Orion_amb_FX/vfx_wwe26_fireExtinguisherSecondary_palettes.pkfx",
+   "hash": "09ed5dcec0574f83",
+   "bytes": 16655,
+   "refs": 1,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Env/vfx_env_321_amb_smk_w.pkfx",
+   "hash": "d5a4619f0bc1f6a4",
+   "bytes": 19923,
+   "refs": 0,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Env/vfx_env_860_amb_smk.pkfx",
+   "hash": "901cf256c3f9e1d0",
+   "bytes": 20695,
+   "refs": 4,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Env/vfx_env_860_smk_pipe.pkfx",
+   "hash": "797668a4744ff4f2",
+   "bytes": 49702,
+   "refs": 3,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/gamePlay/2k25_dlc4/vfx_2k25_dlc4_dodge_in.pkfx",
+   "hash": "8ad859ddf28dff09",
+   "bytes": 213006,
+   "refs": 2,
+   "byName": false
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/gamePlay/2k25_dlc4/vfx_2k25_dlc4_dodge_out.pkfx",
+   "hash": "7333f4afcb561686",
+   "bytes": 184074,
+   "refs": 2,
+   "byName": false
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/gamePlay/2k25_dlc4/vfx_2k25_dlc4_stun.pkfx",
+   "hash": "009e6fbe7ee82a7c",
+   "bytes": 187088,
+   "refs": 1,
+   "byName": false
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/gamePlay/2k25_dlc4/vfx_2k25_dlc4_teleport_in.pkfx",
+   "hash": "b6301243a636c0af",
+   "bytes": 213006,
+   "refs": 1,
+   "byName": false
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/gamePlay/2k25_dlc4/vfx_2k25_dlc4_teleport_out.pkfx",
+   "hash": "eadbd3491c711e40",
+   "bytes": 184074,
+   "refs": 3,
+   "byName": false
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/gamePlay/2k25_dlc4/vfx_2k25_dlc4_teleport.pkfx",
+   "hash": "df9e9af57e29d989",
+   "bytes": 70001,
+   "refs": 0,
+   "byName": false
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/gamePlay/2k26DLC/vfx_SF_energyball_blast.pkfx",
+   "hash": "3ecff1284faec8c9",
+   "bytes": 125192,
+   "refs": 0,
+   "byName": false
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/gamePlay/2k26DLC/vfx_SF_energyball_generation.pkfx",
+   "hash": "4bdb817ed68918ad",
+   "bytes": 278188,
+   "refs": 1,
+   "byName": false
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/gamePlay/2k26DLC/vfx_SF_energyball_loop.pkfx",
+   "hash": "9475bce62792bbf9",
+   "bytes": 186623,
+   "refs": 0,
+   "byName": false
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/gamePlay/2k26DLC/vfx_SF_Psycho_Crusher_sprks.pkfx",
+   "hash": "851ca0c0aa3ab79a",
+   "bytes": 95126,
+   "refs": 0,
+   "byName": false
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/gamePlay/2k26DLC/vfx_SF_Psycho_Crusher.pkfx",
+   "hash": "e7b2572be2d8f290",
+   "bytes": 155634,
+   "refs": 0,
+   "byName": false
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/gamePlay/2k26DLC/vfx_SF_Shoryuken_Lingering.pkfx",
+   "hash": "6615aa92bb0cd43d",
+   "bytes": 59663,
+   "refs": 0,
+   "byName": false
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/gamePlay/2k26DLC/vfx_SF_Shoryuken.pkfx",
+   "hash": "85c75e6c936a5d7b",
+   "bytes": 188973,
+   "refs": 0,
+   "byName": false
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/gamePlay/2k26DLC/vfx_SF_spiralArrow.pkfx",
+   "hash": "63efbebfcc89d3bb",
+   "bytes": 245331,
+   "refs": 0,
+   "byName": false
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/gamePlay/2k26DLC/vfx_wwe26_electricThunder.pkfx",
+   "hash": "c679d8453acc0e54",
+   "bytes": 86157,
+   "refs": 1,
+   "byName": false
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/gamePlay/car_glass/vfx_car_broke_glass.pkfx",
+   "hash": "8eae28a0f8a31e85",
+   "bytes": 41748,
+   "refs": 8,
+   "byName": false
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/gamePlay/dlc1_hammer/vfx_spark_hammer.pkfx",
+   "hash": "4bf2449dba082380",
+   "bytes": 157763,
+   "refs": 5,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/gamePlay/search_light/vfx_spark_searchLight.pkfx",
+   "hash": "49f21262c3650d94",
+   "bytes": 161312,
+   "refs": 8,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/gamePlay/table_fire/vfx_table_fire_dead.pkfx",
+   "hash": "12a457a3816e33bc",
+   "bytes": 126397,
+   "refs": 0,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/gamePlay/table_fire/vfx_table_fire_loop.pkfx",
+   "hash": "b1c14e64fa1fa9e8",
+   "bytes": 126815,
+   "refs": 0,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/gamePlay/table_fire/vfx_table_fire_start.pkfx",
+   "hash": "448ae06991489f54",
+   "bytes": 108652,
+   "refs": 0,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/gamePlay/table_fire/vfx_table_fire.pkfx",
+   "hash": "43a073eb1d262ec5",
+   "bytes": 152729,
+   "refs": 2,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/gamePlay/vfx_cauldron_poof.pkfx",
+   "hash": "227b420244800ae7",
+   "bytes": 71078,
+   "refs": 1,
+   "byName": false
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/gamePlay/vfx_cauldron.pkfx",
+   "hash": "65ac52c61265b552",
+   "bytes": 30114,
+   "refs": 1,
+   "byName": false
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/gamePlay/vfx_confettiExplosion_2k26.pkfx",
+   "hash": "fc7e470aaad96a7d",
+   "bytes": 65529,
+   "refs": 1,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/gamePlay/vfx_red_mist.pkfx",
+   "hash": "a0a8e14c1d9e14db",
+   "bytes": 44056,
+   "refs": 8,
+   "byName": false
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/gamePlay/vfx_wwe22_spit.pkfx",
+   "hash": "95c568028cba3374",
+   "bytes": 27564,
+   "refs": 5,
+   "byName": false
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/gamePlay/vfx_wwe22_venom_blue.pkfx",
+   "hash": "1fde73cba8a57e34",
+   "bytes": 44056,
+   "refs": 4,
+   "byName": false
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/gamePlay/vfx_wwe22_venom_red.pkfx",
+   "hash": "5f25cfa1230212c7",
+   "bytes": 44056,
+   "refs": 4,
+   "byName": false
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/gamePlay/vfx_wwe22_venom.pkfx",
+   "hash": "9b60bfe0d45cff83",
+   "bytes": 44056,
+   "refs": 4,
+   "byName": false
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/gamePlay/vfx_wwe24_spit_poison.pkfx",
+   "hash": "7137eb7edefbb6eb",
+   "bytes": 70699,
+   "refs": 1,
+   "byName": false
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/gamePlay/vfx_wwe25_appleSpit.pkfx",
+   "hash": "aa631f647cb89b95",
+   "bytes": 74376,
+   "refs": 8,
+   "byName": false
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/gamePlay/vfx_wwe25_asukaSpit.pkfx",
+   "hash": "56dbfa2bc5b4d080",
+   "bytes": 27711,
+   "refs": 1,
+   "byName": false
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/gamePlay/vfx_wwe25_fog_90_opaque.pkfx",
+   "hash": "72bf34e8ee5db28d",
+   "bytes": 47649,
+   "refs": 0,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/gamePlay/vfx_wwe25_fog_90_purple_opaque.pkfx",
+   "hash": "85f17df38f392fa6",
+   "bytes": 15608,
+   "refs": 1,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/gamePlay/vfx_wwe25_fog_90_purple.pkfx",
+   "hash": "b11090814962b9de",
+   "bytes": 48212,
+   "refs": 0,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/gamePlay/vfx_wwe25_fog_90_red.pkfx",
+   "hash": "5e265662092d9547",
+   "bytes": 47792,
+   "refs": 8,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/gamePlay/vfx_wwe25_fog_90.pkfx",
+   "hash": "ad9cc473355b9a03",
+   "bytes": 47649,
+   "refs": 0,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/gamePlay/vfx_wwe25_fog_fading.pkfx",
+   "hash": "bed0d69d359e1597",
+   "bytes": 22292,
+   "refs": 1,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/gamePlay/vfx_wwe25_fog_hovering.pkfx",
+   "hash": "d80434c9dc60c74e",
+   "bytes": 47621,
+   "refs": 0,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/gamePlay/vfx_wwe25_fog_opaque.pkfx",
+   "hash": "f2fd6f8eb4b9fad1",
+   "bytes": 30299,
+   "refs": 1,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/gamePlay/vfx_wwe25_fog.pkfx",
+   "hash": "ddf01cfc20c1c5df",
+   "bytes": 30299,
+   "refs": 1,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/gamePlay/vfx_wwe25_fogPoof.pkfx",
+   "hash": "9484bc192e0099eb",
+   "bytes": 121067,
+   "refs": 1,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/gamePlay/vfx_wwe25_poisonSpit.pkfx",
+   "hash": "51e8b3ffd1a0b809",
+   "bytes": 107375,
+   "refs": 6,
+   "byName": false
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/gamePlay/vfx_wwe25_saltThrow.pkfx",
+   "hash": "10943defd637041b",
+   "bytes": 95921,
+   "refs": 8,
+   "byName": false
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/gamePlay/vfx_wwe25_stageSmk.pkfx",
+   "hash": "fa3e7f8e489e112e",
+   "bytes": 48753,
+   "refs": 1,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/gamePlay/vfx_wwe25_urnAsh.pkfx",
+   "hash": "f0ef32ac5f239d78",
+   "bytes": 60611,
+   "refs": 5,
+   "byName": false
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/gamePlay/vfx_wwe25_waterSpitFinale.pkfx",
+   "hash": "23fc33f0a65d51d1",
+   "bytes": 107375,
+   "refs": 10,
+   "byName": false
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/gamePlay/vfx_wwe26_fireExtinguisher.pkfx",
+   "hash": "7987fbcd5e5fc8ef",
+   "bytes": 27381,
+   "refs": 3,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/gamePlay/vfx_wwe26_fireExtinguisherSecondary.pkfx",
+   "hash": "2956adc6ece54d11",
+   "bytes": 17112,
+   "refs": 3,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/gamePlay/vfx_wwe26_fog_90.pkfx",
+   "hash": "4ccebde881ada846",
+   "bytes": 47649,
+   "refs": 2,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/gamePlay/vfx_wwe26_fog_hovering_blue.pkfx",
+   "hash": "e1165f1760dd96fc",
+   "bytes": 47621,
+   "refs": 4,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/gamePlay/vfx_wwe26_fog_hovering_red.pkfx",
+   "hash": "b78266cd410697ef",
+   "bytes": 47621,
+   "refs": 1,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/gamePlay/vfx_wwe26_fog_hovering_yellow.pkfx",
+   "hash": "2a71cd54b8baa10c",
+   "bytes": 47621,
+   "refs": 2,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/gamePlay/vfx_wwe26_infernoFlareUp_X.pkfx",
+   "hash": "4d05f9b786d8d88f",
+   "bytes": 92638,
+   "refs": 2,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/gamePlay/vfx_wwe26_infernoFlareUp_Z.pkfx",
+   "hash": "62a8e8ba232fa449",
+   "bytes": 108115,
+   "refs": 2,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/gamePlay/vfx_wwe26_infernoFlareUp.pkfx",
+   "hash": "702b4ae7abb998ba",
+   "bytes": 29956,
+   "refs": 0,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/gamePlay/vfx_wwe26_infernoMatch_X.pkfx",
+   "hash": "251379ce6b0f7417",
+   "bytes": 290396,
+   "refs": 2,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/gamePlay/vfx_wwe26_infernoMatch_Z.pkfx",
+   "hash": "8be871225525d8d1",
+   "bytes": 302317,
+   "refs": 2,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/gamePlay/vfx_wwe26_infernoOff_X.pkfx",
+   "hash": "187c551541aec1cb",
+   "bytes": 67141,
+   "refs": 2,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/gamePlay/vfx_wwe26_infernoOff_Z.pkfx",
+   "hash": "740b8c6c8b714395",
+   "bytes": 67071,
+   "refs": 2,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/gamePlay/vfx_wwe26_infernoOff.pkfx",
+   "hash": "c7369e99d10f6ebe",
+   "bytes": 67141,
+   "refs": 0,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/gamePlay/vfx_wwe26_ringFire.pkfx",
+   "hash": "48a2f80498081aac",
+   "bytes": 88623,
+   "refs": 0,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/gamePlay/vfx_wwe26_sprayPaint_y.pkfx",
+   "hash": "0b74049582b749f3",
+   "bytes": 27642,
+   "refs": 1,
+   "byName": false
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/gamePlay/wwe24_gamePlay/vfx_fireball_cam_2k25.pkfx",
+   "hash": "08a6a5e35c7baf5f",
+   "bytes": 19490,
+   "refs": 1,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/gamePlay/wwe24_gamePlay/vfx_fireball_notrail.pkfx",
+   "hash": "cab4f0b54ffad696",
+   "bytes": 21768,
+   "refs": 8,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/gamePlay/wwe24_gamePlay/vfx_fireball_trail.pkfx",
+   "hash": "737a430347f6bb95",
+   "bytes": 19606,
+   "refs": 9,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/gamePlay/wwe24_gamePlay/vfx_soul_levitation.pkfx",
+   "hash": "b72c3187b7fcc47e",
+   "bytes": 94221,
+   "refs": 1,
+   "byName": false
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/gamePlay/wwe24_gamePlay/vfx_soul_siphon_distortion.pkfx",
+   "hash": "a3fb97745d5c2984",
+   "bytes": 29019,
+   "refs": 3,
+   "byName": false
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/gamePlay/wwe24_gamePlay/vfx_soul_siphon_payback_end.pkfx",
+   "hash": "b5c0a0c070bcbae8",
+   "bytes": 36115,
+   "refs": 8,
+   "byName": false
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/gamePlay/wwe24_gamePlay/vfx_soul_siphon_payback_loop_debug.pkfx",
+   "hash": "e0d8a17db5c836d9",
+   "bytes": 44739,
+   "refs": 0,
+   "byName": false
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/gamePlay/wwe24_gamePlay/vfx_soul_siphon_payback_loop.pkfx",
+   "hash": "847bc24dab018a89",
+   "bytes": 130474,
+   "refs": 10,
+   "byName": false
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/gamePlay/wwe24_gamePlay/vfx_soul_siphon_payback_start.pkfx",
+   "hash": "d094e5cba8b81ccb",
+   "bytes": 79939,
+   "refs": 13,
+   "byName": false
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/gamePlay/wwe24_gamePlay/vfx_soul_siphon_payback.pkfx",
+   "hash": "2db5217968fc8562",
+   "bytes": 139105,
+   "refs": 0,
+   "byName": false
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/gamePlay/wwe24_prop/vfx_lightTube_debris.pkfx",
+   "hash": "ab547186d85dd056",
+   "bytes": 49901,
+   "refs": 4,
+   "byName": false
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/gamePlay/wwe24_super_finish/vfx_superFinish.pkfx",
+   "hash": "3ee4dc48848d5e66",
+   "bytes": 140034,
+   "refs": 0,
+   "byName": false
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/gamePlay/wwe26_gamePlay/Interactive_Entrances/vfx_ring_firework_lg.pkfx",
+   "hash": "084d40ddad1ec498",
+   "bytes": 245659,
+   "refs": 0,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/gamePlay/wwe26_gamePlay/Interactive_Entrances/vfx_ring_firework_med.pkfx",
+   "hash": "9eee7e8f28bd9a3d",
+   "bytes": 187546,
+   "refs": 0,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/gamePlay/wwe26_gamePlay/Interactive_Entrances/vfx_ring_firework_sm.pkfx",
+   "hash": "90c0e043c791fa23",
+   "bytes": 88017,
+   "refs": 0,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/gamePlay/wwe26_gamePlay/Interactive_Entrances/vfx_stage_firework_lg.pkfx",
+   "hash": "c369ef2f52ba1fde",
+   "bytes": 215113,
+   "refs": 0,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/gamePlay/wwe26_gamePlay/Interactive_Entrances/vfx_stage_firework_med.pkfx",
+   "hash": "d87b963d1727cc8b",
+   "bytes": 220453,
+   "refs": 0,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/gamePlay/wwe26_gamePlay/Interactive_Entrances/vfx_stage_firework_sm.pkfx",
+   "hash": "3853794819d65ce1",
+   "bytes": 176986,
+   "refs": 0,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/GM/fireworks_burst_gm.pkfx",
+   "hash": "a4bda0a9af7e60bf",
+   "bytes": 192231,
+   "refs": 0,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/GM/fireworks_burst_long_gm.pkfx",
+   "hash": "acc92216c173d046",
+   "bytes": 197621,
+   "refs": 4,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/GM/fireworks_burst_long_wide_gm.pkfx",
+   "hash": "f37bb715693cf90c",
+   "bytes": 234270,
+   "refs": 8,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/GM/low_match/vfx_gm_spark_curtain.pkfx",
+   "hash": "a69c893d41e8836a",
+   "bytes": 155736,
+   "refs": 1,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/GM/medium_match/vfx_0144_fireworks_up.pkfx",
+   "hash": "fc57a2e65dfa62ee",
+   "bytes": 316940,
+   "refs": 12,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/lighting/vfx_laser_1.pkfx",
+   "hash": "0d085ae68834a2f3",
+   "bytes": 17090,
+   "refs": 56,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/lighting/vfx_laser_2.pkfx",
+   "hash": "c41e4babcf853728",
+   "bytes": 47999,
+   "refs": 195,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/lighting/vfx_laser_3.pkfx",
+   "hash": "676f359955e5ad3d",
+   "bytes": 33861,
+   "refs": 8,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/lighting/vfx_laser_4.pkfx",
+   "hash": "7e0bbdc5facab0c2",
+   "bytes": 99630,
+   "refs": 12,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/myRise/2k25_myRise/3150/vfx_hands_elec_sparks.pkfx",
+   "hash": "2fb970fb60bb4e5f",
+   "bytes": 177514,
+   "refs": 2,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/myRise/2k25_myRise/portal_FX/vfx_2k25_teleport.pkfx",
+   "hash": "b370e54bb1a6dc6c",
+   "bytes": 41100,
+   "refs": 2,
+   "byName": false
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/myRise/vfx_2k26_glassBreak.pkfx",
+   "hash": "e2266705ace0621a",
+   "bytes": 114063,
+   "refs": 1,
+   "byName": false
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/myRise/vfx_2k26_windowBreak.pkfx",
+   "hash": "e897e16550bade12",
+   "bytes": 61036,
+   "refs": 2,
+   "byName": false
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/myRise/vfx_amulet_2k26_dlc.pkfx",
+   "hash": "7af6fbf9e6818411",
+   "bytes": 126768,
+   "refs": 1,
+   "byName": false
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/myRise/vfx_amulet_break_2k26_dlc.pkfx",
+   "hash": "739ecb8a0df2c6b1",
+   "bytes": 117425,
+   "refs": 1,
+   "byName": false
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/myRise/vfx_amulet_dissolve.pkfx",
+   "hash": "d27712a13c677e17",
+   "bytes": 95131,
+   "refs": 1,
+   "byName": false
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/myRise/vfx_car_windShield_glass.pkfx",
+   "hash": "f0d80e0a57a21bf6",
+   "bytes": 40929,
+   "refs": 1,
+   "byName": false
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/myRise/vfx_tank_sprks_smk.pkfx",
+   "hash": "f3f60e945e9c2f83",
+   "bytes": 89112,
+   "refs": 1,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/PartyMode/AIinterference.pkfx",
+   "hash": "e31a7d932a6c8ad0",
+   "bytes": 26964,
+   "refs": 1,
+   "byName": false
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/PartyMode/DecreasedSpeed.pkfx",
+   "hash": "b96620ca78d98593",
+   "bytes": 39527,
+   "refs": 1,
+   "byName": false
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/PartyMode/Finisher_Drain.pkfx",
+   "hash": "c7449ea6ad4af7fd",
+   "bytes": 28515,
+   "refs": 1,
+   "byName": false
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/PartyMode/FlamingFists_Smoke.pkfx",
+   "hash": "8253c0520bdc27b1",
+   "bytes": 16383,
+   "refs": 1,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/PartyMode/FlamingFists.pkfx",
+   "hash": "222b4c08294ad633",
+   "bytes": 22383,
+   "refs": 1,
+   "byName": false
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/PartyMode/IncreasedSpeed.pkfx",
+   "hash": "fcb63c6085a19a47",
+   "bytes": 34082,
+   "refs": 1,
+   "byName": false
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/PartyMode/ItemBlockCollect.pkfx",
+   "hash": "e673b95be4b42ec0",
+   "bytes": 41865,
+   "refs": 1,
+   "byName": false
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/PartyMode/ItemBlockIdle.pkfx",
+   "hash": "9a90925e51ebb85a",
+   "bytes": 22767,
+   "refs": 1,
+   "byName": false
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/PartyMode/NoStaminaDebuff.pkfx",
+   "hash": "b5ba39745c26291a",
+   "bytes": 39528,
+   "refs": 1,
+   "byName": false
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/PartyMode/Special_Drain.pkfx",
+   "hash": "00b6ba86480ed402",
+   "bytes": 28226,
+   "refs": 1,
+   "byName": false
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/PartyMode/StiffBlow_Impact.pkfx",
+   "hash": "c2d6bf6e9c397795",
+   "bytes": 40989,
+   "refs": 5,
+   "byName": false
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/PartyMode/StunGrenadeImpact.pkfx",
+   "hash": "271feab315ca7354",
+   "bytes": 43916,
+   "refs": 2,
+   "byName": false
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/PartyMode/TemporaryInvincibility.pkfx",
+   "hash": "7721c02c90c4f02a",
+   "bytes": 36522,
+   "refs": 1,
+   "byName": false
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/PartyMode/UnlimitedStamina.pkfx",
+   "hash": "51198cef6b1ef82e",
+   "bytes": 34829,
+   "refs": 1,
+   "byName": false
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/prop/cloth/vfx_2k26_smk_jacket_ribbon.pkfx",
+   "hash": "0c53edd575529ec5",
+   "bytes": 21067,
+   "refs": 0,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/prop/cloth/vfx_2k26_smk_jacket_smk.pkfx",
+   "hash": "ef144f9d09a7cc7a",
+   "bytes": 35147,
+   "refs": 0,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/prop/cloth/vfx_2k26_smk_jacket.pkfx",
+   "hash": "c7d3730e5447568c",
+   "bytes": 51070,
+   "refs": 0,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/prop/footprint/vfx_2k26_footprint.pkfx",
+   "hash": "b1e5ab7da03341bc",
+   "bytes": 83578,
+   "refs": 1,
+   "byName": false
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/0102/HHH_smk.pkfx",
+   "hash": "46d1e4d84468fd06",
+   "bytes": 37069,
+   "refs": 9,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/0102/HHHWater_mouth.pkfx",
+   "hash": "f5865babd0f73573",
+   "bytes": 62351,
+   "refs": 5,
+   "byName": false
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/0102/HHHWater_start.pkfx",
+   "hash": "fd10627e4e91eb0a",
+   "bytes": 61944,
+   "refs": 1,
+   "byName": false
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/0102/HHHWater.pkfx",
+   "hash": "802ddf62b48d5d57",
+   "bytes": 36568,
+   "refs": 3,
+   "byName": false
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/0102/vfx_25424_HHHWater_start.pkfx",
+   "hash": "6409b5a077ceb053",
+   "bytes": 63382,
+   "refs": 1,
+   "byName": false
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/0103/fire_stage_start_01_left_geo.pkfx",
+   "hash": "1066230b58b7a89b",
+   "bytes": 53383,
+   "refs": 1,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/0103/fire_stage_start_01_right_geo.pkfx",
+   "hash": "0c5c8429faa91d08",
+   "bytes": 45929,
+   "refs": 1,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/0103/SmokeRing01.pkfx",
+   "hash": "3a71640155b2c7a9",
+   "bytes": 48259,
+   "refs": 9,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/0103/SmokeStage01_b.pkfx",
+   "hash": "61457d25291e4428",
+   "bytes": 37253,
+   "refs": 10,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/0103/SmokeStage02_b.pkfx",
+   "hash": "8d1a47883620e46f",
+   "bytes": 62740,
+   "refs": 9,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/0103/undertake_fire_stage_start_01_left.pkfx",
+   "hash": "fb9428b0e10ec85b",
+   "bytes": 272800,
+   "refs": 30,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/0103/undertake_smk_stage_slope_hanging.pkfx",
+   "hash": "846cd6e1308a67aa",
+   "bytes": 46006,
+   "refs": 11,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/0103/undertake_smk_stage_slope_large.pkfx",
+   "hash": "ca0d8397a3f87487",
+   "bytes": 50958,
+   "refs": 8,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/0103/undertake_smk_stage_start_up.pkfx",
+   "hash": "acb6e485a8de44f4",
+   "bytes": 36486,
+   "refs": 4,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/0106/vfx_0106_fireworks_side.pkfx",
+   "hash": "d0e6e06ff8976837",
+   "bytes": 172198,
+   "refs": 12,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/0106/vfx_106_Fire01.pkfx",
+   "hash": "905c7d51575ff7aa",
+   "bytes": 119229,
+   "refs": 40,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/0106/vfx_106_pyro_trail_R.pkfx",
+   "hash": "1de0878883c10509",
+   "bytes": 99755,
+   "refs": 40,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/0107/SFire01.pkfx",
+   "hash": "6ddd999feb7b493b",
+   "bytes": 91778,
+   "refs": 34,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/0107/SFire02_4s.pkfx",
+   "hash": "59d1323e39d2e356",
+   "bytes": 45026,
+   "refs": 12,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/0107/SFire02_8s.pkfx",
+   "hash": "2fe45f9e5af20f02",
+   "bytes": 85702,
+   "refs": 8,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/0108/vfx_booker_stage_smk_orange.pkfx",
+   "hash": "7411b56ee0660e77",
+   "bytes": 47617,
+   "refs": 0,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/0108/vfx_flame_sm.pkfx",
+   "hash": "3ec6a33255a953b7",
+   "bytes": 74958,
+   "refs": 6,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/0110/vfx_110_center_firework_L.pkfx",
+   "hash": "3fc57395874157ab",
+   "bytes": 337542,
+   "refs": 4,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/0110/vfx_110_center_firework_R.pkfx",
+   "hash": "4614cba3e870fe29",
+   "bytes": 189982,
+   "refs": 4,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/0110/vfx_110_center_smk.pkfx",
+   "hash": "2549bc3314f467ae",
+   "bytes": 19612,
+   "refs": 0,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/0110/vfx_110_stage_smk_amb.pkfx",
+   "hash": "0112466a37669e7a",
+   "bytes": 32248,
+   "refs": 17,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/0110/vfx_110_stage_smk_dense.pkfx",
+   "hash": "672a97c36be84283",
+   "bytes": 63029,
+   "refs": 2,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/0111/vfx_0111_fireworks_yellow.pkfx",
+   "hash": "38e7cb5568f3ab32",
+   "bytes": 201350,
+   "refs": 22,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/0113/vfx_0113_firework_explosion.pkfx",
+   "hash": "b9fd63c869932fdc",
+   "bytes": 60881,
+   "refs": 15,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/0125/vfx_RTCS__0125_FireWorks.pkfx",
+   "hash": "04dfbeb278051635",
+   "bytes": 216764,
+   "refs": 8,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/0135/vfx_135_SmokeStage01.pkfx",
+   "hash": "22134addccd7682d",
+   "bytes": 78437,
+   "refs": 2,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/0144/vfx_0144_fireworks_up.pkfx",
+   "hash": "ed2090b7acf9981d",
+   "bytes": 198808,
+   "refs": 7,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/0145/vfx_0145_pyro_trail.pkfx",
+   "hash": "280ac0f599420318",
+   "bytes": 139263,
+   "refs": 36,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/0159/vfx_159_firework_L.pkfx",
+   "hash": "1658705df29b71c1",
+   "bytes": 120617,
+   "refs": 1,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/0159/vfx_159_firework_R.pkfx",
+   "hash": "c8177539db7c0233",
+   "bytes": 107892,
+   "refs": 1,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/0159/vfx_159_FireWorks_1_loop.pkfx",
+   "hash": "2b0dbbcc1dd95df8",
+   "bytes": 141454,
+   "refs": 5,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/0159/vfx_159_FireWorks.pkfx",
+   "hash": "ee63df0bd79b0509",
+   "bytes": 140528,
+   "refs": 6,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/0160/vfx_0160_fireworks.pkfx",
+   "hash": "aad2094eaef3fab5",
+   "bytes": 172198,
+   "refs": 8,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/0180/vfx_0180_Fire_lg.pkfx",
+   "hash": "a0add384cbe9deab",
+   "bytes": 59259,
+   "refs": 6,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/0180/vfx_180_fireworks_oneshot.pkfx",
+   "hash": "de54fea606f63600",
+   "bytes": 201350,
+   "refs": 18,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/0180/vfx_180_pyro_trail_down_L.pkfx",
+   "hash": "b4f19de5c1258852",
+   "bytes": 66584,
+   "refs": 7,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/0180/vfx_180_pyro_trail_down_R.pkfx",
+   "hash": "11bfd87c643aa260",
+   "bytes": 67373,
+   "refs": 7,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/0180/vfx_180_pyro_trail_down.pkfx",
+   "hash": "3e9b06676e8411bb",
+   "bytes": 91780,
+   "refs": 0,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/0189/vfx_189_fireworks_oneshot.pkfx",
+   "hash": "ae60b8488018f40c",
+   "bytes": 202000,
+   "refs": 0,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/0198/vfx_198_amb_smk.pkfx",
+   "hash": "e7dba96fd0d6caf9",
+   "bytes": 20841,
+   "refs": 2,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/0207/vfx_rtcs_0207_smk_emitting.pkfx",
+   "hash": "f460e739b6eeb19d",
+   "bytes": 47517,
+   "refs": 1,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/0207/vfx_rtcs_0207_smk_wispy_side.pkfx",
+   "hash": "ba91f27c1115eff4",
+   "bytes": 41857,
+   "refs": 2,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/0221/vfx_221_firework_R.pkfx",
+   "hash": "5e2810552f1f1b57",
+   "bytes": 109272,
+   "refs": 4,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/0222/vfx_rtcs_0222_smk_emitting.pkfx",
+   "hash": "ebc438c0f63c2699",
+   "bytes": 136365,
+   "refs": 4,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/0237/vfx_0237_smk_jet.pkfx",
+   "hash": "e67d61f6e6462f32",
+   "bytes": 49384,
+   "refs": 14,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/0243/vfx_rtcs_0243_smk_wispy_side.pkfx",
+   "hash": "e7f307b34ceb8124",
+   "bytes": 41812,
+   "refs": 1,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/0244/skull_smk_a.pkfx",
+   "hash": "c555cf4271770954",
+   "bytes": 48258,
+   "refs": 5,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/0280/vfx_flame_lg_280.pkfx",
+   "hash": "2f9c8e9a23c663b2",
+   "bytes": 55318,
+   "refs": 16,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/0298/vfx_298_Fire01.pkfx",
+   "hash": "1858f6ef8f0c5056",
+   "bytes": 85085,
+   "refs": 0,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/0298/vfx_298_pyro_trail_R.pkfx",
+   "hash": "f372787a34c0c2cd",
+   "bytes": 49199,
+   "refs": 0,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/0301/vfx_301_amb_smk_lg.pkfx",
+   "hash": "1ed0fca36551bc79",
+   "bytes": 21304,
+   "refs": 2,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/0301/vfx_301_tank_smk.pkfx",
+   "hash": "3721bf685988a255",
+   "bytes": 53521,
+   "refs": 1,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/0334/vfx_0334_spark_fan_start.pkfx",
+   "hash": "879a06f102791be5",
+   "bytes": 155100,
+   "refs": 0,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/0334/vfx_0334_spark_fan.pkfx",
+   "hash": "ef738bb7caeaaa90",
+   "bytes": 130391,
+   "refs": 2,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/0335/vfx_0335_spark_curtain.pkfx",
+   "hash": "298a7676294d8187",
+   "bytes": 66031,
+   "refs": 12,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/0337/vfx_rtcs_0337_smk_emitting_2k26.pkfx",
+   "hash": "c721280fb5cebe33",
+   "bytes": 83609,
+   "refs": 1,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/0337/vfx_rtcs_0337_smk_emitting.pkfx",
+   "hash": "c8b17b74908846a9",
+   "bytes": 109785,
+   "refs": 1,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/0337/vfx_rtcs_0337_smk_ground_01.pkfx",
+   "hash": "1d3fdd4134f2ed63",
+   "bytes": 82265,
+   "refs": 0,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/0337/vfx_wwe25_fog_337.pkfx",
+   "hash": "2e588a269892e336",
+   "bytes": 70819,
+   "refs": 1,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/0337/vfx_wwe25_fog_90_337.pkfx",
+   "hash": "148ed4ef7fa2fd78",
+   "bytes": 47637,
+   "refs": 1,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/0348/vfx_0348_SFire01.pkfx",
+   "hash": "9da09a0af46479a5",
+   "bytes": 90383,
+   "refs": 52,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/0351/vfx_351_fireworks_burst_fast.pkfx",
+   "hash": "3d4382829da5fe6d",
+   "bytes": 188575,
+   "refs": 6,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/0351/vfx_351_fireworks_burst.pkfx",
+   "hash": "60ee59314ca912ae",
+   "bytes": 183275,
+   "refs": 4,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/0351/vfx_351_smoke_center.pkfx",
+   "hash": "bd5883ee5e035faa",
+   "bytes": 53564,
+   "refs": 7,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/0352/vfx_0352_fireworks_center.pkfx",
+   "hash": "50d790bdbe847657",
+   "bytes": 196449,
+   "refs": 14,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/0352/vfx_0352_fireworks_side.pkfx",
+   "hash": "3de99a7f1cf43229",
+   "bytes": 157775,
+   "refs": 2,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/0352/vfx_0352_stage_smk_dense.pkfx",
+   "hash": "3bb225eb5acc3a15",
+   "bytes": 56025,
+   "refs": 4,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/0354/vfx_354_fireworks_center.pkfx",
+   "hash": "b956b8baad0f42c9",
+   "bytes": 199592,
+   "refs": 2,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/0354/vfx_354_pyro_mine.pkfx",
+   "hash": "f579f9d0713543cd",
+   "bytes": 316330,
+   "refs": 0,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/0361/fireworks_burst_big.pkfx",
+   "hash": "78f5636180ad5ef5",
+   "bytes": 196058,
+   "refs": 2,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/0361/fireworks_burst.pkfx",
+   "hash": "9870665e96c53c32",
+   "bytes": 207450,
+   "refs": 11,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/0361/fireworks.pkfx",
+   "hash": "109d2eea709ded89",
+   "bytes": 229209,
+   "refs": 4,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/0361/smk_ground_a.pkfx",
+   "hash": "ff2d5a351f70ec04",
+   "bytes": 58684,
+   "refs": 2,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/0361/smk_mouth.pkfx",
+   "hash": "0e1f859315767220",
+   "bytes": 28517,
+   "refs": 1,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/0376/vfx_0376_SmokeStage01_center.pkfx",
+   "hash": "c3cc9414e3885c83",
+   "bytes": 50321,
+   "refs": 4,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/0376/vfx_rtcs_0376_smk_wispy_side.pkfx",
+   "hash": "dac6b829d0df1c54",
+   "bytes": 19323,
+   "refs": 4,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/0377/vfx_377_pyro_mine.pkfx",
+   "hash": "cc705789063571e9",
+   "bytes": 292105,
+   "refs": 16,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/0381/vfx_rtcs_0381_smk_emitting.pkfx",
+   "hash": "0a632fef5a731f8d",
+   "bytes": 47559,
+   "refs": 0,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/0381/vfx_rtcs_0381_smk_wispy_top.pkfx",
+   "hash": "ae54e2f91471da04",
+   "bytes": 41857,
+   "refs": 0,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/0382/vfx_382_SmokeStage01_b.pkfx",
+   "hash": "af1f0431cc4e0f72",
+   "bytes": 37253,
+   "refs": 5,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/0384/vfx_0384_smk_clapping.pkfx",
+   "hash": "5ec63cf85338a7c3",
+   "bytes": 21702,
+   "refs": 10,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/0399/vfx_RTCS_0399_lantern_smk_center.pkfx",
+   "hash": "3e3ce117792c67fc",
+   "bytes": 21267,
+   "refs": 20,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/0399/vfx_RTCS_0399_lantern_smk.pkfx",
+   "hash": "4be5167565c75f4e",
+   "bytes": 33158,
+   "refs": 20,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/0406/vfx_0406_fireworks_center.pkfx",
+   "hash": "d8e53f355bb64737",
+   "bytes": 158729,
+   "refs": 16,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/0406/vfx_0406_smk_stage.pkfx",
+   "hash": "714fc90a5f0fcf41",
+   "bytes": 32357,
+   "refs": 0,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/0418/vfx_418_pyro_trail_L.pkfx",
+   "hash": "d4c94f2be86f7d7b",
+   "bytes": 102844,
+   "refs": 8,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/0418/vfx_418_pyro_trail_R.pkfx",
+   "hash": "cd073831fe26bd59",
+   "bytes": 102844,
+   "refs": 8,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/0418/vfx_418_pyro_trail.pkfx",
+   "hash": "58cd90a8d197c1e2",
+   "bytes": 111870,
+   "refs": 0,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/0432/vfx_lightning.pkfx",
+   "hash": "9815e2e36629fcb3",
+   "bytes": 187188,
+   "refs": 5,
+   "byName": false
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/0437/vfx_437_smk_burst.pkfx",
+   "hash": "0a53ca6a6a76a0a3",
+   "bytes": 164094,
+   "refs": 2,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/0437/vfx_437_smoke_center.pkfx",
+   "hash": "23fa7b3862ef8f06",
+   "bytes": 51060,
+   "refs": 1,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/0438/undertake_smk_stage_start_up.pkfx",
+   "hash": "1c8c0324d3be0f65",
+   "bytes": 36486,
+   "refs": 0,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/0438/vfx_0438_smk_stage_slope_hanging.pkfx",
+   "hash": "8a3270ba63dfed56",
+   "bytes": 46129,
+   "refs": 3,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/0438/vfx_0438_smk_stage_slope_large.pkfx",
+   "hash": "7a76e09cde18a3cb",
+   "bytes": 36544,
+   "refs": 9,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/0438/vfx_0438_SmokeRing01.pkfx",
+   "hash": "4e53711ea4735f3f",
+   "bytes": 21163,
+   "refs": 12,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/0438/vfx_0438_SmokeStage01_b.pkfx",
+   "hash": "a8994c667b863b8e",
+   "bytes": 48461,
+   "refs": 3,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/0438/vfx_0438_SmokeStage02_b.pkfx",
+   "hash": "d10a925e9602ac69",
+   "bytes": 21219,
+   "refs": 6,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/0453/vfx_0453_firework_green_wide.pkfx",
+   "hash": "c380b9f5e8758d9e",
+   "bytes": 91799,
+   "refs": 2,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/0453/vfx_0453_firework_green.pkfx",
+   "hash": "8c1e248409ba3d2a",
+   "bytes": 68592,
+   "refs": 8,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/0453/vfx_0453_pyro_stands.pkfx",
+   "hash": "eecb8ff541abb2f1",
+   "bytes": 13177,
+   "refs": 2,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/0454/vfx_0454_firework_green_6s.pkfx",
+   "hash": "879f7eafbbb6bbec",
+   "bytes": 69088,
+   "refs": 2,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/0454/vfx_0454_firework_green.pkfx",
+   "hash": "af81916eb7607be0",
+   "bytes": 69195,
+   "refs": 18,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/0500/vfx_500_money_smk_R.pkfx",
+   "hash": "d1db36e407011e46",
+   "bytes": 72159,
+   "refs": 1,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/0500/vfx_500_money_smk.pkfx",
+   "hash": "e1200a4bd6bf1ab1",
+   "bytes": 83750,
+   "refs": 1,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/0507/vfx_pyro_trail.pkfx",
+   "hash": "ab487068b7846f4b",
+   "bytes": 108128,
+   "refs": 24,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/0507/vfx_spark_trail_smk_slow.pkfx",
+   "hash": "1dc3161eb32c5596",
+   "bytes": 33050,
+   "refs": 0,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/0507/vfx_spark_trail_smk.pkfx",
+   "hash": "df3df0bb3a6993a8",
+   "bytes": 54785,
+   "refs": 4,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/0515/vfx_0515_clock_debris.pkfx",
+   "hash": "b98f9a68cb55d2a7",
+   "bytes": 17411,
+   "refs": 1,
+   "byName": false
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/0515/vfx_0515_Fire01.pkfx",
+   "hash": "c71bae8d9b70fca2",
+   "bytes": 72385,
+   "refs": 2,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/0515/vfx_0515_smk_emitting_ground_R.pkfx",
+   "hash": "32e3037eba397983",
+   "bytes": 28271,
+   "refs": 1,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/0515/vfx_0515_smk_emitting_ground.pkfx",
+   "hash": "9e9579552a26f744",
+   "bytes": 43416,
+   "refs": 1,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/0515/vfx_0515_smk_stick.pkfx",
+   "hash": "0dc8b6178f524ae5",
+   "bytes": 35050,
+   "refs": 1,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/0515/vfx_0515_SmokeStage01_center.pkfx",
+   "hash": "cfa6c62c46e7e0f1",
+   "bytes": 64727,
+   "refs": 2,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/0515/vfx_rtcs_0515_smk_wispy_side.pkfx",
+   "hash": "19721fc7477b4598",
+   "bytes": 41857,
+   "refs": 3,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/0573/vfx_flame_sm_108copy.pkfx",
+   "hash": "2c198d0bda0b04e6",
+   "bytes": 84466,
+   "refs": 8,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/0584/vfx_0584_lightning.pkfx",
+   "hash": "a79d73ff569ee34d",
+   "bytes": 19224,
+   "refs": 1,
+   "byName": false
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/0584/vfx_0584_sparks_center.pkfx",
+   "hash": "ab2dd24eb9c45e35",
+   "bytes": 19542,
+   "refs": 1,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/0608/Smoke_area/cs_smk_blue_ground.pkfx",
+   "hash": "9afdfa1d3906aec6",
+   "bytes": 46889,
+   "refs": 5,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/0608/Smoke_area/cs_smk_red.pkfx",
+   "hash": "eeef8ba585fdcb89",
+   "bytes": 32462,
+   "refs": 3,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/0608/Smoke_area/cs_smk.pkfx",
+   "hash": "00e8645b57b9a925",
+   "bytes": 74847,
+   "refs": 3,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/0610/vfx_0610_firework_green_wide.pkfx",
+   "hash": "6710f56423a1f3d8",
+   "bytes": 91799,
+   "refs": 8,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/0610/vfx_0610_firework_green.pkfx",
+   "hash": "2eb05e419f66f008",
+   "bytes": 68592,
+   "refs": 0,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/0624/vfx_0624_chyna_canyon.pkfx",
+   "hash": "4368f1034b387df9",
+   "bytes": 107705,
+   "refs": 3,
+   "byName": false
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/0624/vfx_0624_chyna_debug.pkfx",
+   "hash": "5fae4fc70abc33ec",
+   "bytes": 110466,
+   "refs": 0,
+   "byName": false
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/0630/vfx_630_SmokeStage01_y.pkfx",
+   "hash": "6baad2871ebc855d",
+   "bytes": 37253,
+   "refs": 17,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/0631/vfx_631_ground_fire.pkfx",
+   "hash": "f63769f2d7824c6b",
+   "bytes": 30158,
+   "refs": 10,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/0631/vfx_631_torch_fire.pkfx",
+   "hash": "614bead24438f016",
+   "bytes": 68747,
+   "refs": 1,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/0639/vfx_0639_smk_car.pkfx",
+   "hash": "0b655ef66b5f5cf9",
+   "bytes": 62619,
+   "refs": 2,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/0663/vfx_0663_lantern_smk.pkfx",
+   "hash": "f63c9fb1a1ad2205",
+   "bytes": 37206,
+   "refs": 1,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/0876/876_ringPyro_2k26.pkfx",
+   "hash": "93797d8c70781eda",
+   "bytes": 91293,
+   "refs": 23,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/1042/vfx_1042_fireworks_burst_fast_1.pkfx",
+   "hash": "2a2793ce6d6e5a0d",
+   "bytes": 224547,
+   "refs": 2,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/1049/vfx_1049_fireworks_center.pkfx",
+   "hash": "a6615f608e274db7",
+   "bytes": 201446,
+   "refs": 6,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/1302/vfx_1302_fire.pkfx",
+   "hash": "019fb4dd54873465",
+   "bytes": 106208,
+   "refs": 0,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/1302/vfx_1302_Fireball_120s.pkfx",
+   "hash": "7c449dedbe37a899",
+   "bytes": 104295,
+   "refs": 8,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/1302/vfx_1302_Fireball.pkfx",
+   "hash": "254cf4e561443e82",
+   "bytes": 119229,
+   "refs": 7,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/1366/vfx_1366_gun_smk.pkfx",
+   "hash": "9e0d4f1da3a927ed",
+   "bytes": 41933,
+   "refs": 2,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/1376/vfx_1376_firework_green.pkfx",
+   "hash": "5fb727da97a275bc",
+   "bytes": 68592,
+   "refs": 16,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/1383/vfx_1383_smk_stage_slope_hanging.pkfx",
+   "hash": "92df5bfa663c0dda",
+   "bytes": 20557,
+   "refs": 0,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/1383/vfx_1383_smk_stage_slope_large.pkfx",
+   "hash": "5ac82a3570d986d7",
+   "bytes": 51234,
+   "refs": 0,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/1383/vfx_1383_SmokeRing01.pkfx",
+   "hash": "c254d2a0dcaecb4b",
+   "bytes": 33973,
+   "refs": 0,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/1383/vfx_1383_SmokeStage01_b.pkfx",
+   "hash": "e5e7b335037ff5f2",
+   "bytes": 21089,
+   "refs": 0,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/1383/vfx_1383_SmokeStage02_b.pkfx",
+   "hash": "f0ccdb8e3194dded",
+   "bytes": 21351,
+   "refs": 0,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/3105/vfx_3105_sand.pkfx",
+   "hash": "7f863d65f189ab01",
+   "bytes": 13735,
+   "refs": 2,
+   "byName": false
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/3610/vfx_3610_spary.pkfx",
+   "hash": "974fc433bf9de080",
+   "bytes": 53468,
+   "refs": 5,
+   "byName": false
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/3630/vfx_3630_venom.pkfx",
+   "hash": "05de3f55039e694e",
+   "bytes": 65046,
+   "refs": 1,
+   "byName": false
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/4800/vfx_4800_firework_Blue.pkfx",
+   "hash": "620d90df8d93c643",
+   "bytes": 104336,
+   "refs": 75,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/4800/vfx_4800_fireworks_trail_lensflare.pkfx",
+   "hash": "6d79eebab449c207",
+   "bytes": 239238,
+   "refs": 28,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/4800/vfx_4800_fireworks_trail.pkfx",
+   "hash": "0e76a3cf628eb482",
+   "bytes": 172198,
+   "refs": 6,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/4800/vfx_4800_fireworks_yellow_trail.pkfx",
+   "hash": "a5ab32f6b94f87f5",
+   "bytes": 207191,
+   "refs": 0,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/4800/vfx_4800_fireworks_yellow.pkfx",
+   "hash": "f45a6d7b3da4ae10",
+   "bytes": 207191,
+   "refs": 25,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/4800/vfx_4800_pyro_trail_p.pkfx",
+   "hash": "f4aebde461af9001",
+   "bytes": 87388,
+   "refs": 10,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/4801/vfx_4801_Fireball.pkfx",
+   "hash": "6b78c03456fbad14",
+   "bytes": 139406,
+   "refs": 1,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/4801/vfx_4801_firework_downside.pkfx",
+   "hash": "f25134de2bb36498",
+   "bytes": 104532,
+   "refs": 6,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/4801/vfx_4801_firework_right_direction.pkfx",
+   "hash": "e083f5f4fea56fa1",
+   "bytes": 58545,
+   "refs": 16,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/4804/vfx_04804_fireworks_center.pkfx",
+   "hash": "ef9f535ee5e3de41",
+   "bytes": 197661,
+   "refs": 4,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/4804/vfx_04804_fireworks_star.pkfx",
+   "hash": "533db86638eef52e",
+   "bytes": 197661,
+   "refs": 0,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/4804/vfx_4804_Fireball_line.pkfx",
+   "hash": "df54c26bf80d1331",
+   "bytes": 74825,
+   "refs": 1,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/4804/vfx_4804_firework_explosion.pkfx",
+   "hash": "57177494da1b88b6",
+   "bytes": 70807,
+   "refs": 37,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/4804/vfx_4804_firework_R.pkfx",
+   "hash": "ba9db6cc885cfea9",
+   "bytes": 90296,
+   "refs": 6,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/4804/vfx_4804_fireworks_up.pkfx",
+   "hash": "f6276b85a1dbedaf",
+   "bytes": 208359,
+   "refs": 1,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/4804/vfx_4804_pyro_mine_ground.pkfx",
+   "hash": "9348aa74dfbb3709",
+   "bytes": 314512,
+   "refs": 0,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/4804/vfx_4804_pyro_mine.pkfx",
+   "hash": "5fa6eb53ed6bd9bb",
+   "bytes": 316714,
+   "refs": 22,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_Emitter_stnd_geo/vfx_2array_stand_geo.pkfx",
+   "hash": "abd23b488b4db6d6",
+   "bytes": 13531,
+   "refs": 2,
+   "byName": false
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_Emitter_stnd_geo/vfx_3array_stand_geo.pkfx",
+   "hash": "1266b52423f9aa1d",
+   "bytes": 13563,
+   "refs": 8,
+   "byName": false
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_Emitter_stnd_geo/vfx_fireworks_single_stand.pkfx",
+   "hash": "7caa917194f9b138",
+   "bytes": 8236,
+   "refs": 398,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_fireworks/canyon_fire/vfx_tank_canyon.pkfx",
+   "hash": "892c3f45a293ee17",
+   "bytes": 107641,
+   "refs": 1,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_fireworks/fireworks_down/vfx_sparks_down_dlc.pkfx",
+   "hash": "6552cc7e9d6f8e59",
+   "bytes": 95607,
+   "refs": 0,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_fireworks/sparks_trails/vfx_2k26_sparks_trails.pkfx",
+   "hash": "cf1ea4514ddb174f",
+   "bytes": 426283,
+   "refs": 1,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_fireworks/vfx_fireworks_wheels/vfx_sparks_fan_2k26_892.pkfx",
+   "hash": "9eea8e9801c2e34b",
+   "bytes": 282819,
+   "refs": 1,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_fireworks/vfx_fireworks_wheels/vfx_sparks_wheel_dlc.pkfx",
+   "hash": "d11b4dbd52ab2059",
+   "bytes": 102700,
+   "refs": 1,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_fireworks/vfx_fireworks_wheels/vfx_sparks_wheel_down_dlc.pkfx",
+   "hash": "1e1a7a6d74c086ca",
+   "bytes": 124980,
+   "refs": 1,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_fireworks/vfx_fireworks_wheels/vfx_sparks_wheel_gpu.pkfx",
+   "hash": "27ac004c119e08bc",
+   "bytes": 102700,
+   "refs": 0,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_fireworks/vfx_large_fireworks/vfx_0298_fireworks_ribbon_lg_b_2k26.pkfx",
+   "hash": "aa31178784c6257a",
+   "bytes": 327144,
+   "refs": 12,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_fireworks/vfx_large_fireworks/vfx_2k25_pyro_pearls_lg_6array_red.pkfx",
+   "hash": "00d77323c1d20317",
+   "bytes": 150456,
+   "refs": 0,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_fireworks/vfx_large_fireworks/vfx_2k25_pyro_pearls_lg_6array_white_1.pkfx",
+   "hash": "9c42403609c85f75",
+   "bytes": 150520,
+   "refs": 2,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_fireworks/vfx_large_fireworks/vfx_2k25_pyro_pearls_lg_array_evil.pkfx",
+   "hash": "ac8286907b83eb2a",
+   "bytes": 172424,
+   "refs": 32,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_fireworks/vfx_large_fireworks/vfx_2k25_pyro_pearls_lg_array.pkfx",
+   "hash": "ac0a6c960763ec1f",
+   "bytes": 326870,
+   "refs": 70,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_fireworks/vfx_large_fireworks/vfx_DDP_firework_smk.pkfx",
+   "hash": "3dd04df3c4967bbc",
+   "bytes": 161506,
+   "refs": 2,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_fireworks/vfx_large_fireworks/vfx_dense_smk_trail_fireworks_array.pkfx",
+   "hash": "ac19fcc73f1eaccb",
+   "bytes": 205795,
+   "refs": 6,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_fireworks/vfx_large_fireworks/vfx_dense_sparks_center_array.pkfx",
+   "hash": "8f9991c74bdd1298",
+   "bytes": 77492,
+   "refs": 12,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_fireworks/vfx_large_fireworks/vfx_machinegun_firework_2k25_dlc1.pkfx",
+   "hash": "42c69a787d3b9c49",
+   "bytes": 254467,
+   "refs": 18,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_fireworks/vfx_large_fireworks/vfx_pyro_fireworks_side_star.pkfx",
+   "hash": "49b5774292fa7534",
+   "bytes": 193680,
+   "refs": 0,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_fireworks/vfx_large_fireworks/vfx_pyro_fireworks_side.pkfx",
+   "hash": "59761fdfb4e9b87b",
+   "bytes": 172198,
+   "refs": 16,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_fireworks/vfx_large_fireworks/vfx_pyro_machineGun_3array.pkfx",
+   "hash": "98a61ce58ab031a7",
+   "bytes": 195828,
+   "refs": 6,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_fireworks/vfx_large_fireworks/vfx_pyro_pearls_a.pkfx",
+   "hash": "8fd4cb9fee0b90a8",
+   "bytes": 316714,
+   "refs": 4,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_fireworks/vfx_large_fireworks/vfx_pyro_pearls_lg_3array.pkfx",
+   "hash": "1e78eed29b9cc2cd",
+   "bytes": 161861,
+   "refs": 4,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_fireworks/vfx_large_fireworks/vfx_pyro_pearls_lg_6array_white.pkfx",
+   "hash": "1779ad4bc32fa5b4",
+   "bytes": 151032,
+   "refs": 2,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_fireworks/vfx_large_fireworks/vfx_pyro_pearls_lg_8array_white.pkfx",
+   "hash": "05023ac760155182",
+   "bytes": 151032,
+   "refs": 1,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_fireworks/vfx_large_fireworks/vfx_pyro_pearls_lg_array.pkfx",
+   "hash": "aa8c244a84c6a948",
+   "bytes": 329014,
+   "refs": 1,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_fireworks/vfx_large_fireworks/vfx_pyro_safe.pkfx",
+   "hash": "1891a7558cf3a474",
+   "bytes": 224518,
+   "refs": 0,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_fireworks/vfx_large_fireworks/vfx_Roman_firework_blue_L.pkfx",
+   "hash": "24eb1676015fabad",
+   "bytes": 164675,
+   "refs": 3,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_fireworks/vfx_large_fireworks/vfx_Roman_firework_blue_R.pkfx",
+   "hash": "76a501b9457adc17",
+   "bytes": 174829,
+   "refs": 3,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_fireworks/vfx_large_fireworks/vfx_Roman_firework_center_R.pkfx",
+   "hash": "cb8c240d4033b5dc",
+   "bytes": 240317,
+   "refs": 4,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_fireworks/vfx_large_fireworks/vfx_Roman_firework_center.pkfx",
+   "hash": "af2f73a1b585aadf",
+   "bytes": 180726,
+   "refs": 0,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_fireworks/vfx_large_fireworks/vfx_Roman_firework_red_L.pkfx",
+   "hash": "5fe33eb75bed8c9a",
+   "bytes": 165616,
+   "refs": 2,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_fireworks/vfx_large_fireworks/vfx_Roman_firework_red.pkfx",
+   "hash": "6bc437207282b2e3",
+   "bytes": 175501,
+   "refs": 2,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_fireworks/vfx_medium_fireworks/vfx_fireworks_center_massive.pkfx",
+   "hash": "bc386b74602650c1",
+   "bytes": 135002,
+   "refs": 65,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_fireworks/vfx_medium_fireworks/vfx_fireworks_side_blue_v2.pkfx",
+   "hash": "0ba73fc6a36ae91a",
+   "bytes": 184875,
+   "refs": 2,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_fireworks/vfx_medium_fireworks/vfx_fireworks_single_trail_array_yellow_v2.pkfx",
+   "hash": "66c1cfdc290ff1d8",
+   "bytes": 361400,
+   "refs": 0,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_fireworks/vfx_medium_fireworks/vfx_fireworks_single_trail_blue_array.pkfx",
+   "hash": "3c692384f90fd79b",
+   "bytes": 226242,
+   "refs": 6,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_fireworks/vfx_medium_fireworks/vfx_fireworks_single_trail_red_array_dlc2.pkfx",
+   "hash": "5fbc402d114f8928",
+   "bytes": 206712,
+   "refs": 1,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_fireworks/vfx_medium_fireworks/vfx_fireworks_single_trail_red_array_geo.pkfx",
+   "hash": "eb304466eceadfb0",
+   "bytes": 13177,
+   "refs": 1,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_fireworks/vfx_medium_fireworks/vfx_fireworks_single_trail_red_array.pkfx",
+   "hash": "8090fe5539bc343e",
+   "bytes": 222558,
+   "refs": 1,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_fireworks/vfx_medium_fireworks/vfx_fireworks_single_trail_red_array2_dlc2.pkfx",
+   "hash": "8726cf6d99836328",
+   "bytes": 189138,
+   "refs": 2,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_fireworks/vfx_medium_fireworks/vfx_fireworks_single_trail_red_array3_dlc2.pkfx",
+   "hash": "5da49b39aef1adcb",
+   "bytes": 196868,
+   "refs": 2,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_fireworks/vfx_medium_fireworks/vfx_fireworks_single_trail_red.pkfx",
+   "hash": "db6775d94201bed8",
+   "bytes": 182823,
+   "refs": 0,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_fireworks/vfx_medium_fireworks/vfx_fireworks_trail_blue_safe.pkfx",
+   "hash": "35d26fd0f633a860",
+   "bytes": 164684,
+   "refs": 0,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_fireworks/vfx_medium_fireworks/vfx_fireworks_trail_blue_v2.pkfx",
+   "hash": "a19555e76e861983",
+   "bytes": 164710,
+   "refs": 4,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_fireworks/vfx_medium_fireworks/vfx_fireworks_trail_blue.pkfx",
+   "hash": "53e1d0441fd846aa",
+   "bytes": 179801,
+   "refs": 10,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_fireworks/vfx_medium_fireworks/vfx_fireworks_trail_green_v2.pkfx",
+   "hash": "531b90b4d1481c62",
+   "bytes": 176867,
+   "refs": 20,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_fireworks/vfx_medium_fireworks/vfx_fireworks_trail_pink_v2.pkfx",
+   "hash": "7066659e3549d033",
+   "bytes": 192539,
+   "refs": 16,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_fireworks/vfx_medium_fireworks/vfx_fireworks_trail_purple.pkfx",
+   "hash": "0ef89792975ac6b4",
+   "bytes": 179769,
+   "refs": 0,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_fireworks/vfx_medium_fireworks/vfx_fireworks_yellow_2side.pkfx",
+   "hash": "a8e61e2feed8ec9f",
+   "bytes": 153124,
+   "refs": 71,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_fireworks/vfx_medium_fireworks/vfx_medfireworks_blue_low.pkfx",
+   "hash": "9637fc3a899c62f6",
+   "bytes": 139544,
+   "refs": 6,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_fireworks/vfx_medium_fireworks/vfx_RTCS_firework_green.pkfx",
+   "hash": "212faa21d4e9be2e",
+   "bytes": 69207,
+   "refs": 1,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_fireworks/vfx_medium_fireworks/vfx_RTCS_fireworks_45_L.pkfx",
+   "hash": "7b51100103a6926c",
+   "bytes": 107658,
+   "refs": 1,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_fireworks/vfx_medium_fireworks/vfx_RTCS_fireworks_45_R.pkfx",
+   "hash": "f8c1255f9bdaf5b6",
+   "bytes": 107734,
+   "refs": 1,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_fireworks/vfx_medium_fireworks/vfx_RTCS_fireworks_angle.pkfx",
+   "hash": "ef32d61aa10f215b",
+   "bytes": 219050,
+   "refs": 8,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_fireworks/vfx_medium_fireworks/vfx_RTCS_fireworks_down_oneshot.pkfx",
+   "hash": "74b4824f1ba23b0d",
+   "bytes": 102662,
+   "refs": 1,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_fireworks/vfx_medium_fireworks/vfx_RTCS_fireworks_down.pkfx",
+   "hash": "6399d2c8515a0ab0",
+   "bytes": 64510,
+   "refs": 2,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_fireworks/vfx_medium_fireworks/vfx_RTCS_fireworks_horsetail_array.pkfx",
+   "hash": "ef941f77f1afca49",
+   "bytes": 127747,
+   "refs": 1,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_fireworks/vfx_medium_fireworks/vfx_RTCS_fireworks_horsetail.pkfx",
+   "hash": "8aa27bf5765fdb5f",
+   "bytes": 109867,
+   "refs": 34,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_fireworks/vfx_medium_fireworks/vfx_RTCS_fireworks_oneshot.pkfx",
+   "hash": "669593a116f20402",
+   "bytes": 201318,
+   "refs": 37,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_fireworks/vfx_medium_fireworks/vfx_RTCS_fireworks_thin_star_gold.pkfx",
+   "hash": "f6e1ee79c2263cad",
+   "bytes": 255699,
+   "refs": 0,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_fireworks/vfx_medium_fireworks/vfx_RTCS_fireworks_thin_star.pkfx",
+   "hash": "43d2b711f05a5866",
+   "bytes": 255086,
+   "refs": 64,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_fireworks/vfx_medium_fireworks/vfx_RTCS_fireworks_yellow.pkfx",
+   "hash": "dd195421e24529e8",
+   "bytes": 201446,
+   "refs": 34,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_fireworks/vfx_medium_fireworks/vfx_shaq_PYRO_geo.pkfx",
+   "hash": "d3183e71c971d046",
+   "bytes": 13177,
+   "refs": 1,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_fireworks/vfx_medium_fireworks/vfx_shaq_PYRO.pkfx",
+   "hash": "d69243805a892ce0",
+   "bytes": 215164,
+   "refs": 1,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_fireworks/vfx_ring_fireworks/vfx_ring_firework_Lex.pkfx",
+   "hash": "c522620cf2d60ab5",
+   "bytes": 188407,
+   "refs": 8,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_fireworks/vfx_side_fireworks/vfx_fw_2side_oneShot_purple_v2.pkfx",
+   "hash": "27a7d5e14dc60662",
+   "bytes": 176986,
+   "refs": 1,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_fireworks/vfx_side_fireworks/vfx_fw_2side_oneShot_purple.pkfx",
+   "hash": "c5b21e5f26f811c9",
+   "bytes": 215067,
+   "refs": 3,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_fireworks/vfx_side_fireworks/vfx_fw_2side_oneShot_yellow_v2.pkfx",
+   "hash": "857471bdf3fe5b4c",
+   "bytes": 176986,
+   "refs": 1,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_fireworks/vfx_side_fireworks/vfx_fw_2side_oneShot_yellow.pkfx",
+   "hash": "21622e147851cd3b",
+   "bytes": 215067,
+   "refs": 1,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_fireworks/vfx_side_fireworks/vfx_fw_2side_oneShot.pkfx",
+   "hash": "22436bc0a619957a",
+   "bytes": 301837,
+   "refs": 6,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_fireworks/vfx_side_fireworks/vfx_fw_side_L_one_shot.pkfx",
+   "hash": "d473082351142c34",
+   "bytes": 167554,
+   "refs": 18,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_fireworks/vfx_side_fireworks/vfx_fw_side_L_xpac.pkfx",
+   "hash": "cc328102641302ab",
+   "bytes": 204137,
+   "refs": 6,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_fireworks/vfx_side_fireworks/vfx_fw_side_L_yellow.pkfx",
+   "hash": "1ec6866746702d87",
+   "bytes": 100400,
+   "refs": 0,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_fireworks/vfx_side_fireworks/vfx_fw_side_L.pkfx",
+   "hash": "b6bc469f59dbab6e",
+   "bytes": 229209,
+   "refs": 0,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_fireworks/vfx_side_fireworks/vfx_fw_side_R_oneshot.pkfx",
+   "hash": "6188abe02fac48a1",
+   "bytes": 167554,
+   "refs": 16,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_fireworks/vfx_side_fireworks/vfx_fw_side_R_yellow.pkfx",
+   "hash": "216dfd9cd884e605",
+   "bytes": 111821,
+   "refs": 0,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_fireworks/vfx_side_fireworks/vfx_fw_trail_down_R.pkfx",
+   "hash": "9b350445d2987cce",
+   "bytes": 75379,
+   "refs": 4,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_fireworks/vfx_side_fireworks/vfx_side_spark_L_oneshot_y.pkfx",
+   "hash": "26e0d9baa379849b",
+   "bytes": 165853,
+   "refs": 2,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_fireworks/vfx_side_fireworks/vfx_sparks_fan_up_loop.pkfx",
+   "hash": "3a79a761e9cd7f29",
+   "bytes": 113902,
+   "refs": 1,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_fireworks/vfx_small_fireworks/vfx_mine_FireWorks_blue.pkfx",
+   "hash": "49745f3fef71b385",
+   "bytes": 216732,
+   "refs": 19,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_fireworks/vfx_small_fireworks/vfx_mine_spark_yellow_collisions.pkfx",
+   "hash": "34018de86ae066c8",
+   "bytes": 88927,
+   "refs": 2,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_fireworks/vfx_small_fireworks/vfx_mine_spark_yellow_oneshot.pkfx",
+   "hash": "f3687154d66c6eaf",
+   "bytes": 69102,
+   "refs": 15,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_fireworks/vfx_small_fireworks/vfx_mine_spark_yellow.pkfx",
+   "hash": "9ce5ef4226b5f53e",
+   "bytes": 66031,
+   "refs": 22,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_fireworks/vfx_small_fireworks/vfx_mini_smoke_fastPlume.pkfx",
+   "hash": "6e1e85c7febd618d",
+   "bytes": 27520,
+   "refs": 2,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_flame/fire_lg/VFX_RTCS_flame_background_dlc.pkfx",
+   "hash": "082be9dd00a4f76d",
+   "bytes": 107628,
+   "refs": 1,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_flame/fire_lg/VFX_RTCS_lgFire_2s.pkfx",
+   "hash": "dbc8192919df86a8",
+   "bytes": 90421,
+   "refs": 0,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_flame/fire_lg/VFX_RTCS_lgFire_mushroom.pkfx",
+   "hash": "2b29c70468c8ad7b",
+   "bytes": 196410,
+   "refs": 2,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_flame/fire_lg/VFX_RTCS_mushroom_sparks_dlc_desaturated.pkfx",
+   "hash": "94eb6b439c1bbd8d",
+   "bytes": 207158,
+   "refs": 3,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_flame/fire_lg/VFX_RTCS_mushroom_sparks_dlc.pkfx",
+   "hash": "53307175d14a6166",
+   "bytes": 207158,
+   "refs": 1,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_flame/fire_logo/vfx_rock_flame_logo_bottom.pkfx",
+   "hash": "79bdc59989e61afb",
+   "bytes": 32286,
+   "refs": 1,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_flame/fire_logo/vfx_rock_flame_logo.pkfx",
+   "hash": "de563e707f36e761",
+   "bytes": 69496,
+   "refs": 1,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_flame/fire_sm/VFX_RTCS_SFire_4s.pkfx",
+   "hash": "e3eac476921198d5",
+   "bytes": 93515,
+   "refs": 44,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_flame/fire_sm/VFX_RTCS_SID_fire_sm.pkfx",
+   "hash": "90c0fea9d6e3918c",
+   "bytes": 68959,
+   "refs": 152,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_flame/fireball/vfx_4array_stand_geo_921.pkfx",
+   "hash": "df30f15645c3f06e",
+   "bytes": 13563,
+   "refs": 4,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_flame/fireball/vfx_4array_stand_geo.pkfx",
+   "hash": "9821f51c6aab9405",
+   "bytes": 20232,
+   "refs": 4,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_flame/fireball/vfx_8array_stand_geo.pkfx",
+   "hash": "667933dba7a141c1",
+   "bytes": 20232,
+   "refs": 1,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_flame/fireball/vfx_Fireball_4array_120s.pkfx",
+   "hash": "e8a752d808286c8b",
+   "bytes": 138550,
+   "refs": 2,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_flame/fireball/vfx_Fireball_4array_2s_up.pkfx",
+   "hash": "a7022066c7bf777a",
+   "bytes": 126230,
+   "refs": 0,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_flame/fireball/vfx_Fireball_4array_2side_long.pkfx",
+   "hash": "4965031377aaebdd",
+   "bytes": 72420,
+   "refs": 0,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_flame/fireball/vfx_Fireball_4array_2side.pkfx",
+   "hash": "c8bdddf2e4dbd712",
+   "bytes": 101313,
+   "refs": 1,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_flame/fireball/vfx_Fireball_4array_side_2s_L.pkfx",
+   "hash": "b4b9bf9191415f8d",
+   "bytes": 91444,
+   "refs": 0,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_flame/fireball/vfx_Fireball_4array_side_2s_R.pkfx",
+   "hash": "09d9aad4d83fb8f7",
+   "bytes": 90642,
+   "refs": 1,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_flame/fireball/vfx_Fireball_4array_side_2s.pkfx",
+   "hash": "0243fa599b733580",
+   "bytes": 110444,
+   "refs": 0,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_flame/fireball/vfx_Fireball_4array_side.pkfx",
+   "hash": "d54026c898f1f320",
+   "bytes": 113009,
+   "refs": 0,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_flame/fireball/vfx_Fireball_4array_sm.pkfx",
+   "hash": "290e934a50bf2ba9",
+   "bytes": 118709,
+   "refs": 1,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_flame/fireball/vfx_Fireball_4array_up_2s.pkfx",
+   "hash": "bb0cfee0d232deba",
+   "bytes": 126146,
+   "refs": 1,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_flame/fireball/vfx_Fireball_6arrays_side_cross.pkfx",
+   "hash": "77b792cb5ef3693c",
+   "bytes": 455331,
+   "refs": 2,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_flame/fireball/vfx_Fireball_8array_up_sm.pkfx",
+   "hash": "a73ccb05ed4fa99f",
+   "bytes": 96514,
+   "refs": 2,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_flame/fireball/vfx_Fireball_8array_up.pkfx",
+   "hash": "18d1cede64f5daee",
+   "bytes": 113123,
+   "refs": 3,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_flame/fireball/vfx_flame_w_Fireball_lg_stands_geo.pkfx",
+   "hash": "2cd6bd76fd5e981e",
+   "bytes": 14994,
+   "refs": 1,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_flame/fireball/vfx_flame_w_Fireball_lg_v1.pkfx",
+   "hash": "2aaef0cff35b5210",
+   "bytes": 133834,
+   "refs": 2,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_flame/fireball/vfx_rtcs_336_fireball.pkfx",
+   "hash": "e9d0178a60eedcae",
+   "bytes": 28207,
+   "refs": 1,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_flame/fireball/vfx_wwe26_fireball_flame_once_singleFlame.pkfx",
+   "hash": "7d822f8f54fa2286",
+   "bytes": 17861,
+   "refs": 8,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_flame/fireball/vfx_wwe26_fireball_flame_once.pkfx",
+   "hash": "95aa983ba0559ad2",
+   "bytes": 46530,
+   "refs": 2,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_flame/fireball/vfx_wwe26_fireball_flame_twice_singleFlame.pkfx",
+   "hash": "cfb74182b63a2659",
+   "bytes": 22754,
+   "refs": 8,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_flame/fireball/vfx_wwe26_fireball_flame_twice.pkfx",
+   "hash": "5cd0032dcfefc415",
+   "bytes": 91262,
+   "refs": 2,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_flame/fireball/vfx_wwe26_fireball_flame.pkfx",
+   "hash": "ebe855ae0e17f6f0",
+   "bytes": 45608,
+   "refs": 0,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_flame/fireball/vfx_wwe26_fireball_loop_876.pkfx",
+   "hash": "ab1841b580dadd61",
+   "bytes": 79027,
+   "refs": 2,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_flame/flame_gun/vfx_RTCS_flame_gun.pkfx",
+   "hash": "f096a33ce1a503b3",
+   "bytes": 51442,
+   "refs": 1,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_flame/torch/vfx_RTCS_bat_fire.pkfx",
+   "hash": "e3922efc0f854fc1",
+   "bytes": 31146,
+   "refs": 1,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_flame/torch/vfx_RTCS_torch_fire.pkfx",
+   "hash": "f9da2ed19b7b237c",
+   "bytes": 51222,
+   "refs": 1,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_fluid/vfx_beer_1st_hit.pkfx",
+   "hash": "58c7013aa045f65f",
+   "bytes": 95584,
+   "refs": 1,
+   "byName": false
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_fluid/vfx_beer_riseUp_droplets.pkfx",
+   "hash": "f86edee3a70f8677",
+   "bytes": 95547,
+   "refs": 1,
+   "byName": false
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_fluid/vfx_WaterMouth.pkfx",
+   "hash": "19b742cb170950f4",
+   "bytes": 27279,
+   "refs": 2,
+   "byName": false
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_Lightning/vfx_2k25_dlc4_lightning_body.pkfx",
+   "hash": "bf3c04b7a3169742",
+   "bytes": 70001,
+   "refs": 3,
+   "byName": false
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_Lightning/vfx_2k25_dlc4_lightning_env.pkfx",
+   "hash": "db0f1e0cf34bc131",
+   "bytes": 74276,
+   "refs": 1,
+   "byName": false
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_Lightning/vfx_2k25_dlc4_lightning.pkfx",
+   "hash": "2f6a693851a0ad9d",
+   "bytes": 29666,
+   "refs": 3,
+   "byName": false
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_Lightning/vfx_2k26_880_laserdown.pkfx",
+   "hash": "5d37927c88c94b08",
+   "bytes": 71765,
+   "refs": 1,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_Props/vfx_bag_debris_oneshot.pkfx",
+   "hash": "ac7dc5c5aedb2015",
+   "bytes": 41619,
+   "refs": 1,
+   "byName": false
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_Props/vfx_bag_debris.pkfx",
+   "hash": "9513a42976834728",
+   "bytes": 70170,
+   "refs": 3,
+   "byName": false
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_Props/vfx_hand_clapping_smk.pkfx",
+   "hash": "257efa0f9bf99de4",
+   "bytes": 16407,
+   "refs": 1,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_Props/vfx_RTCS_lantern_smk_blue.pkfx",
+   "hash": "b39fa8c635f3b5ec",
+   "bytes": 33158,
+   "refs": 1,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_smk/amb_smk/vfx_rtcs_amb_smk_blue.pkfx",
+   "hash": "08cf7e2a7246864a",
+   "bytes": 36589,
+   "refs": 4,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_smk/heavy_smk/vfx_rtcs_heavy_b_forward.pkfx",
+   "hash": "e7c48ec2c8121c60",
+   "bytes": 96257,
+   "refs": 1,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_smk/heavy_smk/vfx_rtcs_heavy_smk_center.pkfx",
+   "hash": "9d83be6faaba0ca7",
+   "bytes": 50561,
+   "refs": 0,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_smk/heavy_smk/vfx_rtcs_smk_b_881_2k26.pkfx",
+   "hash": "c951ac9b3bc915e4",
+   "bytes": 117307,
+   "refs": 2,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_smk/heavy_smk/vfx_rtcs_smk_b_899_2k26.pkfx",
+   "hash": "385b82cba4f32225",
+   "bytes": 70776,
+   "refs": 2,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_smk/heavy_smk/vfx_rtcs_smk_b_forward_1455_2k26.pkfx",
+   "hash": "627a30e3a799ada6",
+   "bytes": 103847,
+   "refs": 3,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_smk/heavy_smk/vfx_rtcs_smk_r_888_2k26.pkfx",
+   "hash": "9312910e8103d76f",
+   "bytes": 42498,
+   "refs": 4,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_smk/heavy_smk/vfx_rtcs_smk_wispy_side.pkfx",
+   "hash": "68b1770fcf117e24",
+   "bytes": 41857,
+   "refs": 0,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_smk/heavy_smk/vfx_rtcs_SmokeStage_816_2k26.pkfx",
+   "hash": "a96b5148fe57b51b",
+   "bytes": 89912,
+   "refs": 1,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_smk/heavy_smk/vfx_rtcs_SmokeStage_906_2k26.pkfx",
+   "hash": "ca2a2d78d63fe1ad",
+   "bytes": 78083,
+   "refs": 1,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_smk/heavy_smk/vfx_rtcs_SmokeStage_heavy_b.pkfx",
+   "hash": "a385f05e72289982",
+   "bytes": 78437,
+   "refs": 1,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_smk/heavy_smk/vfx_rtcs_SmokeStage_heavy_g.pkfx",
+   "hash": "32818d7eff90d8b3",
+   "bytes": 77414,
+   "refs": 2,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_smk/heavy_smk/vfx_rtcs_SmokeStage_heavy_gate.pkfx",
+   "hash": "b1e9a897fe0453bf",
+   "bytes": 34344,
+   "refs": 1,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_smk/ramp_smk/vfx_ramp_smk_dense_g_y_fix.pkfx",
+   "hash": "74eaf414f37a2218",
+   "bytes": 32332,
+   "refs": 1,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_smk/ramp_smk/vfx_ramp_smk_emitting_green.pkfx",
+   "hash": "e56cbf0ef236843a",
+   "bytes": 33452,
+   "refs": 1,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_smk/ramp_smk/vfx_ramp_smk_emitting_pink.pkfx",
+   "hash": "11439043a8098a73",
+   "bytes": 33452,
+   "refs": 6,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_smk/ramp_smk/vfx_ramp_smk_emitting_white.pkfx",
+   "hash": "3b1fb4d72678feb4",
+   "bytes": 33452,
+   "refs": 1,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_smk/Ring_smk/vfx_ring_smk_emitting_pink.pkfx",
+   "hash": "227bf3f4b3c97303",
+   "bytes": 33464,
+   "refs": 6,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_smk/Ring_smk/vfx_ring_smk_emitting_white.pkfx",
+   "hash": "531c110e110bc284",
+   "bytes": 33464,
+   "refs": 1,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_smk/Ring_smk/vfx_smk_lingerSmk_pink.pkfx",
+   "hash": "927b2252fb4353cf",
+   "bytes": 60503,
+   "refs": 1,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_smk/Ring_smk/vfx_smk_SmokeRing_blue_light.pkfx",
+   "hash": "40eeec701b2d42c1",
+   "bytes": 31978,
+   "refs": 2,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_smk/Ring_smk/vfx_smk_SmokeRing01.pkfx",
+   "hash": "278d87e516e8ee26",
+   "bytes": 49439,
+   "refs": 1,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_smk/smk_down/vfx_dense_smk_down.pkfx",
+   "hash": "48ba5c3daecb0ba6",
+   "bytes": 46621,
+   "refs": 1,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_smk/smk_down/vfx_gate_smk_down_2k26.pkfx",
+   "hash": "22c192d7400fa1b4",
+   "bytes": 71754,
+   "refs": 1,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_smk/smk_down/vfx_gate_smk_down_sm.pkfx",
+   "hash": "991e737ae56baa45",
+   "bytes": 88278,
+   "refs": 1,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_smk/smk_up/vfx_Cody_smk_down.pkfx",
+   "hash": "decf6acc9f81e709",
+   "bytes": 42139,
+   "refs": 0,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_smk/smk_up/vfx_Cody_smk_up.pkfx",
+   "hash": "0683a00ff32424f2",
+   "bytes": 69505,
+   "refs": 5,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_smk/smk_up/vfx_HHH_smk_up.pkfx",
+   "hash": "9568aad36b2b16cb",
+   "bytes": 32749,
+   "refs": 3,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_smk/smk_up/vfx_smk_fast_up.pkfx",
+   "hash": "b45cba5d7f1e803d",
+   "bytes": 32749,
+   "refs": 4,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_smk/smk_up/vfx_smk_lex_up.pkfx",
+   "hash": "58e0462dc0df30ea",
+   "bytes": 56689,
+   "refs": 2,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_smk/smk_up/vfx_smk_up_blue_fint.pkfx",
+   "hash": "d722aeeeeb6a2043",
+   "bytes": 34051,
+   "refs": 1,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_smk/Stage_smk/vfx_backlight_smk_blue.pkfx",
+   "hash": "118f6034066ce5a0",
+   "bytes": 50061,
+   "refs": 8,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_smk/Stage_smk/vfx_smk_groundCover_white.pkfx",
+   "hash": "9ce24a2db6102704",
+   "bytes": 93537,
+   "refs": 2,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_smk/Stage_smk/vfx_smk_groundLine_white.pkfx",
+   "hash": "9c54546bbbd07ba3",
+   "bytes": 49725,
+   "refs": 2,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_smk/Stage_smk/vfx_smk_SmokeStage01_r.pkfx",
+   "hash": "4f3ca9430c1da313",
+   "bytes": 37867,
+   "refs": 8,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_smk/Stage_smk/vfx_smk_SmokeStage02_b.pkfx",
+   "hash": "7ae00782d0fb00dc",
+   "bytes": 63958,
+   "refs": 2,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_smk/Stage_smk/vfx_smk_stage_center_02.pkfx",
+   "hash": "6abea1c9a3822aa3",
+   "bytes": 64736,
+   "refs": 3,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_smk/Stage_smk/vfx_smk_stage_center_white.pkfx",
+   "hash": "b24f2c3e439dfd82",
+   "bytes": 63892,
+   "refs": 5,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_smk/Stage_smk/vfx_smk_stage_slope_hanging.pkfx",
+   "hash": "ca8cde698645faff",
+   "bytes": 46862,
+   "refs": 0,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_smk/Stage_smk/vfx_smk_stage_slope_large.pkfx",
+   "hash": "9b3bdddce39eef7e",
+   "bytes": 51814,
+   "refs": 1,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_smk/Stage_smk/vfx_smk_stage_start_up.pkfx",
+   "hash": "369a8baed4ebbcc7",
+   "bytes": 37144,
+   "refs": 1,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_smk/Stage_smk/vfx_stage_HHH_green.pkfx",
+   "hash": "036388f8cf5a8b19",
+   "bytes": 42021,
+   "refs": 1,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_smk/Stage_smk/vfx_stage_ramp_smk_blue_wm.pkfx",
+   "hash": "ce4c786dc8cfe9d9",
+   "bytes": 61636,
+   "refs": 1,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_smk/Stage_smk/vfx_stage_ramp_smk_blue.pkfx",
+   "hash": "04f4589c7d45c7f0",
+   "bytes": 61622,
+   "refs": 1,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_smk/Stage_smk/vfx_stage_smk_blue.pkfx",
+   "hash": "eb1d159d251572c3",
+   "bytes": 284877,
+   "refs": 2,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_smk/Stage_smk/vfx_stage_smk_bright_rock.pkfx",
+   "hash": "f1c39452c4f4527f",
+   "bytes": 70447,
+   "refs": 1,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_smk/Stage_smk/vfx_stage_smk_dense_Andrade.pkfx",
+   "hash": "ef98bc2bb9f8f852",
+   "bytes": 196638,
+   "refs": 0,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_smk/Stage_smk/vfx_stage_smk_dense_b_high.pkfx",
+   "hash": "ae0fee617db343b6",
+   "bytes": 36977,
+   "refs": 1,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_smk/Stage_smk/vfx_stage_smk_dense_blue_2.pkfx",
+   "hash": "47e4e29ec37f7878",
+   "bytes": 102229,
+   "refs": 1,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_smk/Stage_smk/vfx_stage_smk_dense_blue_2k25_dlc1.pkfx",
+   "hash": "a8546bf5767d2263",
+   "bytes": 236561,
+   "refs": 1,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_smk/Stage_smk/vfx_stage_smk_dense_blue_A.pkfx",
+   "hash": "a1423ececa4f3a33",
+   "bytes": 286850,
+   "refs": 2,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_smk/Stage_smk/vfx_stage_smk_dense_blue.pkfx",
+   "hash": "0648d08b5369fd83",
+   "bytes": 111498,
+   "refs": 5,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_smk/Stage_smk/vfx_stage_smk_dense_concave_red.pkfx",
+   "hash": "885f985e48d84dec",
+   "bytes": 273748,
+   "refs": 6,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_smk/Stage_smk/vfx_stage_smk_dense_g_y_fix.pkfx",
+   "hash": "cb0e268aef99a5b0",
+   "bytes": 129898,
+   "refs": 1,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_smk/Stage_smk/vfx_stage_smk_dense_g_y_wm39.pkfx",
+   "hash": "6146bd077eb69645",
+   "bytes": 144615,
+   "refs": 1,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_smk/Stage_smk/vfx_stage_smk_dense_g_y.pkfx",
+   "hash": "f50607b92d028f1c",
+   "bytes": 156371,
+   "refs": 0,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_smk/Stage_smk/vfx_stage_smk_dense_g.pkfx",
+   "hash": "86525abe29de1998",
+   "bytes": 67812,
+   "refs": 7,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_smk/Stage_smk/vfx_stage_smk_dense_green_2025.pkfx",
+   "hash": "98e588e3d7644efe",
+   "bytes": 286850,
+   "refs": 1,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_smk/Stage_smk/vfx_stage_smk_dense_green_A.pkfx",
+   "hash": "ace90e7afa9e611e",
+   "bytes": 196638,
+   "refs": 1,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_smk/Stage_smk/vfx_stage_smk_dense_pink_wm.pkfx",
+   "hash": "e844f6f47efe8ebc",
+   "bytes": 61581,
+   "refs": 1,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_smk/Stage_smk/vfx_stage_smk_dense_pink.pkfx",
+   "hash": "fd1ea8fa47da81ff",
+   "bytes": 61555,
+   "refs": 1,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_smk/Stage_smk/vfx_stage_smk_dense_pink2.pkfx",
+   "hash": "1ac423779aa6a38d",
+   "bytes": 88895,
+   "refs": 1,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_smk/Stage_smk/vfx_stage_smk_dense_purple_concave_26.pkfx",
+   "hash": "31c89c146d079a90",
+   "bytes": 273748,
+   "refs": 0,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_smk/Stage_smk/vfx_stage_smk_dense_red_2025.pkfx",
+   "hash": "5a172ecf8a4ba9da",
+   "bytes": 211779,
+   "refs": 5,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_smk/Stage_smk/vfx_stage_smk_dense_red_dlc1.pkfx",
+   "hash": "7101763f3f27fe5f",
+   "bytes": 121620,
+   "refs": 3,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_smk/Stage_smk/vfx_stage_smk_dense_red.pkfx",
+   "hash": "03b58e977fb59bca",
+   "bytes": 146551,
+   "refs": 1,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_smk/Stage_smk/vfx_stage_smk_dense_rock_purple.pkfx",
+   "hash": "fc77fa0070e410af",
+   "bytes": 29112,
+   "refs": 1,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_smk/Stage_smk/vfx_stage_smk_dense_rock_red.pkfx",
+   "hash": "fd30a81649f668d4",
+   "bytes": 29112,
+   "refs": 7,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_smk/Stage_smk/vfx_stage_smk_dense_rock.pkfx",
+   "hash": "a7396030f0f6c234",
+   "bytes": 134273,
+   "refs": 1,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_smk/Stage_smk/vfx_stage_smk_dense_white_2025.pkfx",
+   "hash": "8fd50a68cba578b8",
+   "bytes": 234549,
+   "refs": 2,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_smk/Stage_smk/vfx_stage_smk_dense_white_2026.pkfx",
+   "hash": "d8bf19a38454e483",
+   "bytes": 286850,
+   "refs": 2,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_smk/Stage_smk/vfx_stage_smk_dense_white_concave_25.pkfx",
+   "hash": "903c1ea9e7363c50",
+   "bytes": 267332,
+   "refs": 1,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_smk/Stage_smk/vfx_stage_smk_dense_y_r_b_wm.pkfx",
+   "hash": "bec1de4492ea7913",
+   "bytes": 130243,
+   "refs": 2,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_smk/Stage_smk/vfx_stage_smk_dense_y_r_b.pkfx",
+   "hash": "6036ba856a40e2c6",
+   "bytes": 138189,
+   "refs": 2,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_smk/Stage_smk/vfx_stage_smk_dense_yellow_2025.pkfx",
+   "hash": "ab80af2e489ec681",
+   "bytes": 286850,
+   "refs": 1,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_smk/Stage_smk/vfx_stage_smk_dense_yellow_2k26.pkfx",
+   "hash": "a8cd00030d9e03f5",
+   "bytes": 288297,
+   "refs": 3,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_smk/Stage_smk/vfx_stage_smk_dense.pkfx",
+   "hash": "bc390bdb69de0362",
+   "bytes": 95568,
+   "refs": 1,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_smk/Stage_smk/vfx_stage_smk_emitting_pink.pkfx",
+   "hash": "6801dec2e0bd7f9b",
+   "bytes": 98575,
+   "refs": 6,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_smk/Stage_smk/vfx_stage_smk_emitting_white.pkfx",
+   "hash": "1ba3ebaa46d38d5c",
+   "bytes": 166463,
+   "refs": 0,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_smk/Stage_smk/vfx_stage_smk_red_up_2025.pkfx",
+   "hash": "c749312b794b16f0",
+   "bytes": 196279,
+   "refs": 2,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_smk/Stage_smk/vfx_stage_smk_sml_pink.pkfx",
+   "hash": "453961a7280cda08",
+   "bytes": 70447,
+   "refs": 1,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_smk/Stage_smk/vfx_stage_smk_spotLight_blue.pkfx",
+   "hash": "1ff0fe12215b5228",
+   "bytes": 43357,
+   "refs": 6,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_smk/Stage_smk/vfx_stage_smk_spotLight_follow_b_2k26.pkfx",
+   "hash": "bf9edd1141185480",
+   "bytes": 90167,
+   "refs": 0,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_smk/Stage_smk/vfx_stage_smk_spotLight_follow_b.pkfx",
+   "hash": "be85e1e0d74a93c4",
+   "bytes": 91008,
+   "refs": 4,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_smk/Stage_smk/vfx_stage_smk_yellow.pkfx",
+   "hash": "c2006cf022ea74c3",
+   "bytes": 235232,
+   "refs": 1,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_volume_light/vfx_809_laser_down.pkfx",
+   "hash": "6545fd027b634869",
+   "bytes": 53569,
+   "refs": 1,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_volume_light/vfx_880_laser_down_2k26.pkfx",
+   "hash": "19ae8e29ac7103ea",
+   "bytes": 53717,
+   "refs": 0,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_volume_light/vfx_laser_down_dlc.pkfx",
+   "hash": "5f4a3fb907a4a37f",
+   "bytes": 27475,
+   "refs": 1,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_volume_light/vfx_volumeLight_down_smk.pkfx",
+   "hash": "7415bbef49f22e1a",
+   "bytes": 114420,
+   "refs": 1,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Superstar/VFX_RTCS_volume_light/vfx_volumeLight_Fan.pkfx",
+   "hash": "5730f985ade83609",
+   "bytes": 26875,
+   "refs": 4,
+   "byName": false
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Test/001_fire_texture.pkfx",
+   "hash": "f93d40d8aded60f7",
+   "bytes": 12995,
+   "refs": 0,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Test/002_fire_add_emissive.pkfx",
+   "hash": "984461839cbf0962",
+   "bytes": 13041,
+   "refs": 0,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Test/003_fire_size_anim.pkfx",
+   "hash": "3d1b9be9fd5caea9",
+   "bytes": 14245,
+   "refs": 0,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Test/004_fire_color_fade.pkfx",
+   "hash": "fa38bc942a491107",
+   "bytes": 14513,
+   "refs": 0,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Test/005_fire_lifetime_random.pkfx",
+   "hash": "b4afe84b598526f3",
+   "bytes": 14669,
+   "refs": 0,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Test/006_fire_smoke.pkfx",
+   "hash": "5bdbd3984479297c",
+   "bytes": 22512,
+   "refs": 0,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Test/007_fire_smk_sparks.pkfx",
+   "hash": "b0161984f11fae8e",
+   "bytes": 31060,
+   "refs": 0,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Test/008_fire_add_emissive_soft.pkfx",
+   "hash": "6acf1c1e32057b61",
+   "bytes": 13710,
+   "refs": 0,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Test/debug_axis.pkfx",
+   "hash": "ff3a4833caaf7140",
+   "bytes": 23324,
+   "refs": 3,
+   "byName": false
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Test/fire_beam_1.pkfx",
+   "hash": "93d886b4e59b52a5",
+   "bytes": 15073,
+   "refs": 0,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Test/fire_with_attributes.pkfx",
+   "hash": "c37017b3f6f4bb52",
+   "bytes": 13879,
+   "refs": 0,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Test/vfx_firework_lg_gpu_collision.pkfx",
+   "hash": "bceb39373e8012a1",
+   "bytes": 171701,
+   "refs": 0,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Test/vfx_laser_test.pkfx",
+   "hash": "591ef618c0ba0190",
+   "bytes": 34777,
+   "refs": 1,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Test/vfx_lensFlare_test.pkfx",
+   "hash": "945f2da6fe4c9133",
+   "bytes": 34897,
+   "refs": 0,
+   "byName": false
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Test/vfx_lerp_test.pkfx",
+   "hash": "2ffff2e832955634",
+   "bytes": 73364,
+   "refs": 0,
+   "byName": false
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Test/vfx_missing_FX.pkfx",
+   "hash": "1b2f75a47c2df7dd",
+   "bytes": 31370,
+   "refs": 0,
+   "byName": false
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Test/vfx_normal_bend.pkfx",
+   "hash": "e4135127c277e9e7",
+   "bytes": 9322,
+   "refs": 0,
+   "byName": false
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Test/vfx_normal_wrap.pkfx",
+   "hash": "a4874fd716ab5522",
+   "bytes": 9407,
+   "refs": 0,
+   "byName": false
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Test/vfx_particle_lit.pkfx",
+   "hash": "6e341a2852e0d4fc",
+   "bytes": 8988,
+   "refs": 0,
+   "byName": false
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Test/vfx_particle_physic.pkfx",
+   "hash": "6c40be03c382b8c7",
+   "bytes": 307877,
+   "refs": 0,
+   "byName": false
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Test/vfx_particle_screensmoke_Light.pkfx",
+   "hash": "b774f953515feaa9",
+   "bytes": 47604,
+   "refs": 0,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Test/vfx_particle_screensmoke.pkfx",
+   "hash": "dac0577d8f37cbcc",
+   "bytes": 48123,
+   "refs": 0,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/Test/vfx_stage_smk_normal_test_2k26.pkfx",
+   "hash": "c60a3e2465014419",
+   "bytes": 32103,
+   "refs": 0,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/UI/UI_smk_start_up_2k25.pkfx",
+   "hash": "86d4d3b644e78f1d",
+   "bytes": 22573,
+   "refs": 2,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/UI/UI_SmokeMotes_Bright_Small.pkfx",
+   "hash": "5ea78afa5e902952",
+   "bytes": 41602,
+   "refs": 0,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/UI/UI_SmokeMotes_Bright.pkfx",
+   "hash": "f3ad55511b17edea",
+   "bytes": 41602,
+   "refs": 0,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/UI/UI_SmokeMotes.pkfx",
+   "hash": "99cee85875616715",
+   "bytes": 41602,
+   "refs": 0,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/UI/UI_sparks_2k25.pkfx",
+   "hash": "04255afbc26c1cb5",
+   "bytes": 16705,
+   "refs": 2,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/UI/UI_sparks_background.pkfx",
+   "hash": "5b8f93d9eb932d23",
+   "bytes": 53116,
+   "refs": 0,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/UI/UI_sparks_foreground.pkfx",
+   "hash": "5a7b05eb72339408",
+   "bytes": 39958,
+   "refs": 0,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/UI/UI_sparks.pkfx",
+   "hash": "83db034b0dc929e2",
+   "bytes": 272819,
+   "refs": 0,
+   "byName": true
+  },
+  {
+   "path": "Particle/Popcorn/Game/Particles/UI/UI_WelcomeScreenSmoke.pkfx",
+   "hash": "d3ff00dc0a097eb7",
+   "bytes": 13908,
+   "refs": 0,
+   "byName": true
+  }
+ ]
+}

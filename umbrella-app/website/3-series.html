@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="The Aurora Forge Development line is the separate channel for the newest tools. Mod with the free Stable app and loaders; You can support the project through Patreon if you choose.">
+  <meta name="theme-color" content="#06090f">
+  <title>Aurora Forge | Development</title>
+  <link rel="icon" href="assets/aurora-forge-crest.png?v=4">
+  <link rel="stylesheet" href="styles.css?v=20261107">
+</head>
+<body>
+  <div class="aurora-bg" aria-hidden="true"><span></span><span></span></div>
+
+  <div class="announcement">
+    FREE STABLE APP + LOADERS &middot; NO MEMBERSHIP NEEDED TO MOD &middot; OPTIONAL DEVELOPMENT BUILD
+  </div>
+
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="AuroraForge NT100 home">
+      <span class="brand-mark brand-mark-logo" aria-hidden="true"><img src="assets/aurora-forge-crest.png?v=4" alt=""></span>
+      <span class="brand-copy"><strong>AURORA FORGE</strong><small>NT100</small></span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav id="site-nav" class="site-nav" aria-label="Main navigation">
+      <a href="2-series.html">Downloads</a><a href="mods.html">Mods</a>
+      <a href="tutorials.html">Tutorials</a>
+      <a href="source.html">Source</a><a href="security.html">Security</a><a href="changelog.html">Changelog</a>
+      <a href="#access">Development access</a>
+      <a href="index.html#faq">FAQ</a>
+      <a href="https://www.patreon.com/c/dgranletmwo" target="_blank" rel="noreferrer">Patreon</a><a href="https://discord.gg/TDacm7weQW" target="_blank" rel="noreferrer">Discord</a>
+      <a class="nav-cta" href="downloads/2-series/windows">Free Stable</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="lf-hero section-wrap">
+      <p class="eyebrow">DEVELOPMENT LINE / EDITOR TOOLS</p>
+      <h1>EVERY JSFB.<br><span>ONE EDITOR SURFACE.</span></h1>
+      <p>The Development is where the newest Aurora Forge editor work is being developed. Open JSFB files to inspect their identifiers, tables, vectors, fields, and records, then use a dedicated editor where a tested writer is available. This is a separate, optional supporter build. You can mod WWE games with the free Stable app and loaders without subscribing to Patreon or joining Discord.</p>
+      <div class="hero-actions">
+        <a class="button button-primary" href="2-series.html">Get the free Stable app <span aria-hidden="true">&#8594;</span></a>
+        <a class="button button-ghost" href="3-series.html#access">See the Development line</a>
+        <a class="button button-ghost" href="source.html">Source status</a>
+        <a class="button button-quiet" href="#access">How access works</a>
+      </div>
+      <div class="lf-toc">
+        <a href="#inside">What is new</a>
+        <a href="#editors">Editor surfaces</a>
+        <a href="#access">Access</a>
+        <a href="#faq">FAQ</a>
+      </div>
+    </section>
+
+    <section id="inside" class="section-wrap section-block">
+      <div class="section-heading">
+        <div><p class="eyebrow">THE BOX</p><h2>WHAT IS NEW<br>IN THE DEVELOPMENT.</h2></div>
+        <p>The Development focuses on the editor layer, not a cosmetic rewrite. Every JSFB gets a structural editor; the proven writers get dedicated screens.</p>
+      </div>
+      <div class="bento">
+        <article class="bento-card bento-wide bento-accent"><span class="card-icon">GATE</span><h3>Patreon + Discord verification</h3><p>The two-tier verifier is back. An active Patreon tier and the Discord VIP role linked to that Patreon account are checked before the workspace opens. A verified session is stored for the current build.</p><a href="#access">Read the access rules <span aria-hidden="true">&#8594;</span></a></article>
+        <article class="bento-card bento-wide"><span class="card-icon">JSFB</span><h3>Universal JSFB Editor</h3><p>Open any .jsfb table, detect its identifier and schema, walk its tables, vectors, and fields, and export a structure report. Writer-backed tables link to their dedicated editor; unknown tables stay read-only.</p><a href="source.html">Source boundary <span aria-hidden="true">&#8594;</span></a></article>
+        <article class="bento-card"><span class="card-icon">ROS</span><h3>Roster &amp; Registration Editors</h3><p>Dedicated screens for character mapping, profile table/pro rows, teams, face-texture rows, moveset SDB slots, and CAM move data. Every write is backed up outside the payload with before/after proof.</p><a href="2-series.html">Get the app <span aria-hidden="true">&#8594;</span></a></article>
+        <article class="bento-card"><span class="card-icon">100%</span><h3>100% Not Tribute</h3><p>AuroraForge's first-party editor layer over our readers and writers. Tribute is a separate third-party suite; nothing from it is bundled or required. The hub reports working, experimental, read-only, and planned status honestly.</p><a href="index.html#features">See the hub <span aria-hidden="true">&#8594;</span></a></article>
+        <article class="bento-card"><span class="card-icon">ANIM</span><h3>Custom animation pipeline</h3><p>CLIPS/ADEFS codecs, imported-clips building, retiming, and 2K26 CDEF/CSA/victory appenders remain the animation foundation. The one-click converter still supports 2K19 to 2K26 only.</p><a href="index.html#features">Animation status <span aria-hidden="true">&#8594;</span></a></article>
+        <article class="bento-card"><span class="card-icon">MOD</span><h3>In-game mod manager</h3><p>Press F8 to open a topmost manager. Up/Down selects, Space toggles detected CAKs and Custom PCKs, Enter saves to <code>mods/mod-selection.json</code>, and Esc closes. Changes apply next launch. The old blocking popup is gone.</p><a href="install.html">Loader guide <span aria-hidden="true">&#8594;</span></a></article>
+        <article class="bento-card"><span class="card-icon">PYRO</span><h3>Pyro + lighting inspection</h3><p>LightShow presets, PyroSFXData, and pyro particle/audio paths are visible through the JSFB structure reader and CAK path catalog. A proven timeline writer is not present yet, so this surface is read-only instead of pretending otherwise.</p><a href="source.html">Source boundary <span aria-hidden="true">&#8594;</span></a></article>
+        <article class="bento-card"><span class="card-icon">SRC</span><h3>Free line source</h3><p>The Stable source is published under GPL-3.0-or-later. The Development source remains in development and is not published yet.</p><a href="source.html">Source status <span aria-hidden="true">&#8594;</span></a></article>
+      </div>
+    </section>
+
+    <section id="editors" class="section-wrap section-block dark-band">
+      <div class="section-heading">
+        <div><p class="eyebrow">THE EDITOR LAYER</p><h2>READERS BECOME<br>EDITORS.</h2></div>
+        <p>Every JSFB file is for something. Development gives each table a structural surface and routes the ones with proven writers into focused editors.</p>
+      </div>
+      <div class="lf-copy">
+        <ul class="lf-list">
+          <li><strong>Open any JSFB.</strong> Identifier, root table, field offsets, vectors, record counts, and structure export.</li>
+          <li><strong>Write only where proven.</strong> Character mapping, profile table/pro, teams, face textures, movesets, and CAM move data use preserved-graph appenders with backups.</li>
+          <li><strong>Keep the proof.</strong> Before/after SHA-256, byte counts, and a backup path are returned for every write.</li>
+          <li><strong>Do not fake the rest.</strong> Unknown schemas stay read-only until a tested writer exists. Read-only is a real status, not a hidden failure.</li>
+        </ul>
+        <div class="hero-actions">
+          <a class="button button-primary" href="3-series.html#access">Get the Development line <span aria-hidden="true">&#8594;</span></a>
+          <a class="button button-ghost" href="source.html">Read the source</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="access" class="section-wrap section-block">
+      <div class="download-panel">
+        <div class="download-copy">
+          <p class="eyebrow">ACCESS / PATREON + DISCORD</p>
+          <h2>VERIFIED ACCESS.<br>SOURCE IN PROGRESS.</h2>
+          <p>This optional Development line is for people who want to try the newest development work and support the project. Its access gate checks an active Patreon tier and the linked Discord VIP role before opening the app. You do not need this build, a Patreon subscription, or Discord membership to mod your game: the free Stable app and loaders remain available.</p>
+          <p>The Development source is not published yet. The free Stable source archives remain online under GPL-3.0-or-later. The compiled build is verified.</p>
+          <div class="download-meta">
+            <span><b>Build</b> Development</span>
+            <span><b>Access</b> Patreon + Discord</span>
+            <span><b>Source</b> Not published yet</span>
+          </div>
+        </div>
+        <div class="download-actions">
+          <a class="button button-primary" href="downloads/3-series/windows">Windows app</a>
+          <a class="button button-ghost" href="downloads/3-series/linux">Linux app</a>
+          <a class="button button-quiet" href="install.html">Tutorials</a>
+          <a class="button button-quiet" href="downloads/SHA256SUMS.txt">Verify SHA-256</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="section-wrap section-block">
+      <div class="section-heading"><div><p class="eyebrow">THE HONEST ANSWERS</p><h2>DEVELOPMENT FAQ.</h2></div><p>Short answers, no marketing fog.</p></div>
+      <div class="faq-list">
+        <details open><summary>Is AuroraForge NT100 free?</summary><p>Yes, the free line is Stable: it is fully open source under GPL-3.0-or-later and needs no Patreon access. The separate Development supporter line requires an active Patreon tier plus the linked Discord VIP role, and its source is not published yet.</p></details>
+        <details><summary>Do I need Patreon?</summary><p>Only for the Development line supporter line. Verification checks an active Patreon tier and the Discord VIP role linked to that Patreon account. The free Stable line needs no Patreon access.</p></details>
+        <details><summary>What if verification fails?</summary><p>Check that the Patreon tier is active, the Discord account is linked to Patreon, and the VIP role is present in the V1kingStudios guild. The verifier only unlocks when both proofs are present.</p></details>
+        <details><summary>What is the Universal JSFB Editor?</summary><p>A structural editor for every .jsfb table. It detects the identifier, walks tables, vectors, and fields, and exports a report. It does not perform unsafe raw writes; writer-backed schemas link to their dedicated editor.</p></details>
+        <details><summary>Does the loader filter CAK contents?</summary><p>No. If you enable a CAK, the loader mounts it as provided. It does not inspect or filter payloads inside your CAK. Your files, your call.</p></details>
+        <details><summary>What is 100% Not Tribute?</summary><p>AuroraForge's own forward-facing editor layer over our readers and writers. Tribute is a separate third-party WWE 2K26 editor suite. Nothing from Tribute is bundled, copied, installed, or required.</p></details>
+        <details><summary>Which games are supported?</summary><p>CAK and archive tools cover 2K20 through 2K26 with 2K19 PAC support. The one-click animation converter supports 2K19 to 2K26 only. Loaders cover 2K25 and 2K26.</p></details>
+        <details><summary>Where is the source?</summary><p>The free Stable source archives are public under <a href="source.html">Source status</a>. The Development source is not published yet; it will be released when the code is ready. Private research, game data, binaries, and the private verifier are excluded.</p></details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer section-wrap">
+    <div class="footer-brand">
+      <span class="brand-mark brand-mark-logo" aria-hidden="true"><img src="assets/aurora-forge-crest.png?v=4" alt=""></span>
+      <div><strong>AURORA FORGE NT100</strong><span>Independent modding software. Made in Canada.</span></div>
+    </div>
+    <div class="footer-links">
+      <a href="2-series.html">Downloads</a>
+      <a href="source.html">Source</a><a href="security.html">Security</a><a href="changelog.html">Changelog</a>
+      <a href="tutorials.html">Tutorials</a>
+      <a href="downloads/2-series/windows">Free Stable app</a>
+      <a href="downloads/2-series/loaders">Free loaders</a>
+      <a href="index.html#faq">FAQ</a>
+      <a href="https://www.patreon.com/c/dgranletmwo" target="_blank" rel="noreferrer">Patreon</a>
+      <a href="https://discord.gg/pBuHF4mugQ" target="_blank" rel="noreferrer">Discord</a>
+      <a href="https://github.com/davegranlet/AuroraForge-NT100/releases" target="_blank" rel="noreferrer">GitHub</a>
+    </div>
+    <small>Free Stable and loaders: no Patreon or Discord needed to mod &middot; Development is a separate optional supporter build &middot; Independent modding software / &copy; AuroraForge NT100</small>
+  </footer>
+
+  <script src="app.js?v=20261107"></script>
+</body>
+</html>

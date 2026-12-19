@@ -1,0 +1,7 @@
+{
+  "release": "3.6.3",
+  "releaseTitle": "3.0a",
+  "challenge": "d02728cd11e5c08f331a25740f909efd2f858a601af1659c44f93b1a4768cc39",
+  "generatedAt": "2026-12-04T06:48:02.520Z",
+  "note": "Per-release verification challenge. Regenerate for every release; the hosted verifier echoes it and every stored session is bound to it."
+}

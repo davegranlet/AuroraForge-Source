@@ -1,0 +1,554 @@
+{
+ "source": "animation/tools/fixtures/arenafx/propset/PropsSet_791.jsfb",
+ "sourceSha256": "CBDBDC29C4E5AA00525C1EBFB5A628AFBAC785D85EACA45F83F75FF5ADE8EC40",
+ "function": "Deserialize_propset_26",
+ "oracle": "FXEngine.dll !Deserialize_propset_26 (reference only)",
+ "index_id": 49,
+ "tables": [
+  {
+   "propsset_id": 4407,
+   "unk_id": 1655063943,
+   "location": {
+    "x": -160,
+    "z": -652.5
+   },
+   "rotation": null,
+   "scale": {
+    "x": 1,
+    "y": 1,
+    "z": 1
+   },
+   "prop_state": 15000,
+   "unk_1": []
+  },
+  {
+   "propsset_id": 4407,
+   "unk_id": 2429404804,
+   "location": {
+    "x": 160,
+    "z": -652.5
+   },
+   "rotation": null,
+   "scale": {
+    "x": 1,
+    "y": 1,
+    "z": 1
+   },
+   "prop_state": 15000,
+   "unk_1": []
+  },
+  {
+   "propsset_id": 4408,
+   "unk_id": 3729417331,
+   "location": {
+    "x": -160,
+    "y": -75,
+    "z": -652.5
+   },
+   "rotation": null,
+   "scale": {
+    "x": 1,
+    "y": 1,
+    "z": 1
+   },
+   "prop_state": 15000,
+   "unk_1": []
+  },
+  {
+   "propsset_id": 4408,
+   "unk_id": 740419440,
+   "location": {
+    "x": 160,
+    "y": -75,
+    "z": -652.5
+   },
+   "rotation": null,
+   "scale": {
+    "x": 1,
+    "y": 1,
+    "z": 1
+   },
+   "prop_state": 15000,
+   "unk_1": []
+  },
+  {
+   "propsset_id": 12,
+   "unk_id": 3971910053,
+   "location": {
+    "x": -78.93000030517578,
+    "z": -758.5
+   },
+   "rotation": {
+    "y": -30
+   },
+   "scale": {
+    "x": 1,
+    "y": 1,
+    "z": 1
+   },
+   "prop_state": 15007,
+   "unk_1": []
+  },
+  {
+   "propsset_id": 12,
+   "unk_id": 517278374,
+   "location": {
+    "x": -247.92999267578125,
+    "z": -755.2999877929688
+   },
+   "rotation": null,
+   "scale": {
+    "x": 1,
+    "y": 1,
+    "z": 1
+   },
+   "prop_state": 15007,
+   "unk_1": []
+  },
+  {
+   "propsset_id": 12,
+   "unk_id": 226883922,
+   "location": {
+    "x": -164.47999572753906,
+    "z": -756.510009765625
+   },
+   "rotation": {
+    "y": 20
+   },
+   "scale": {
+    "x": 1,
+    "y": 1,
+    "z": 1
+   },
+   "prop_state": 15007,
+   "unk_1": []
+  },
+  {
+   "propsset_id": 12,
+   "unk_id": 4293818961,
+   "location": {
+    "x": 213.97000122070312,
+    "z": -758.5
+   },
+   "rotation": {
+    "y": 10
+   },
+   "scale": {
+    "x": 1,
+    "y": 1,
+    "z": 1
+   },
+   "prop_state": 15007,
+   "unk_1": []
+  },
+  {
+   "propsset_id": 12,
+   "unk_id": 723787450,
+   "location": {
+    "x": 105.20999908447266,
+    "z": -770.2999877929688
+   },
+   "rotation": null,
+   "scale": {
+    "x": 1,
+    "y": 1,
+    "z": 1
+   },
+   "prop_state": 15007,
+   "unk_1": []
+  },
+  {
+   "propsset_id": 32,
+   "unk_id": 3507104655,
+   "location": {
+    "x": 304.3999938964844,
+    "z": -304.3999938964844
+   },
+   "rotation": {
+    "y": -45
+   },
+   "scale": {
+    "x": 1,
+    "y": 1,
+    "z": 1
+   },
+   "prop_state": 15000,
+   "unk_1": []
+  },
+  {
+   "propsset_id": 32,
+   "unk_id": 593602700,
+   "location": {
+    "x": 304.3999938964844,
+    "z": 304.3999938964844
+   },
+   "rotation": {
+    "y": 225
+   },
+   "scale": {
+    "x": 1,
+    "y": 1,
+    "z": 1
+   },
+   "prop_state": 15000,
+   "unk_1": []
+  },
+  {
+   "propsset_id": 4041,
+   "unk_id": 1533357459,
+   "location": {
+    "x": -60,
+    "y": -90,
+    "z": -670
+   },
+   "rotation": {
+    "z": 90
+   },
+   "scale": {
+    "x": 1,
+    "y": 1,
+    "z": 1
+   },
+   "prop_state": 15010,
+   "unk_1": [],
+   "unk_2": 9,
+   "unk_3": true
+  },
+  {
+   "propsset_id": 4041,
+   "unk_id": 2836311696,
+   "location": {
+    "x": -272,
+    "y": -90,
+    "z": -678
+   },
+   "rotation": {
+    "z": 90
+   },
+   "scale": {
+    "x": 1,
+    "y": 1,
+    "z": 1
+   },
+   "prop_state": 15010,
+   "unk_1": [],
+   "unk_2": 9,
+   "unk_3": true
+  },
+  {
+   "propsset_id": 94,
+   "unk_id": 135031166,
+   "location": {
+    "x": -195,
+    "y": -78,
+    "z": -680
+   },
+   "rotation": {
+    "x": -90,
+    "y": 35
+   },
+   "scale": {
+    "x": 1,
+    "y": 1,
+    "z": 1
+   },
+   "unk_1": [],
+   "unk_2": 9,
+   "unk_3": true
+  },
+  {
+   "propsset_id": 4,
+   "unk_id": 2344197213,
+   "location": null,
+   "rotation": null,
+   "scale": {
+    "x": 1,
+    "y": 1,
+    "z": 1
+   },
+   "unk_1": [],
+   "unk_7": true
+  },
+  {
+   "propsset_id": 4322,
+   "unk_id": 7750967,
+   "location": null,
+   "rotation": null,
+   "scale": {
+    "x": 1,
+    "y": 1,
+    "z": 1
+   },
+   "unk_1": [],
+   "unk_7": true
+  },
+  {
+   "propsset_id": 4112,
+   "unk_id": 906710183,
+   "location": null,
+   "rotation": null,
+   "scale": {
+    "x": 1,
+    "y": 1,
+    "z": 1
+   },
+   "unk_1": [],
+   "unk_7": true
+  },
+  {
+   "propsset_id": 4,
+   "unk_id": 2043813726,
+   "location": {
+    "x": -550,
+    "z": -730
+   },
+   "rotation": {
+    "y": -90
+   },
+   "scale": {
+    "x": 1,
+    "y": 1,
+    "z": 1
+   },
+   "prop_state": 15007,
+   "unk_1": []
+  },
+  {
+   "propsset_id": 3,
+   "unk_id": 3725673862,
+   "location": {
+    "x": -341.45123291015625,
+    "y": -80,
+    "z": -753.7396240234375
+   },
+   "rotation": {
+    "y": -90
+   },
+   "scale": {
+    "x": 1,
+    "y": 1,
+    "z": 1
+   },
+   "prop_state": 15007,
+   "unk_1": []
+  },
+  {
+   "propsset_id": 75,
+   "unk_id": 709006334,
+   "location": {
+    "x": -142,
+    "y": -77,
+    "z": -647.5
+   },
+   "rotation": null,
+   "scale": {
+    "x": 1,
+    "y": 1,
+    "z": 1
+   },
+   "unk_1": []
+  },
+  {
+   "propsset_id": 75,
+   "unk_id": 3626569981,
+   "location": {
+    "x": -95,
+    "y": -77,
+    "z": -647.5
+   },
+   "rotation": null,
+   "scale": {
+    "x": 1,
+    "y": 1,
+    "z": 1
+   },
+   "unk_1": []
+  },
+  {
+   "propsset_id": 75,
+   "unk_id": 3413762825,
+   "location": {
+    "x": -225,
+    "y": -77,
+    "z": -647.5
+   },
+   "rotation": null,
+   "scale": {
+    "x": 1,
+    "y": 1,
+    "z": 1
+   },
+   "unk_1": []
+  },
+  {
+   "propsset_id": 75,
+   "unk_id": 957505546,
+   "location": {
+    "x": 178,
+    "y": -77,
+    "z": -647.5
+   },
+   "rotation": null,
+   "scale": {
+    "x": 1,
+    "y": 1,
+    "z": 1
+   },
+   "unk_1": []
+  },
+  {
+   "propsset_id": 75,
+   "unk_id": 3990357217,
+   "location": {
+    "x": 225,
+    "y": -77,
+    "z": -647.5
+   },
+   "rotation": null,
+   "scale": {
+    "x": 1,
+    "y": 1,
+    "z": 1
+   },
+   "unk_1": []
+  },
+  {
+   "propsset_id": 75,
+   "unk_id": 531859426,
+   "location": {
+    "x": 95,
+    "y": -77,
+    "z": -647.5
+   },
+   "rotation": null,
+   "scale": {
+    "x": 1,
+    "y": 1,
+    "z": 1
+   },
+   "unk_1": []
+  },
+  {
+   "propsset_id": 4409,
+   "unk_id": 1944016869,
+   "location": {
+    "x": 75,
+    "y": -75,
+    "z": -653
+   },
+   "rotation": {
+    "y": -24
+   },
+   "scale": {
+    "x": 1,
+    "y": 1,
+    "z": 1
+   },
+   "unk_1": []
+  },
+  {
+   "propsset_id": 4409,
+   "unk_id": 2176111846,
+   "location": {
+    "x": -160,
+    "y": -75,
+    "z": -650
+   },
+   "rotation": null,
+   "scale": {
+    "x": 1,
+    "y": 1,
+    "z": 1
+   },
+   "unk_1": []
+  },
+  {
+   "propsset_id": 4409,
+   "unk_id": 2464425746,
+   "location": {
+    "x": -75,
+    "y": -75,
+    "z": -651
+   },
+   "rotation": {
+    "y": 23
+   },
+   "scale": {
+    "x": 1,
+    "y": 1,
+    "z": 1
+   },
+   "unk_1": []
+  },
+  {
+   "propsset_id": 4409,
+   "unk_id": 1620026385,
+   "location": {
+    "x": -245,
+    "y": -75,
+    "z": -654
+   },
+   "rotation": {
+    "y": -24
+   },
+   "scale": {
+    "x": 1,
+    "y": 1,
+    "z": 1
+   },
+   "unk_1": []
+  },
+  {
+   "propsset_id": 4409,
+   "unk_id": 3024470266,
+   "location": {
+    "x": 158,
+    "y": -75,
+    "z": -652
+   },
+   "rotation": null,
+   "scale": {
+    "x": 1,
+    "y": 1,
+    "z": 1
+   },
+   "unk_1": []
+  },
+  {
+   "propsset_id": 4409,
+   "unk_id": 1177437177,
+   "location": {
+    "x": 243,
+    "y": -75,
+    "z": -652
+   },
+   "rotation": {
+    "y": 23
+   },
+   "scale": {
+    "x": 1,
+    "y": 1,
+    "z": 1
+   },
+   "unk_1": []
+  },
+  {
+   "propsset_id": 13,
+   "unk_id": 166086462,
+   "location": {
+    "x": -323.9813537597656,
+    "z": -744.1118774414062
+   },
+   "rotation": {
+    "y": 89.81835174560547
+   },
+   "scale": {
+    "x": 1,
+    "y": 1,
+    "z": 1
+   },
+   "prop_state": 15007,
+   "unk_1": []
+  }
+ ]
+}

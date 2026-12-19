@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; font-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'none'">
+<title>AuroraForge — Tools</title>
+<link rel="stylesheet" href="assets/css/style.css?v=20260726-r160d">
+  <link rel="stylesheet" href="assets/css/aurora-crystal.css">
+</head>
+<body class="desktop-studio-shell">
+<div class="app-shell">
+  <aside class="app-sidebar">
+    <div class="app-brand"><div class="app-mark app-mark-logo"><img src="assets/img/aurora-forge-mark.png" alt="AuroraForge logo"></div><div><div class="app-brand-title">AuroraForge</div><div class="app-brand-sub">by VikingStudios</div></div></div>
+    <nav class="app-side-nav" aria-label="Primary app navigation">
+      <a class="app-nav-link" href="setup.html"><span class="nav-ico">☷</span><span><strong>Setup</strong><small>Games and folders</small></span></a>
+      <a class="app-nav-link active" href="not-tribute.html"><span class="nav-ico">◈</span><span><strong>The Furnace</strong><small>Editors and tools</small></span></a>
+      <a class="app-nav-link" href="about.html"><span class="nav-ico">ⓘ</span><span><strong>About</strong><small>Build and boundaries</small></span></a>
+    </nav>
+    <div class="app-sidebar-card"><div class="mini-label">Workflow</div><strong>Create · Check · Export</strong><span>Keep every project organized.</span></div>
+  </aside>
+  <main class="app-main">
+    <section class="app-topbar"><div><div class="eyebrow">AuroraForge · Built-in tools</div><h1>Tools</h1><p class="sub">Preview, correct, and inspect your own project files without changing the originals.</p></div></section>
+    <div class="wrap app-wrap">
+      <section class="ai-hero hero-glow app-hero">
+        <div class="part-label">Check before you install</div>
+        <h2>Built-in Beta3 tools for the main AuroraForge app</h2>
+        <p>Run the converter, inspect files, prepare archives, and validate outputs from one desktop workspace. Supporting repos are folded into these tools instead of shown as separate products.</p>
+        <div class="ai-actions"><a class="ai-btn" href="not-tribute.html">Open The Furnace</a><a class="ai-btn secondary" href="animation-converter.html">Open Animation Converter</a><a class="ai-btn secondary" href="mod-suite.html">Open Modding Hub</a><a class="ai-btn secondary" href="setup.html#external-programs">Set Up External Programs</a></div>
+      </section>
+<a href="universe-editor.html">Universe Profile Editor</a>
+<a href="save-browser.html">WGE/TCAW Container Browser</a>
+      <section class="hub-card-grid tools-hub-grid">
+        <article class="hub-feature-card tool-hub-card featured" id="not-tribute">
+          <span class="hub-card-icon">100%</span>
+          <div><div class="section-label" style="margin-top:0;">Aurora-owned editors and workspace</div><h2>The Furnace</h2><p>The Furnace is AuroraForge's editor layer: the current tools, editors and advanced screens in one hub. See exactly what is working, experimental, read-only, or still planned, then open the ModsGoHere workspace those editors use.</p></div>
+          <div class="ai-actions"><a class="ai-btn" href="not-tribute.html">Open Editor Hub</a><a class="ai-btn secondary" href="jsfb-editor.html">Open JSFB Editor</a></div>
+        </article>
+        <article class="hub-feature-card tool-hub-card featured" id="jsfb-editor">
+          <span class="hub-card-icon">JSFB</span>
+          <div><div class="section-label" style="margin-top:0;">Every table, one reader</div><h2>Universal JSFB Editor</h2><p>Open any .jsfb table, detect its identifier, walk its tables, vectors, and fields, and export a structure report. When Aurora has a tested appender for that schema, the page links to the dedicated writer. Unknown tables stay read-only.</p></div>
+          <div class="ai-actions"><a class="ai-btn" href="jsfb-editor.html">Open JSFB Editor</a><a class="ai-btn secondary" href="roster-editors.html">Open Roster Editors</a></div>
+        </article>
+        <article class="hub-feature-card tool-hub-card featured" id="format-inspector">
+          <span class="hub-card-icon">?</span>
+          <div><div class="section-label" style="margin-top:0;">Detect and describe</div><h2>Format Inspector</h2><p>Open any supported file and read what Aurora can prove about it. Covers JSFB tables, arena scenes, audience <code>.inst</code> layouts, YCL chunk tables, Wwise <code>.pck</code> packages, <code>.moveset25</code> static structure, and arena/prop profiles. Every reader is read-only and reports evidence, not guessed field names.</p></div>
+          <div class="ai-actions"><a class="ai-btn" href="format-inspector.html">Open Format Inspector</a><a class="ai-btn secondary" href="jsfb-editor.html">Open JSFB Editor</a></div>
+        </article>
+        <article class="hub-feature-card tool-hub-card featured" id="animation-converter">
+          <span class="hub-card-icon">19→26</span>
+          <div><div class="section-label" style="margin-top:0;">Built into the app · beta</div><h2>WWE 2K19 to WWE 2K26 Animation Converter (One-Click Beta)</h2><p>Convert decoded WWE 2K19 motion into new WWE 2K26 entries and build a loader-ready CAK. Runs inside the app — no separate download. One-click conversion is driven by a published conversion matrix. Every source and target pair is listed; only pairs marked ready can run. Today that is 2K19 to 2K26.</p></div>
+          <div class="ai-actions"><a class="ai-btn" href="animation-converter.html">Open Animation Converter</a><a class="ai-btn secondary" href="tutorials.html#test-fix">Testing Notes</a></div>
+          <div id="animationConverterStatus" class="copy-status"></div>
+        </article>
+        <article class="hub-feature-card tool-hub-card featured">
+          <span class="hub-card-icon">25</span>
+          <div><div class="section-label" style="margin-top:0;">Additive entry studio · beta</div><h2>WWE 2K19 to WWE 2K20 / 2K22 / 2K23 / 2K24 / 2K25 / 2K26 Entry Studio</h2><p>Create a new Create-an-Entrance entry, convert a WWE 2K19 motion into the 2K20 / 2K22 / 2K23 / 2K24 / 2K25 / 2K26 clips formats, edit its fields, bake a loader-ready CAK, and stage it. Runs inside the app — no browser or local server.</p></div>
+          <div class="ai-actions"><a class="ai-btn" href="entry-studio.html">Open Entry Studio</a></div>
+        </article>
+        <article class="hub-feature-card tool-hub-card featured">
+          <span class="hub-card-icon">♪</span>
+          <div><div class="section-label" style="margin-top:0;">Custom music · beta</div><h2>Audio Studio — Add and Edit Custom Music</h2><p>Import MP3/WAV audio, assign it to a custom music slot, edit the title and star shown in the game picker, then build the custom music package, the MusicList CAK, and the mods manifest for the verified loader.</p></div>
+          <div class="ai-actions"><a class="ai-btn" href="audio-studio.html">Open Audio Studio</a></div>
+        </article>
+        <article class="hub-feature-card tool-hub-card featured">
+          <span class="hub-card-icon">▦</span>
+          <div><div class="section-label" style="margin-top:0;">Your complete modding workspace</div><h2>WWE 2K26 Modding Hub</h2><p>Start a mod, check a BakeMe folder, open tools that work now, and see which editors are still being built. Every option explains what it does in plain language.</p></div>
+          <div class="ai-actions"><a class="ai-btn" href="mod-suite.html">Open Modding Hub</a><a class="ai-btn secondary" href="tutorials.html">Tutorials</a></div>
+        </article>
+        <article class="hub-feature-card tool-hub-card">
+          <span class="hub-card-icon">◇</span>
+          <div><div class="section-label" style="margin-top:0;">Preview</div><h2>Character Viewer</h2><p>Load local OBJ meshes, apply local textures, rotate the model, compare before and after, and take screenshots.</p></div>
+          <div class="ai-actions"><a class="ai-btn" href="character-viewer.html">Open Tool</a><a class="ai-btn secondary" href="tutorials.html#viewer">Tutorial</a></div>
+        </article>
+        <article class="hub-feature-card tool-hub-card">
+          <span class="hub-card-icon">⊕</span>
+          <div><div class="section-label" style="margin-top:0;">Correction</div><h2>Face Calibration</h2><p>Compare the source face with an in-game screenshot and turn visible problems into simple correction notes.</p></div>
+          <div class="ai-actions"><a class="ai-btn" href="face-calibration-workflow.html">Open Tool</a><a class="ai-btn secondary" href="tutorials.html#face-calibration">Tutorial</a></div>
+        </article>
+        <article class="hub-feature-card tool-hub-card">
+          <span class="hub-card-icon">⌕</span>
+          <div><div class="section-label" style="margin-top:0;">Inspection</div><h2>Mod File Inspector</h2><p>Compare original and modified folders, inspect DDS details, and report what changed without editing either folder.</p></div>
+          <div class="ai-actions"><a class="ai-btn" href="mod-file-inspector.html">Open Tool</a><a class="ai-btn secondary" href="tutorials.html#inspector">Tutorial</a></div>
+        </article>
+        <article class="hub-feature-card tool-hub-card">
+          <span class="hub-card-icon">CAK</span>
+          <div><div class="section-label" style="margin-top:0;">Archive access and CAK baking</div><h2>Aurora CAK Foundry</h2><p>Find and extract files from existing archives, or choose a BakeMe folder and build its contents into a brand-new CAK. Existing archives and source folders stay unchanged.</p></div>
+          <div class="ai-actions"><a class="ai-btn" href="cak-explorer.html">Open Tool</a><a class="ai-btn secondary" href="tutorials.html#cak-explorer">Tutorial</a></div>
+        </article>
+        <article class="hub-feature-card tool-hub-card">
+          <span class="hub-card-icon">19</span>
+          <div><div class="section-label" style="margin-top:0;">WWE 2K19 archive access</div><h2>WWE 2K19 PAC Explorer and Rebuilder</h2><p>Open a WWE 2K19 PAC, copy files out, or replace one supported entry and save a separate rebuilt PAC for testing.</p></div>
+          <div class="ai-actions"><a class="ai-btn" href="pac19-explorer.html">Open Tool</a></div>
+        </article>
+        <article class="hub-feature-card tool-hub-card">
+          <span class="hub-card-icon">20</span>
+          <div><div class="section-label" style="margin-top:0;">WWE 2K20 archive prep</div><h2>WWE 2K20 CAK Workbench</h2><p>Check your 2K20 install, confirm the Oodle 7 DLL, and list the bakedfile CAKs. Extraction and rebuilding stay locked until the 2K20 catalog format is verified.</p></div>
+          <div class="ai-actions"><a class="ai-btn" href="cak20-explorer.html">Open Tool</a></div>
+        </article>
+        <article class="hub-feature-card tool-hub-card">
+          <span class="hub-card-icon">⇄</span>
+          <div><div class="section-label" style="margin-top:0;">Conversion</div><h2>DDS Converter</h2><p>Convert individual DDS or PNG files—or an entire folder—with buttons. AuroraForge automatically matches same-name original DDS settings and stops unsafe size or output-folder mistakes.</p></div>
+          <div class="ai-actions"><a class="ai-btn" href="dds-converter.html">Open Tool</a><a class="ai-btn secondary" href="tutorials.html#dds-without-photoshop">Tutorial</a></div>
+        </article>
+      </section>
+      <section class="ai-panel good-panel app-panel">
+        <div class="section-label" style="margin-top:0;">Safety rule</div>
+        <h2>Your files stay yours</h2>
+        <p>AuroraForge does not bundle WWE assets. These tools read only the files and folders you select. Always keep an untouched backup before replacing game or mod files.</p>
+      </section>
+    </div>
+    <footer class="app-footer">AuroraForge · VikingStudios · Tools</footer>
+  </main>
+</div>
+<script src="assets/js/app-config-loader.js?v=20260726-r160d"></script>
+<script src="assets/js/desktop-bridge.js?v=20260726-r160d"></script>
+<script src="assets/js/entry-studio.js?v=20260925"></script>
+</body>
+</html>
+

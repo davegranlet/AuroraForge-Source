@@ -1,0 +1,497 @@
+{
+ "source": "animation/tools/fixtures/arenafx/propset/PropsSet_501.jsfb",
+ "sourceSha256": "BA00892B0C37BB093D896CF2A33E259E4DE9392F271DEDE0D01B3073D98B0ECA",
+ "function": "Deserialize_propset_26",
+ "oracle": "FXEngine.dll !Deserialize_propset_26 (reference only)",
+ "index_id": 94,
+ "tables": [
+  {
+   "propsset_id": 12,
+   "unk_id": 1541209939,
+   "location": {
+    "x": 81.06999969482422,
+    "z": -758.5
+   },
+   "rotation": {
+    "y": 20
+   },
+   "scale": {
+    "x": 1,
+    "y": 1,
+    "z": 1
+   },
+   "prop_state": 15007,
+   "unk_1": [],
+   "unk_6": 265
+  },
+  {
+   "propsset_id": 12,
+   "unk_id": 2847374416,
+   "location": {
+    "x": -87.93000030517578,
+    "z": -755.2999877929688
+   },
+   "rotation": null,
+   "scale": {
+    "x": 1,
+    "y": 1,
+    "z": 1
+   },
+   "prop_state": 15007,
+   "unk_1": [],
+   "unk_6": 290
+  },
+  {
+   "propsset_id": 12,
+   "unk_id": 3135737764,
+   "location": {
+    "x": -4.480000019073486,
+    "z": -756.510009765625
+   },
+   "rotation": {
+    "y": -30
+   },
+   "scale": {
+    "x": 1,
+    "y": 1,
+    "z": 1
+   },
+   "prop_state": 15007,
+   "unk_1": [],
+   "unk_6": 270
+  },
+  {
+   "propsset_id": 4041,
+   "unk_id": 793001696,
+   "location": {
+    "x": 65,
+    "y": -90,
+    "z": -665
+   },
+   "rotation": {
+    "z": 90
+   },
+   "scale": {
+    "x": 1,
+    "y": 1,
+    "z": 1
+   },
+   "prop_state": 15010,
+   "unk_1": [],
+   "unk_2": 9
+  },
+  {
+   "propsset_id": 4041,
+   "unk_id": 3710893539,
+   "location": {
+    "x": -10,
+    "y": -90,
+    "z": -655
+   },
+   "rotation": {
+    "z": 90
+   },
+   "scale": {
+    "x": 1,
+    "y": 1,
+    "z": 1
+   },
+   "prop_state": 15010,
+   "unk_1": [],
+   "unk_2": 9
+  },
+  {
+   "propsset_id": 4041,
+   "unk_id": 3464449559,
+   "location": {
+    "x": -85,
+    "y": -90,
+    "z": -665
+   },
+   "rotation": {
+    "z": 90
+   },
+   "scale": {
+    "x": 1,
+    "y": 1,
+    "z": 1
+   },
+   "prop_state": 15010,
+   "unk_1": [],
+   "unk_2": 9
+  },
+  {
+   "propsset_id": 94,
+   "unk_id": 3072289343,
+   "location": {
+    "x": -35,
+    "y": -78,
+    "z": -680
+   },
+   "rotation": {
+    "x": -90,
+    "y": 35
+   },
+   "scale": {
+    "x": 1,
+    "y": 1,
+    "z": 1
+   },
+   "prop_state": 15010,
+   "unk_1": [],
+   "unk_2": 9
+  },
+  {
+   "propsset_id": 4,
+   "unk_id": 3264712237,
+   "location": {
+    "x": -298,
+    "z": -810
+   },
+   "rotation": {
+    "y": 180
+   },
+   "scale": {
+    "x": 1,
+    "y": 1,
+    "z": 1
+   },
+   "prop_state": 15009,
+   "unk_1": []
+  },
+  {
+   "propsset_id": 4,
+   "unk_id": 821824814,
+   "location": {
+    "x": -208,
+    "z": -810
+   },
+   "rotation": {
+    "y": 180
+   },
+   "scale": {
+    "x": 1,
+    "y": 1,
+    "z": 1
+   },
+   "prop_state": 15009,
+   "unk_1": []
+  },
+  {
+   "propsset_id": 4,
+   "unk_id": 598539994,
+   "location": {
+    "x": -550,
+    "z": -730
+   },
+   "rotation": {
+    "y": -90
+   },
+   "scale": {
+    "x": 1,
+    "y": 1,
+    "z": 1
+   },
+   "prop_state": 15009,
+   "unk_1": []
+  },
+  {
+   "propsset_id": 3,
+   "unk_id": 1627539143,
+   "location": {
+    "x": -530,
+    "y": -80,
+    "z": -825
+   },
+   "rotation": {
+    "y": -90
+   },
+   "scale": {
+    "x": 1,
+    "y": 1,
+    "z": 1
+   },
+   "prop_state": 15007,
+   "unk_1": []
+  },
+  {
+   "propsset_id": 75,
+   "unk_id": 3584524650,
+   "location": {
+    "x": 18,
+    "y": -77,
+    "z": -647.5
+   },
+   "rotation": null,
+   "scale": {
+    "x": 1,
+    "y": 1,
+    "z": 1
+   },
+   "unk_1": []
+  },
+  {
+   "propsset_id": 75,
+   "unk_id": 667681385,
+   "location": {
+    "x": 65,
+    "y": -77,
+    "z": -647.5
+   },
+   "rotation": null,
+   "scale": {
+    "x": 1,
+    "y": 1,
+    "z": 1
+   },
+   "unk_1": []
+  },
+  {
+   "propsset_id": 75,
+   "unk_id": 882700701,
+   "location": {
+    "x": -65,
+    "y": -77,
+    "z": -647.5
+   },
+   "rotation": null,
+   "scale": {
+    "x": 1,
+    "y": 1,
+    "z": 1
+   },
+   "unk_1": []
+  },
+  {
+   "propsset_id": 32,
+   "unk_id": 2867005782,
+   "location": {
+    "x": 304.3999938964844,
+    "z": -304.3999938964844
+   },
+   "rotation": {
+    "y": -45
+   },
+   "scale": {
+    "x": 1,
+    "y": 1,
+    "z": 1
+   },
+   "prop_state": 15000,
+   "unk_1": [],
+   "unk_6": 255
+  },
+  {
+   "propsset_id": 32,
+   "unk_id": 1485343317,
+   "location": {
+    "x": 304.3999938964844,
+    "z": 304.3999938964844
+   },
+   "rotation": {
+    "y": 225
+   },
+   "scale": {
+    "x": 1,
+    "y": 1,
+    "z": 1
+   },
+   "prop_state": 15000,
+   "unk_1": []
+  },
+  {
+   "propsset_id": 4407,
+   "unk_id": 4185610452,
+   "location": {
+    "z": -652.5
+   },
+   "rotation": null,
+   "scale": {
+    "x": 1,
+    "y": 1,
+    "z": 1
+   },
+   "prop_state": 15000,
+   "unk_1": [],
+   "unk_6": 235
+  },
+  {
+   "propsset_id": 4408,
+   "unk_id": 2344661140,
+   "location": {
+    "y": -75,
+    "z": -652.5
+   },
+   "rotation": null,
+   "scale": {
+    "x": 1,
+    "y": 1,
+    "z": 1
+   },
+   "prop_state": 15000,
+   "unk_1": [],
+   "unk_6": 240
+  },
+  {
+   "propsset_id": 4409,
+   "unk_id": 502533002,
+   "location": {
+    "y": -75.5999984741211,
+    "z": -652
+   },
+   "rotation": {
+    "x": -15
+   },
+   "scale": {
+    "x": 1,
+    "y": 1,
+    "z": 1
+   },
+   "unk_1": [],
+   "unk_6": 280
+  },
+  {
+   "propsset_id": 4409,
+   "unk_id": 4020209801,
+   "location": {
+    "x": -88,
+    "y": -75.5999984741211,
+    "z": -652
+   },
+   "rotation": {
+    "x": -15,
+    "y": -20
+   },
+   "scale": {
+    "x": 1,
+    "y": 1,
+    "z": 1
+   },
+   "unk_1": [],
+   "unk_6": 275
+  },
+  {
+   "propsset_id": 4409,
+   "unk_id": 4241455997,
+   "location": {
+    "x": 88,
+    "y": -75.5999984741211,
+    "z": -652
+   },
+   "rotation": {
+    "x": -15,
+    "y": 20
+   },
+   "scale": {
+    "x": 1,
+    "y": 1,
+    "z": 1
+   },
+   "unk_1": [],
+   "unk_6": 285
+  },
+  {
+   "propsset_id": 13,
+   "unk_id": 488126461,
+   "location": {
+    "x": -503.3299865722656,
+    "z": -820.0047607421875
+   },
+   "rotation": null,
+   "scale": {
+    "x": 1,
+    "y": 1,
+    "z": 1
+   },
+   "unk_1": []
+  },
+  {
+   "propsset_id": 9438,
+   "unk_id": 1579293068,
+   "location": {
+    "x": -267.59765625,
+    "y": 3.3660707473754883,
+    "z": -630.9351806640625
+   },
+   "rotation": null,
+   "scale": {
+    "x": 1,
+    "y": 1,
+    "z": 1
+   },
+   "prop_state": 15000,
+   "unk_1": [
+    1221419549,
+    4196410535
+   ]
+  },
+  {
+   "propsset_id": 10000,
+   "unk_id": 1014649291,
+   "location": {
+    "x": -266.9682922363281,
+    "y": -111,
+    "z": -615.6620483398438
+   },
+   "rotation": {
+    "y": 180
+   },
+   "scale": {
+    "x": 1,
+    "y": 1,
+    "z": 1
+   },
+   "prop_state": 15001,
+   "unk_1": [
+    1221419549
+   ],
+   "unk_4": 108
+  },
+  {
+   "propsset_id": 10000,
+   "unk_id": 433498034,
+   "location": {
+    "x": -240.90805053710938,
+    "y": -111,
+    "z": -623.5624389648438
+   },
+   "rotation": {
+    "y": 240
+   },
+   "scale": {
+    "x": 1,
+    "y": 1,
+    "z": 1
+   },
+   "prop_state": 15001,
+   "unk_1": [
+    4196410535,
+    3835740165
+   ],
+   "unk_4": 108
+  },
+  {
+   "propsset_id": 10000,
+   "unk_id": 176575558,
+   "location": {
+    "x": -295.9080505371094,
+    "y": -111,
+    "z": -623.477294921875
+   },
+   "rotation": {
+    "y": 115
+   },
+   "scale": {
+    "x": 1,
+    "y": 1,
+    "z": 1
+   },
+   "prop_state": 15001,
+   "unk_1": [
+    4196410535,
+    4159714289
+   ],
+   "unk_4": 108
+  }
+ ]
+}

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Virus scan results, download checksums and source-code access for Aurora Forge NT100 releases. Every release is scanned by VirusTotal.">
+<meta name="theme-color" content="#06090f"><title>Aurora Forge | Security</title>
+<link rel="icon" href="assets/aurora-forge-crest.png?v=4"><link rel="stylesheet" href="styles.css?v=20261107">
+<style>
+  .scan-table{width:100%;border-collapse:collapse;margin:1.4rem 0;font-size:.95rem}
+  .scan-table th,.scan-table td{text-align:left;padding:.7rem .8rem;border-bottom:1px solid rgba(255,255,255,.1);vertical-align:top}
+  .scan-table th{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.6)}
+  .scan-table code{font-size:.82rem;word-break:break-all;color:var(--aurora)}
+  .scan-clean{color:var(--aurora);font-weight:700;white-space:nowrap}
+  .scan-note{color:var(--gold);font-weight:700;white-space:nowrap}
+  .scan-block{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.09);border-radius:14px;padding:1.1rem 1.3rem;margin:1.1rem 0}
+  .scan-block h2{margin-top:0;font-size:1.05rem}
+  .scan-list{line-height:1.7}
+</style>
+</head><body><div class="aurora-bg" aria-hidden="true"><span></span><span></span></div>
+<div class="announcement">EVERY RELEASE IS SCANNED BY VIRUSTOTAL &middot; SOURCE CODE IS PUBLIC</div>
+<header class="site-header"><a class="brand" href="index.html"><span class="brand-mark brand-mark-logo"><img src="assets/aurora-forge-crest.png?v=4" alt=""></span><span class="brand-copy"><strong>AURORA FORGE</strong><small>NT100</small></span></a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button><nav id="site-nav" class="site-nav" aria-label="Main navigation"><a href="index.html#downloads">Downloads</a><a href="mods.html">Mods</a><a href="tutorials.html">Tutorials</a><a href="source.html">Source</a><a href="security.html">Security</a><a href="changelog.html">Changelog</a><a href="2-series.html">Stable</a><a href="3-series.html">Development</a><a href="index.html#faq">FAQ</a><a href="https://www.patreon.com/c/dgranletmwo" target="_blank" rel="noreferrer">Patreon</a><a href="https://discord.gg/TDacm7weQW" target="_blank" rel="noreferrer">Discord</a><a class="nav-cta" href="downloads/2-series/windows">Get the free app</a></nav></header>
+<main>
+<section class="lf-hero section-wrap">
+  <p class="eyebrow">SECURITY &amp; VIRUS SCANS</p>
+  <h1>CHECK IT<br><span>BEFORE YOU RUN IT.</span></h1>
+  <p>Every Aurora Forge release is uploaded to VirusTotal, which scans it with around 75 antivirus engines at once. The results are public and linked below, so you do not have to take our word for it. The full source code is published too &mdash; if anything still looks suspicious, read exactly what the app does.</p>
+  <div class="hero-actions">
+    <a class="button button-primary" href="source.html">Read the source</a>
+    <a class="button button-ghost" href="downloads/SHA256SUMS.txt">Verify a download</a>
+  </div>
+</section>
+
+<section class="section-wrap">
+  <h2>Stable 2.2.8 &mdash; scan results</h2>
+  <p>Last scanned 2026-11-09. A clean result means no engine reported the file as malicious.</p>
+  <table class="scan-table">
+    <thead><tr><th>File</th><th>Result</th><th>VirusTotal report</th></tr></thead>
+    <tbody>
+      <tr>
+        <td>Setup 2.2.8 (Windows installer)<br><code>DF1150C5&hellip;37A984B1</code></td>
+        <td><span class="scan-clean">0 of 75 engines</span><br>39 clean, 28 timed out</td>
+        <td><a href="https://www.virustotal.com/gui/file/DF1150C51D1CFF50888377766E490C8D64051F38D263B6D7FBDEF69B37A984B1" target="_blank" rel="noreferrer">Open report</a></td>
+      </tr>
+      <tr>
+        <td>Loaders Setup 2.2.8 (WWE 2K26)<br><code>31723A6C&hellip;5B622355</code></td>
+        <td><span class="scan-note">1 of 75 engines</span><br>VBA32 heuristics only &mdash; see below</td>
+        <td><a href="https://www.virustotal.com/gui/file/31723A6C5667DA8214EE1004BB365379B773E0D208FA4A0DBDA786305B622355" target="_blank" rel="noreferrer">Open report</a></td>
+      </tr>
+    </tbody>
+  </table>
+  <p>28 engines timed out on the 313&nbsp;MB installer; that is a VirusTotal size limit, not a detection. Every mainstream engine &mdash; Microsoft Defender, Bitdefender, Kaspersky, ESET, Avast, AVG, Norton, McAfee, Sophos and Trend Micro &mdash; reports the installer clean.</p>
+</section>
+
+<section class="section-wrap">
+  <div class="scan-block">
+    <h2>About the one loaders installer warning</h2>
+    <p>VBA32 (VirusBlokAda) flags the loaders installer as <code>Malware-Cryptor.NSISex.Heur</code>. That is a generic heuristic aimed at NSIS installers &mdash; the installer engine every Windows app builder uses &mdash; and it is a documented false-positive class:</p>
+    <p><a href="https://nsis.sourceforge.io/NSIS_False_Positives" target="_blank" rel="noreferrer">nsis.sourceforge.io/NSIS_False_Positives</a></p>
+    <p>The loaders installer writes three DLL loaders into the folder you pick, backs up anything it replaces, and makes no network requests. You can confirm that from the source. No other engine reports it.</p>
+    <p><strong>If you see a YARA match for &ldquo;NSIS Integrity Check function&rdquo;</strong>, that is not a detection either. It matches the integrity-check routine that the NSIS installer engine compiles into essentially every NSIS installer, not anything Aurora Forge does. The same applies to the &ldquo;packer: overlay&rdquo; and &ldquo;obfuscated&rdquo; tags &mdash; every NSIS installer carries its payload as an overlay.</p>
+  </div>
+</section>
+
+<section class="section-wrap">
+  <div class="scan-block">
+    <h2>Verify what you downloaded</h2>
+    <p class="scan-list">The published checksum list is at <a href="downloads/SHA256SUMS.txt">downloads/SHA256SUMS.txt</a>. Compare it locally:</p>
+    <pre><code>PowerShell:  Get-FileHash .\AuroraForge-NT100-Setup-2.2.8-x64.exe -Algorithm SHA256</code></pre>
+    <p>If the hash matches, the file is byte-for-byte what was scanned and published. If it does not match, do not run it.</p>
+  </div>
+</section>
+
+<section class="section-wrap">
+  <div class="scan-block">
+    <h2>Why does Windows SmartScreen still warn?</h2>
+    <p>The installers are not code-signed yet. Windows treats any new unsigned installer as unknown, and antivirus heuristics give unsigned files less benefit of the doubt. Signing certificates cost several hundred dollars a year and require identity verification; it is on the roadmap.</p>
+    <p>Until then: the scan results above, the published checksums and the source code are how you check a build. Nothing here executes anything hidden &mdash; the app edits your own game files and project folders, and the source is there to read.</p>
+  </div>
+</section>
+</main>
+<footer class="site-footer section-wrap"><div class="footer-links"><a href="index.html">Home</a><a href="tutorials.html">Tutorials</a><a href="source.html">Source</a><a href="security.html">Security</a><a href="changelog.html">Changelog</a><a href="3-series.html">Development</a><a href="downloads/2-series/windows">Free app</a><a href="downloads/2-series/loaders">Free loaders</a><a href="https://www.patreon.com/c/dgranletmwo" target="_blank" rel="noreferrer">Patreon</a></div><small>Free Stable app and loaders. No Patreon or Discord required to mod.</small></footer><script src="app.js?v=20261107"></script></body></html>

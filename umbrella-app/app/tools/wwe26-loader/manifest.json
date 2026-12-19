@@ -1,0 +1,22 @@
+{
+  "schema": "aurora-forge-app-loader-bundle-v1",
+  "product": "wwe26-loader",
+  "loaderVersion": "1.73",
+  "files": [
+    {
+      "relativePath": "dinput8.dll",
+      "sha256": "D9DFE96087F80783663BC5896F06050B79E0CFD3C635AB3F510F2898A92A1D6C",
+      "size": 1731584
+    },
+    {
+      "relativePath": "plugins/AuroraForge.CAKModLoader.ftrib",
+      "sha256": "ACCC2BDD9418F870695BE8CC4FDECF5AD6434C5DB7B1A290EB1EE8CDAC282A89",
+      "size": 1913344
+    },
+    {
+      "relativePath": "plugins/AuroraForge.CustomMusicLoader.ftrib",
+      "sha256": "964E5F371D066392313323FE926BF33E733A2FB05EF0A429EF3EDBD51C1F9591",
+      "size": 1624576
+    }
+  ]
+}

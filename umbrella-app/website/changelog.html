@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Aurora Forge NT100 release notes for every published 2-Series and 3-Series build, newest first.">
+<meta name="theme-color" content="#06090f"><title>Aurora Forge | Changelog</title>
+<link rel="icon" href="assets/aurora-forge-crest.png?v=4"><link rel="stylesheet" href="styles.css?v=20261107">
+<style>
+  .changelog-list{display:flex;flex-direction:column;gap:1.1rem}
+  .changelog-entry{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.09);border-radius:14px;padding:1.1rem 1.3rem;scroll-margin-top:1.5rem}
+  .changelog-head{display:flex;align-items:baseline;gap:.7rem;flex-wrap:wrap;margin-bottom:.55rem}
+  .changelog-head h2{margin:0;font-size:1.35rem;letter-spacing:.02em}
+  .changelog-head time{margin-left:auto;font-size:.82rem;color:rgba(255,255,255,.6);white-space:nowrap}
+  .changelog-series{font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:var(--aurora);border:1px solid rgba(84,255,200,.35);border-radius:999px;padding:.2rem .55rem}
+  .changelog-lede{margin:.2rem 0 .85rem;line-height:1.65}
+  .changelog-highlights{margin:0;padding-left:1.15rem;line-height:1.7}
+  .changelog-highlights li{margin-bottom:.5rem}
+  .changelog-highlights code,.changelog-artifacts code{font-size:.84rem;color:var(--aurora);word-break:break-word}
+  .changelog-artifacts{margin-top:.9rem;border-top:1px solid rgba(255,255,255,.09);padding-top:.7rem}
+  .changelog-artifacts-label{margin:0 0 .35rem;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.6)}
+  .changelog-artifacts ul{margin:0;padding-left:1.1rem;line-height:1.6}
+  @media (max-width:640px){.changelog-head time{margin-left:0;width:100%}}
+</style>
+</head><body><div class="aurora-bg" aria-hidden="true"><span></span><span></span></div>
+<div class="announcement">RELEASE NOTES &middot; EVERY BUILD &middot; GENERATED FROM VERSION-HISTORY.MD</div>
+<header class="site-header"><a class="brand" href="index.html"><span class="brand-mark brand-mark-logo"><img src="assets/aurora-forge-crest.png?v=4" alt=""></span><span class="brand-copy"><strong>AURORA FORGE</strong><small>NT100</small></span></a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button><nav id="site-nav" class="site-nav" aria-label="Main navigation"><a href="index.html#downloads">Downloads</a><a href="mods.html">Mods</a><a href="tutorials.html">Tutorials</a><a href="source.html">Source</a><a href="security.html">Security</a><a href="changelog.html">Changelog</a><a href="2-series.html">2-Series</a><a href="3-series.html">3-Series</a><a href="index.html#faq">FAQ</a><a href="https://www.patreon.com/c/dgranletmwo" target="_blank" rel="noreferrer">Patreon</a><a href="https://discord.gg/TDacm7weQW" target="_blank" rel="noreferrer">Discord</a><a class="nav-cta" href="downloads/2-series/windows">Get the free app</a></nav></header>
+<main>
+<section class="lf-hero section-wrap">
+  <p class="eyebrow">RELEASE NOTES / EVERY BUILD</p>
+  <h1>WHAT CHANGED,<br><span>BUILD BY BUILD.</span></h1>
+  <p>Every published Aurora Forge NT100 build, newest first. This page is generated from the project's <code>VERSION-HISTORY.md</code>, so it cannot drift from the release record. Machine-readable feed: <a href="downloads/changelog.json">downloads/changelog.json</a>.</p>
+  <div class="hero-actions">
+    <a class="button button-primary" href="downloads/2-series/windows">Get the free app</a>
+    <a class="button button-ghost" href="downloads/changelog.json">Changelog feed (JSON)</a>
+  </div>
+</section>
+
+<section class="section-wrap changelog-list">
+    <article class="changelog-entry" id="v3-0-54">
+      <div class="changelog-head">
+        <h2>3.0.54</h2>
+        <span class="changelog-series">3-Series</span>
+        <time datetime="2026-11-21">2026-11-21</time>
+      </div>
+      <p class="changelog-lede"><strong>The Hide and Unlock table has its own editor.</strong></p>
+      <ul class="changelog-highlights">
+        <li><strong>Open</strong> a <code>.hidelink.jsfb</code> and the page lists its sections, the entries in each section, and the editable value in every entry.</li>
+        <li><strong>Edit</strong> any value in a box beside the entry and <strong>save a new copy</strong> when done. Value edits are written at the field&#39;s original width, so a save can never move the file&#39;s structure; references are shown but stay read-only.</li>
+        <li><strong>The original is never overwritten.</strong> A save always writes the new file you choose, and a save with no changes produces a <strong>byte-identical</strong> copy — the service compares the SHA-256 of the input and the output before it reports success.</li>
+        <li>The editor is reached from <strong>Hide &amp; Unlock</strong> in 100% Not Tribute, beside the other direct editor surfaces.</li>
+        <li>Nothing else changed from 3.0.53.</li>
+      </ul>
+      <div class="changelog-artifacts">
+        <p class="changelog-artifacts-label">Artifacts</p>
+        <ul>
+          <li><code>AuroraForge-NT100-Setup-3.0.54-x64.exe</code></li>
+          <li><code>AuroraForge-NT100-3.0.54-Linux-x64.tar.gz</code></li>
+        </ul>
+      </div>
+    </article>
+    <article class="changelog-entry" id="v3-0-53">
+      <div class="changelog-head">
+        <h2>3.0.53</h2>
+        <span class="changelog-series">3-Series</span>
+        <time datetime="2026-11-20">2026-11-20</time>
+      </div>
+      <p class="changelog-lede"><strong>Importing works in the installed app.</strong></p>
+      <ul class="changelog-highlights">
+        <li>The scanner now accepts a CAK reader by injection: it uses the repository reader when that tree exists, and otherwise the host hands it the reader the app already ships. Nothing in the import path depends on where the file happens to sit any more.</li>
+        <li>Five tests reproduce an installed layout (scanner copied to a folder with no <code>cak-foundry</code> beside it) and prove: it loads, it reports a missing reader clearly instead of failing at require time, and an injected reader makes it usable.</li>
+        <li>A build check fails if the scanner stops accepting an injected reader or the importer stops supplying one.</li>
+        <li>Nothing else changed from 3.0.52.</li>
+      </ul>
+      <div class="changelog-artifacts">
+        <p class="changelog-artifacts-label">Artifacts</p>
+        <ul>
+          <li><code>AuroraForge-NT100-Setup-3.0.53-x64.exe</code></li>
+          <li><code>AuroraForge-NT100-3.0.53-Linux-x64.tar.gz</code></li>
+        </ul>
+      </div>
+    </article>
+    <article class="changelog-entry" id="v3-0-52">
+      <div class="changelog-head">
+        <h2>3.0.52</h2>
+        <span class="changelog-series">3-Series</span>
+        <time datetime="2026-11-20">2026-11-20</time>
+      </div>
+      <p class="changelog-lede"><strong>The editor catalogue leads with what works, and the page stops duplicating the import.</strong></p>
+      <ul class="changelog-highlights">
+        <li>The catalogue is ordered <strong>Working → Experimental → Read-only → Planned</strong>, alphabetical inside each group, so what works is at the top and the roadmap is at the bottom.</li>
+        <li><strong>Direct editor surfaces</strong> moved to the bottom of the page, below the catalogue. Until those editors are built out properly, the shortcut row was confusing people about what it does.</li>
+        <li><strong>Import Compatible Files is gone</strong> from External package compatibility: importing now lives in Setup&#39;s Imports panel. Analysis stays, and its message points to Setup.</li>
+        <li>The paragraph that described the removed import button now says what the page actually does.</li>
+        <li>Nothing else changed from 3.0.51.</li>
+      </ul>
+      <div class="changelog-artifacts">
+        <p class="changelog-artifacts-label">Artifacts</p>
+        <ul>
+          <li><code>AuroraForge-NT100-Setup-3.0.52-x64.exe</code></li>
+          <li><code>AuroraForge-NT100-3.0.52-Linux-x64.tar.gz</code></li>
+        </ul>
+      </div>
+    </article>
+    <article class="changelog-entry" id="v3-0-51">
+      <div class="changelog-head">
+        <h2>3.0.51</h2>
+        <span class="changelog-series">3-Series</span>
+        <time datetime="2026-11-20">2026-11-20</time>
+      </div>
+      <p class="changelog-lede"><strong>Setup tells the truth about your mods folder, and imports work in the installed app.</strong></p>
+      <ul class="changelog-highlights">
+        <li>The Mod CAKs panel prints the folder it actually read instead of &quot;mods folder unknown&quot;. The manifest reader returned the CAK list but never the paths behind it.</li>
+        <li><strong>Fix for &quot;The import check is not available in this build yet&quot;:</strong> the import scanner was required from the repository layout, which does not exist inside an installed app. It now resolves the copy that is actually packaged, falling back to the repository path in development. Seven tests cover the resolution.</li>
+        <li>Each CAK row now says <strong>&quot;shares a file with …&quot;</strong> when another enabled CAK supplies the same path, so a clash like <code>Sdb/ENG.sdb</code> is visible before you press Save.</li>
+        <li>New <strong>Resolve duplicates</strong> button keeps the first provider of each shared file and unticks the rest, then tells you what it changed. The save itself still refuses conflicts — that rule protects you from a silent overwrite.</li>
+        <li>Nothing else changed from 3.0.49.</li>
+      </ul>
+      <div class="changelog-artifacts">
+        <p class="changelog-artifacts-label">Artifacts</p>
+        <ul>
+          <li><code>AuroraForge-NT100-Setup-3.0.51-x64.exe</code></li>
+          <li><code>AuroraForge-NT100-3.0.51-Linux-x64.tar.gz</code></li>
+        </ul>
+      </div>
+    </article>
+    <article class="changelog-entry" id="v3-0-49">
+      <div class="changelog-head">
+        <h2>3.0.49</h2>
+        <span class="changelog-series">3-Series</span>
+        <time datetime="2026-11-20">2026-11-20</time>
+      </div>
+      <p class="changelog-lede"><strong>One answer to &quot;where is the game folder&quot;.</strong></p>
+      <ul class="changelog-highlights">
+        <li>The install registry is now a <strong>projection</strong> of the Setup game folder, rebuilt whenever the services are used, and <strong>removed</strong> when the folder is cleared or disappears. It can no longer be missing or stale.</li>
+        <li>Changing the game folder in Setup, clearing it, or choosing it in Mod Workshop all write the same single value.</li>
+        <li>The registry gained the <code>remove</code> it never had; without it a cleared folder would have left a stale entry.</li>
+        <li>Nine tests cover it, including the two cases that produced this bug: nothing registered, and an entry left behind after clearing.</li>
+      </ul>
+      <div class="changelog-artifacts">
+        <p class="changelog-artifacts-label">Artifacts</p>
+        <ul>
+          <li><code>AuroraForge-NT100-Setup-3.0.49-x64.exe</code></li>
+          <li><code>AuroraForge-NT100-3.0.49-Linux-x64.tar.gz</code></li>
+        </ul>
+      </div>
+    </article>
+    <article class="changelog-entry" id="v3-0-47">
+      <div class="changelog-head">
+        <h2>3.0.47</h2>
+        <span class="changelog-series">3-Series</span>
+        <time datetime="2026-11-20">2026-11-20</time>
+      </div>
+      <p class="changelog-lede"><strong>The CAK list actually renders, and it shows which folder it read.</strong></p>
+      <ul class="changelog-highlights">
+        <li>The list stayed empty because the drawing code called an escaping helper that lived in a different script. Pressing Refresh threw before drawing, so the panel never changed and no error appeared. The helper is defined in the page now, and any failure is printed in the panel instead of disappearing.</li>
+        <li>The panel now names the folder it read and the manifest path, so &quot;no CAKs&quot; is distinguishable from &quot;wrong folder&quot;.</li>
+        <li>A verification rule was added so a page that calls a helper it does not define fails the build.</li>
+        <li>Nothing else changed from 3.0.46.</li>
+      </ul>
+      <div class="changelog-artifacts">
+        <p class="changelog-artifacts-label">Artifacts</p>
+        <ul>
+          <li><code>AuroraForge-NT100-Setup-3.0.47-x64.exe</code></li>
+          <li><code>AuroraForge-NT100-3.0.47-Linux-x64.tar.gz</code></li>
+        </ul>
+      </div>
+    </article>
+    <article class="changelog-entry" id="v3-0-46">
+      <div class="changelog-head">
+        <h2>3.0.46</h2>
+        <span class="changelog-series">3-Series</span>
+        <time datetime="2026-11-20">2026-11-20</time>
+      </div>
+      <p class="changelog-lede"><strong>Setup lists your CAKs, and imports work from the file it already had.</strong></p>
+      <ul class="changelog-highlights">
+        <li>The Mod CAKs panel now fills itself when Setup opens instead of waiting for a button press.</li>
+        <li>Fixed the reason it stayed empty: the Setup script called a desktop helper that only existed in another script, so pressing Refresh failed silently. The helper is defined now, and a missing bridge reports itself instead of doing nothing.</li>
+        <li>New <strong>Imports</strong> panel: choose the folder your downloaded CAKs live in, scan it, tick the ones to import, and press Import ticked CAKs. It uses the existing reviewed import pipeline — accepted files are copied into the game&#39;s <code>mods</code> folder and listed in the imported manifest; rejected files are reported and left untouched.</li>
+        <li>Tick boxes decide what mounts; nothing is deleted.</li>
+        <li>Nothing else changed from 3.0.45.</li>
+      </ul>
+      <div class="changelog-artifacts">
+        <p class="changelog-artifacts-label">Artifacts</p>
+        <ul>
+          <li><code>AuroraForge-NT100-Setup-3.0.46-x64.exe</code></li>
+          <li><code>AuroraForge-NT100-3.0.46-Linux-x64.tar.gz</code></li>
+        </ul>
+      </div>
+    </article>
+    <article class="changelog-entry" id="v3-0-45">
+      <div class="changelog-head">
+        <h2>3.0.45</h2>
+        <span class="changelog-series">3-Series</span>
+        <time datetime="2026-11-20">2026-11-20</time>
+      </div>
+      <p class="changelog-lede"><strong>Turn mod CAKs on and off from Setup.</strong></p>
+      <ul class="changelog-highlights">
+        <li>New <strong>Mod CAKs</strong> panel in Setup: it lists every <code>.cak</code> in the game&#39;s <code>mods</code> folder with a tick box, so enabling or disabling a mod no longer means editing <code>manifest.json</code> by hand.</li>
+        <li><strong>Save enabled mods</strong> writes the manifest through the same writer the Mod Workshop uses: it backs up the existing file, refuses a shared-file conflict instead of guessing, verifies what it wrote, records the operation, and refreshes the loader index.</li>
+        <li>Nothing is moved or deleted; the list only decides what mounts.</li>
+        <li>Nothing else changed from 3.0.44.</li>
+      </ul>
+      <div class="changelog-artifacts">
+        <p class="changelog-artifacts-label">Artifacts</p>
+        <ul>
+          <li><code>AuroraForge-NT100-Setup-3.0.45-x64.exe</code></li>
+          <li><code>AuroraForge-NT100-3.0.45-Linux-x64.tar.gz</code></li>
+        </ul>
+      </div>
+    </article>
+    <article class="changelog-entry" id="v3-0-44">
+      <div class="changelog-head">
+        <h2>3.0.44</h2>
+        <span class="changelog-series">3-Series</span>
+        <time datetime="2026-11-20">2026-11-20</time>
+      </div>
+      <p class="changelog-lede"><strong>The app opens on Setup.</strong></p>
+      <ul class="changelog-highlights">
+        <li><code>index.html</code> is now a redirect to Setup, matching the free line.</li>
+        <li>The landing page that greeted you first is no longer the entry point; every tool is still one click away from the sidebar.</li>
+        <li>Nothing else changed from 3.0.43.</li>
+      </ul>
+      <div class="changelog-artifacts">
+        <p class="changelog-artifacts-label">Artifacts</p>
+        <ul>
+          <li><code>AuroraForge-NT100-Setup-3.0.44-x64.exe</code></li>
+          <li><code>AuroraForge-NT100-3.0.44-Linux-x64.tar.gz</code></li>
+        </ul>
+      </div>
+    </article>
+    <article class="changelog-entry" id="v2-2-25">
+      <div class="changelog-head">
+        <h2>2.2.25</h2>
+        <span class="changelog-series">2-Series</span>
+        <time datetime="2026-11-20">2026-11-20</time>
+      </div>
+      <p class="changelog-lede"><strong>Setup is the development page again, and Audio Studio shows its new controls disabled.</strong></p>
+      <ul class="changelog-highlights">
+        <li>The ModsGoHere block is back in Setup — Choose mods folder, Create mods folder…, Open folder, Back up now and Check my mods, with restore points and the folder check. I had removed it in 2.2.22 when you asked for the 3-Series page; that was my mistake, and Setup is now identical to the development page.</li>
+        <li>Audio Studio keeps everything it already had: Build &amp; Stage, the custom track list, and the audio tables editor with Load, Duplicate and Save edited copy.</li>
+        <li>The 3-Series Audio Studio additions — Rename track id and the in-place track editor — are shown disabled with a note, because this build does not implement them.</li>
+        <li>Nothing else changed from 2.2.23.</li>
+      </ul>
+      <div class="changelog-artifacts">
+        <p class="changelog-artifacts-label">Artifacts</p>
+        <ul>
+          <li><code>AuroraForge-NT100-Setup-2.2.25-x64.exe</code></li>
+          <li><code>AuroraForge-NT100-2.2.25-Linux-x64.tar.gz</code></li>
+        </ul>
+      </div>
+    </article>
+    <article class="changelog-entry" id="v2-2-23">
+      <div class="changelog-head">
+        <h2>2.2.23</h2>
+        <span class="changelog-series">2-Series</span>
+        <time datetime="2026-11-20">2026-11-20</time>
+      </div>
+      <p class="changelog-lede"><strong>The 2-Series opens on Setup, and the landing page is gone.</strong></p>
+      <ul class="changelog-highlights">
+        <li>index.html is now a redirect to setup.html, so the app opens where you configure it.</li>
+        <li>The workflow cards page (Start with what you are trying to make) is no longer part of the build; the frozen copy that restored it during packaging was removed.</li>
+        <li>Nothing else changed from 2.2.22.</li>
+      </ul>
+      <div class="changelog-artifacts">
+        <p class="changelog-artifacts-label">Artifacts</p>
+        <ul>
+          <li><code>AuroraForge-NT100-Setup-2.2.23-x64.exe</code></li>
+          <li><code>AuroraForge-NT100-2.2.23-Linux-x64.tar.gz</code></li>
+        </ul>
+      </div>
+    </article>
+    <article class="changelog-entry" id="v2-2-22">
+      <div class="changelog-head">
+        <h2>2.2.22</h2>
+        <span class="changelog-series">2-Series</span>
+        <time datetime="2026-11-20">2026-11-20</time>
+      </div>
+      <p class="changelog-lede"><strong>One menu on every page, and Setup drops the block you marked.</strong></p>
+      <ul class="changelog-highlights">
+        <li>Every page now carries the same navigation as the development app, with the current page marked. Some pages previously showed ten links and others three.</li>
+        <li>Setup no longer shows the mods-folder block (Your mods folder / restore points / folder check); it was reporting that no mods folder was configured.</li>
+        <li>Game folders, the game selector, Install / Repair and Check Loader Files are unchanged.</li>
+      </ul>
+      <div class="changelog-artifacts">
+        <p class="changelog-artifacts-label">Artifacts</p>
+        <ul>
+          <li><code>AuroraForge-NT100-Setup-2.2.22-x64.exe</code></li>
+          <li><code>AuroraForge-NT100-2.2.22-Linux-x64.tar.gz</code></li>
+        </ul>
+      </div>
+    </article>
+    <article class="changelog-entry" id="v2-2-21">
+      <div class="changelog-head">
+        <h2>2.2.21</h2>
+        <span class="changelog-series">2-Series</span>
+        <time datetime="2026-11-20">2026-11-20</time>
+      </div>
+      <p class="changelog-lede"><strong>Fixes the 2.2.20 launch crash. Use this instead of 2.2.20.</strong></p>
+      <ul class="changelog-highlights">
+        <li>2.2.20 could not start: the packaged app contained no dependencies and failed with Cannot find module fs-extra.</li>
+        <li>2.2.21 is built from a real node_modules copy, so the package contains fs-extra and electron-updater again.</li>
+        <li>The build now refuses to produce a package without those dependencies, so this cannot ship again.</li>
+        <li>2.2.20 was withdrawn and its release deleted.</li>
+      </ul>
+      <div class="changelog-artifacts">
+        <p class="changelog-artifacts-label">Artifacts</p>
+        <ul>
+          <li><code>AuroraForge-NT100-Setup-2.2.21-x64.exe</code></li>
+          <li><code>AuroraForge-NT100-2.2.21-Linux-x64.tar.gz</code></li>
+        </ul>
+      </div>
+    </article>
+    <article class="changelog-entry" id="v3-0-43">
+      <div class="changelog-head">
+        <h2>3.0.43</h2>
+        <span class="changelog-series">3-Series</span>
+        <time datetime="2026-11-19">2026-11-19</time>
+      </div>
+      <p class="changelog-lede"><strong>Removes the dead Setup header block.</strong></p>
+      <ul class="changelog-highlights">
+        <li>The &quot;Put every location in one place&quot; panel and the jump-link row under it are gone. The buttons in that panel did nothing useful; the folder cards below already check and save themselves.</li>
+        <li>The small status line under the page title stays, so saving a folder path still reports itself.</li>
+        <li>Setup opens straight into your mods folder, then game folders, creative programs, preferences and the summary.</li>
+        <li>Removed the now-unused &quot;Setup marked complete&quot; line from the summary and the code that wrote it.</li>
+        <li>Nothing else changed from 3.0.42.</li>
+      </ul>
+      <div class="changelog-artifacts">
+        <p class="changelog-artifacts-label">Artifacts</p>
+        <ul>
+          <li><code>AuroraForge-NT100-Setup-3.0.43-x64.exe</code></li>
+          <li><code>AuroraForge-NT100-3.0.43-Linux-x64.tar.gz</code></li>
+        </ul>
+      </div>
+    </article>
+    <article class="changelog-entry" id="v3-0-42">
+      <div class="changelog-head">
+        <h2>3.0.42</h2>
+        <span class="changelog-series">3-Series</span>
+        <time datetime="2026-11-19">2026-11-19</time>
+      </div>
+      <p class="changelog-lede"><strong>WWE 2K25 gets the custom music loader, not just CAK mods.</strong></p>
+      <ul class="changelog-highlights">
+        <li>The 2K25 loader now installs three files: the core, the CAK mod plugin, and a new <strong>Custom Music Loader</strong> plugin built from this repository&#39;s 2K25 music source.</li>
+        <li>The 2K25 core registry approves that exact music build, so the core loads it instead of rejecting it.</li>
+        <li>Setup&#39;s Install / Repair copies all three into the 2K25 folder, hash-verified, with the same backup and refusal rules as before.</li>
+        <li>The 2K25 loader version is now 1.1.</li>
+        <li><strong>Not yet confirmed playing in WWE 2K25.</strong> The plugin registers packages listed in <code>mods/manifest.json</code> <code>packageOrder</code> and loads their banks; whether 2K25&#39;s own Wwise exports behave the same as 2K26&#39;s is unproven until someone launches the game.</li>
+        <li>Nothing else changed from 3.0.41.</li>
+      </ul>
+      <div class="changelog-artifacts">
+        <p class="changelog-artifacts-label">Artifacts</p>
+        <ul>
+          <li><code>AuroraForge-NT100-Setup-3.0.42-x64.exe</code></li>
+          <li><code>AuroraForge-NT100-3.0.42-Linux-x64.tar.gz</code></li>
+        </ul>
+      </div>
+    </article>
+    <article class="changelog-entry" id="v3-0-41">
+      <div class="changelog-head">
+        <h2>3.0.41</h2>
+        <span class="changelog-series">3-Series</span>
+        <time datetime="2026-11-19">2026-11-19</time>
+      </div>
+      <p class="changelog-lede"><strong>Setup installs the WWE 2K25 loader, the way it already installs the 2K26 one.</strong></p>
+      <ul class="changelog-highlights">
+        <li>Setup now has a <strong>WWE 2K25 game folder</strong> entry beside the 2K26 one, so the app knows where that game lives.</li>
+        <li>The Aurora loader panel has a game selector. <strong>Install / Repair Aurora Loaders</strong> and <strong>Check Loader Files</strong> now act on the selected game.</li>
+        <li>The app bundles the WWE 2K25 loader pair it already shipped as a download (<code>dinput8.dll</code> core plus the CAK mod plugin), verified against the compatibility record before it is copied into the game folder.</li>
+        <li>The install writes transactionally, backs up anything it replaces, refuses to run while the game is open, and refuses to overwrite non-regular files.</li>
+        <li>Fixes the loader panel&#39;s Check button doing nothing: the page had two buttons with the same id.</li>
+        <li>The 2K25 loader mounts CAK mods only; there is no custom-music plugin for that game.</li>
+        <li>Nothing else changed from 3.0.40.</li>
+      </ul>
+      <div class="changelog-artifacts">
+        <p class="changelog-artifacts-label">Artifacts</p>
+        <ul>
+          <li><code>AuroraForge-NT100-Setup-3.0.41-x64.exe</code></li>
+          <li><code>AuroraForge-NT100-3.0.41-Linux-x64.tar.gz</code></li>
+        </ul>
+      </div>
+    </article>
+    <article class="changelog-entry" id="v3-0-40">
+      <div class="changelog-head">
+        <h2>3.0.40</h2>
+        <span class="changelog-series">3-Series</span>
+        <time datetime="2026-11-19">2026-11-19</time>
+      </div>
+      <p class="changelog-lede"><strong>Setup installs loader 1.73: a missing CAK index no longer blocks your mods.</strong></p>
+      <ul class="changelog-highlights">
+        <li>The bundled loader is now 1.73. If <code>mods/aurora-cak-index.txt</code> is missing or</li>
+        <li>Only a real conflict listed in an existing index refuses, naming the file and both</li>
+        <li>Setup &gt; Install / Repair Aurora Loaders now installs 1.73.</li>
+        <li>Nothing else changed from 3.0.39.</li>
+      </ul>
+      <div class="changelog-artifacts">
+        <p class="changelog-artifacts-label">Artifacts</p>
+        <ul>
+          <li><code>AuroraForge-NT100-Setup-3.0.40-x64.exe</code></li>
+          <li><code>AuroraForge-NT100-3.0.40-Linux-x64.tar.gz</code></li>
+          <li><code>wwe26-loader-v1.73.exe</code></li>
+        </ul>
+      </div>
+    </article>
+    <article class="changelog-entry" id="v3-0-39">
+      <div class="changelog-head">
+        <h2>3.0.39</h2>
+        <span class="changelog-series">3-Series</span>
+        <time datetime="2026-11-19">2026-11-19</time>
+      </div>
+      <p class="changelog-lede"><strong>Setup installs the loader, and the app writes the loader index automatically.</strong></p>
+      <ul class="changelog-highlights">
+        <li>Setup now installs or repairs the free Aurora loader directly into the chosen</li>
+        <li>The app writes <code>mods/aurora-cak-index.txt</code> at startup and after loader install, so</li>
+        <li>The bundled loader is <strong>wwe26-loader 1.72</strong>, the same free build offered on the</li>
+        <li>Nothing else changed from 3.0.38.</li>
+      </ul>
+      <div class="changelog-artifacts">
+        <p class="changelog-artifacts-label">Artifacts</p>
+        <ul>
+          <li><code>AuroraForge-NT100-Setup-3.0.39-x64.exe</code></li>
+          <li><code>AuroraForge-NT100-3.0.39-Linux-x64.tar.gz</code></li>
+          <li><code>wwe26-loader-v1.72.exe</code></li>
+        </ul>
+      </div>
+    </article>
+    <article class="changelog-entry" id="v3-0-38">
+      <div class="changelog-head">
+        <h2>3.0.38</h2>
+        <span class="changelog-series">3-Series</span>
+        <time datetime="2026-11-19">2026-11-19</time>
+      </div>
+      <p class="changelog-lede"><strong>Saving a multi-CAK manifest is possible again: shared <code>_textures.tdb</code> is metadata, not a content conflict.</strong></p>
+      <ul class="changelog-highlights">
+        <li>Every Aurora-baked CAK carries <code>_textures.tdb</code>. The manifest save treated that shared</li>
+        <li>Shared <code>_textures.tdb</code> is now a warning, not a refusal. Real content conflicts, SDB</li>
+        <li>The free loader 1.72 applies the same rule at load time.</li>
+        <li>Nothing else changed from 3.0.37.</li>
+      </ul>
+      <div class="changelog-artifacts">
+        <p class="changelog-artifacts-label">Artifacts</p>
+        <ul>
+          <li><code>AuroraForge-NT100-Setup-3.0.38-x64.exe</code></li>
+          <li><code>AuroraForge-NT100-3.0.38-Linux-x64.tar.gz</code></li>
+          <li><code>wwe26-loader-v1.72.exe</code></li>
+        </ul>
+      </div>
+    </article>
+    <article class="changelog-entry" id="v2-2-19">
+      <div class="changelog-head">
+        <h2>2.2.19</h2>
+        <span class="changelog-series">2-Series</span>
+        <time datetime="2026-11-19">2026-11-19</time>
+      </div>
+      <p class="changelog-lede"><strong>Bug-fix patch: Setup installs loader 1.73, and a missing CAK index no longer blocks mods.</strong></p>
+      <ul class="changelog-highlights">
+        <li>The bundled free loader is now 1.73. When <code>mods/aurora-cak-index.txt</code> is missing or</li>
+        <li>Setup &gt; Install / Repair Aurora Loaders installs 1.73.</li>
+        <li>The app still writes the index automatically when it runs, but that is no longer</li>
+        <li>No new features; fixes only.</li>
+      </ul>
+      <div class="changelog-artifacts">
+        <p class="changelog-artifacts-label">Artifacts</p>
+        <ul>
+          <li><code>AuroraForge-NT100-Setup-2.2.19-x64.exe</code></li>
+          <li><code>AuroraForge-NT100-2.2.19-Linux-x64.tar.gz</code></li>
+          <li><code>wwe26-loader-v1.73.exe</code></li>
+          <li><code>AuroraForge-NT100-All-Source-2.2.19.zip</code></li>
+        </ul>
+      </div>
+    </article>
+    <article class="changelog-entry" id="v2-2-18">
+      <div class="changelog-head">
+        <h2>2.2.18</h2>
+        <span class="changelog-series">2-Series</span>
+        <time datetime="2026-11-19">2026-11-19</time>
+      </div>
+      <p class="changelog-lede"><strong>Bug-fix patch: Setup installs the loader, and the app writes the loader index.</strong></p>
+      <ul class="changelog-highlights">
+        <li>Setup installs or repairs the free <strong>wwe26-loader 1.72</strong> into the chosen game folder:</li>
+        <li>The app writes <code>mods/aurora-cak-index.txt</code> at startup and after loader install, so</li>
+        <li>Shared <code>_textures.tdb</code> is metadata, not a manifest conflict; real content, path and</li>
+        <li>No new features; fixes only.</li>
+      </ul>
+      <div class="changelog-artifacts">
+        <p class="changelog-artifacts-label">Artifacts</p>
+        <ul>
+          <li><code>AuroraForge-NT100-Setup-2.2.18-x64.exe</code></li>
+          <li><code>AuroraForge-NT100-2.2.18-Linux-x64.tar.gz</code></li>
+          <li><code>wwe26-loader-v1.72.exe</code></li>
+          <li><code>AuroraForge-NT100-All-Source-2.2.18.zip</code></li>
+        </ul>
+      </div>
+    </article>
+    <article class="changelog-entry" id="v3-0-37">
+      <div class="changelog-head">
+        <h2>3.0.37</h2>
+        <span class="changelog-series">3-Series</span>
+        <time datetime="2026-11-18">2026-11-18</time>
+      </div>
+      <p class="changelog-lede"><strong>Loader profile for the 2026-11-18 game patch (build 26478166).</strong></p>
+      <ul class="changelog-highlights">
+        <li>The loader recognises the 2026-11-18 game build by its exact hash, with the validated</li>
+        <li>Signature-derived profiles no longer guess the registry pointer; on a moved build that</li>
+        <li>Nothing else changed from 3.0.36.</li>
+      </ul>
+      <div class="changelog-artifacts">
+        <p class="changelog-artifacts-label">Artifacts</p>
+        <ul>
+          <li><code>AuroraForge-NT100-Setup-3.0.37-x64.exe</code></li>
+          <li><code>AuroraForge-NT100-3.0.37-Linux-x64.tar.gz</code></li>
+          <li><code>AuroraForge-WWE2K26-Loaders-Setup-3.0.37.exe</code></li>
+        </ul>
+      </div>
+    </article>
+    <article class="changelog-entry" id="v3-0-36">
+      <div class="changelog-head">
+        <h2>3.0.36</h2>
+        <span class="changelog-series">3-Series</span>
+        <time datetime="2026-11-18">2026-11-18</time>
+      </div>
+      <p class="changelog-lede"><strong>Pyro editor colours and assignments, JSFB wrapper support, and a loader that survives a Steam build shift.</strong></p>
+      <ul class="changelog-highlights">
+        <li>Custom Pyro Effects is character-first: pick a character already in ModsGoHere, see every</li>
+        <li>Pyro effects can be reassigned to any of the 594 catalogue effects and saved straight into</li>
+        <li>Universal JSFB Editor opens zlib-wrapped and short-prefixed tables, and an unreadable file now</li>
+        <li>The 2K26 loader locates its hook sites by a unique signature in the running game image, so a</li>
+        <li>The source tree&#39;s <code>check:game-build</code> command reports the installed hash, profile and Steam build</li>
+      </ul>
+      <div class="changelog-artifacts">
+        <p class="changelog-artifacts-label">Artifacts</p>
+        <ul>
+          <li><code>AuroraForge-NT100-Setup-3.0.36-x64.exe</code></li>
+          <li><code>AuroraForge-NT100-3.0.36-Linux-x64.tar.gz</code></li>
+          <li><code>AuroraForge-WWE2K26-Loaders-Setup-3.0.36.exe</code></li>
+        </ul>
+      </div>
+    </article>
+    <article class="changelog-entry" id="v3-0-35">
+      <div class="changelog-head">
+        <h2>3.0.35</h2>
+        <span class="changelog-series">3-Series</span>
+        <time datetime="2026-11-18">2026-11-18</time>
+      </div>
+      <p class="changelog-lede"><strong>The ADefs editor now lists and edits every value in a definition file, and opens stock game files.</strong></p>
+      <ul class="changelog-highlights">
+        <li>The ADefs editor lists every value the definition file carries - state fields, node fields, DTT</li>
+        <li>Stock Oodle-compressed ADefs files now open: the editor was not given the game codec, so it</li>
+        <li>Derived byte offsets are shown read only with the reason, and a value whose type or format cannot</li>
+        <li>Rename, rescale and JSON export are unchanged.</li>
+      </ul>
+      <div class="changelog-artifacts">
+        <p class="changelog-artifacts-label">Artifacts</p>
+        <ul>
+          <li><code>AuroraForge-NT100-Setup-3.0.35-x64.exe</code></li>
+          <li><code>AuroraForge-NT100-3.0.35-Linux-x64.tar.gz</code></li>
+          <li><code>AuroraForge-WWE2K26-Loaders-Setup-3.0.35.exe</code></li>
+        </ul>
+      </div>
+    </article>
+    <article class="changelog-entry" id="v3-0-34">
+      <div class="changelog-head">
+        <h2>3.0.34</h2>
+        <span class="changelog-series">3-Series</span>
+        <time datetime="2026-11-18">2026-11-18</time>
+      </div>
+      <p class="changelog-lede"><strong>Ring-announcer choice list available; the loader refuses CAKs that supply the same file.</strong></p>
+      <ul class="changelog-highlights">
+        <li>Audio Studio now shows the ring-announcer choice list instead of &quot;unavailable&quot;: the shipped</li>
+        <li>The loader refuses to mount when two enabled CAKs supply the same file, naming the file and both</li>
+        <li>Saving the mod manifest also refuses to enable two providers for the same file, so the conflict</li>
+        <li>The free Stable line is unaffected.</li>
+      </ul>
+      <div class="changelog-artifacts">
+        <p class="changelog-artifacts-label">Artifacts</p>
+        <ul>
+          <li><code>AuroraForge-NT100-Setup-3.0.34-x64.exe</code></li>
+          <li><code>AuroraForge-NT100-3.0.34-Linux-x64.tar.gz</code></li>
+          <li><code>AuroraForge-WWE2K26-Loaders-Setup-3.0.34.exe</code></li>
+        </ul>
+      </div>
+    </article>
+    <article class="changelog-entry" id="v2-2-17">
+      <div class="changelog-head">
+        <h2>2.2.17</h2>
+        <span class="changelog-series">2-Series</span>
+        <time datetime="2026-11-18">2026-11-18</time>
+      </div>
+      <p class="changelog-lede"><strong>Bug-fix patch to the frozen 2-Series line for the 2026-11-18 game patch (build 26478166).</strong></p>
+      <ul class="changelog-highlights">
+        <li>The loader recognises the 2026-11-18 game build by its exact hash, with the validated mount, signature and phase offsets.</li>
+        <li>Signature-derived profiles no longer guess the registry pointer; that data section can shift independently, so registry-dependent diagnostics stay off instead of reading an unrelated address.</li>
+        <li>Nothing else changed from 2.2.16.</li>
+      </ul>
+      <div class="changelog-artifacts">
+        <p class="changelog-artifacts-label">Artifacts</p>
+        <ul>
+          <li><code>AuroraForge-NT100-Setup-2.2.17-x64.exe</code></li>
+          <li><code>AuroraForge-NT100-2.2.17-Linux-x64.tar.gz</code></li>
+          <li><code>AuroraForge-WWE2K26-Loaders-Setup-2.2.17.exe</code></li>
+          <li><code>AuroraForge-NT100-All-Source-2.2.17.zip</code></li>
+        </ul>
+      </div>
+    </article>
+    <article class="changelog-entry" id="v2-2-16">
+      <div class="changelog-head">
+        <h2>2.2.16</h2>
+        <span class="changelog-series">2-Series</span>
+        <time datetime="2026-11-18">2026-11-18</time>
+      </div>
+      <p class="changelog-lede"><strong>Bug-fix patch to the frozen 2-Series line for the 2026-11-18 game patch.</strong> 2.2.7 remains the final feature release; this build carries fixes only.</p>
+      <ul class="changelog-highlights">
+        <li><strong>Universal JSFB Editor opens more real tables.</strong> A file that arrives as a zlib stream or with a short binary prefix is unwrapped and opened when it has a printable identifier and a resolvable root table; a genuinely unreadable file now reports its first 16 bytes and points at the CAK extractor instead of failing with <code>root offset out of bounds</code>.</li>
+        <li><strong>The 2K26 loader survives a shifted Steam build.</strong> It locates the mount hook by a unique signature in the mapped game image and derives the dependent sites from the same distances used since v1.14. An ambiguous anchor, a missing anchor or a moved signature prefix refuses to mount instead of hooking a guessed address.</li>
+        <li><strong>CAK baking stores textures headerless</strong>, matching the game&#39;s <code>.tex</code> payloads, so DDS texture replacements stay valid.</li>
+      </ul>
+      <div class="changelog-artifacts">
+        <p class="changelog-artifacts-label">Artifacts</p>
+        <ul>
+          <li><code>AuroraForge-NT100-Setup-2.2.16-x64.exe</code></li>
+          <li><code>AuroraForge-NT100-2.2.16-Linux-x64.tar.gz</code></li>
+          <li><code>AuroraForge-WWE2K26-Loaders-Setup-2.2.16.exe</code></li>
+          <li><code>AuroraForge-NT100-All-Source-2.2.16.zip</code></li>
+        </ul>
+      </div>
+    </article>
+    <article class="changelog-entry" id="v3-0-33">
+      <div class="changelog-head">
+        <h2>3.0.33</h2>
+        <span class="changelog-series">3-Series</span>
+        <time datetime="2026-11-17">2026-11-17</time>
+      </div>
+      <p class="changelog-lede">**Pyro editor: swap effects, move emissions and edit step timing. Entry Studio can edit every</p>
+      <ul class="changelog-highlights">
+        <li>Pyro Effects can open a scene or ParticleSet file, list every effect it places, swap an effect</li>
+        <li>Pyro Effects can open an interactive-entrance Sequence, read its timed steps with the placement</li>
+        <li>Positions and times are refused on records whose layout has not been verified, so a wrong-family</li>
+        <li>Entry Studio can list and edit the fields of the working entrance and victory tables with a</li>
+        <li>The free Stable line is unaffected.</li>
+      </ul>
+      <div class="changelog-artifacts">
+        <p class="changelog-artifacts-label">Artifacts</p>
+        <ul>
+          <li><code>AuroraForge-NT100-Setup-3.0.33-x64.exe</code></li>
+          <li><code>AuroraForge-NT100-3.0.33-Linux-x64.tar.gz</code></li>
+          <li><code>AuroraForge-WWE2K26-Loaders-Setup-3.0.33.exe</code></li>
+        </ul>
+      </div>
+    </article>
+    <article class="changelog-entry" id="v3-0-32">
+      <div class="changelog-head">
+        <h2>3.0.32</h2>
+        <span class="changelog-series">3-Series</span>
+        <time datetime="2026-11-17">2026-11-17</time>
+      </div>
+      <p class="changelog-lede"><strong>Audio Studio: saving a track edit writes the MusicList you are looking at.</strong></p>
+      <ul class="changelog-highlights">
+        <li>Saving a track edit could read a different MusicList from the one the picker showed and report</li>
+        <li>A backup is written before the edit and the value is read back from the saved file.</li>
+        <li>The free Stable line is unaffected.</li>
+      </ul>
+      <div class="changelog-artifacts">
+        <p class="changelog-artifacts-label">Artifacts</p>
+        <ul>
+          <li><code>AuroraForge-NT100-Setup-3.0.32-x64.exe</code></li>
+          <li><code>AuroraForge-NT100-3.0.32-Linux-x64.tar.gz</code></li>
+          <li><code>AuroraForge-WWE2K26-Loaders-Setup-3.0.32.exe</code></li>
+        </ul>
+      </div>
+    </article>
+    <article class="changelog-entry" id="v3-0-31">
+      <div class="changelog-head">
+        <h2>3.0.31</h2>
+        <span class="changelog-series">3-Series</span>
+        <time datetime="2026-11-16">2026-11-16</time>
+      </div>
+      <p class="changelog-lede"><strong>Saving a track edit in Audio Studio works again.</strong></p>
+      <ul class="changelog-highlights">
+        <li>Saving a track edit failed with &quot;readMusicList is not defined&quot;. Title, star name, cue point and type now write to</li>
+        <li>Renaming a track used the same missing reader and is fixed the same way.</li>
+        <li>Two regression tests cover both saves and fail with the original error if the reader is ever unbound again.</li>
+        <li>The free Stable line is unaffected.</li>
+      </ul>
+      <div class="changelog-artifacts">
+        <p class="changelog-artifacts-label">Artifacts</p>
+        <ul>
+          <li><code>AuroraForge-NT100-Setup-3.0.31-x64.exe</code></li>
+          <li><code>AuroraForge-NT100-3.0.31-Linux-x64.tar.gz</code></li>
+          <li><code>AuroraForge-WWE2K26-Loaders-Setup-3.0.31.exe</code></li>
+        </ul>
+      </div>
+    </article>
+    <article class="changelog-entry" id="v3-0-30">
+      <div class="changelog-head">
+        <h2>3.0.30</h2>
+        <span class="changelog-series">3-Series</span>
+        <time datetime="2026-11-16">2026-11-16</time>
+      </div>
+      <p class="changelog-lede"><strong>The access check no longer stores a personal hostname, and the membership date now controls the expiry.</strong></p>
+      <ul class="changelog-highlights">
+        <li>The app&#39;s access check goes through auroraforge.live instead of a personal account hostname, so no personal</li>
+        <li>The verifier now returns the date Patreon reports as paid through, and the app stores that date as the expiry â€”</li>
+        <li>The campaign owner&#39;s own account is kept live without a re-check, because campaign ownership has no paid-through</li>
+        <li>Sign-in works exactly as before; existing access records keep working while their entitlement is live.</li>
+        <li>The free Stable line is unaffected.</li>
+      </ul>
+      <div class="changelog-artifacts">
+        <p class="changelog-artifacts-label">Artifacts</p>
+        <ul>
+          <li><code>AuroraForge-NT100-Setup-3.0.30-x64.exe</code></li>
+          <li><code>AuroraForge-NT100-3.0.30-Linux-x64.tar.gz</code></li>
+          <li><code>AuroraForge-WWE2K26-Loaders-Setup-3.0.30.exe</code></li>
+        </ul>
+      </div>
+    </article>
+    <article class="changelog-entry" id="v3-0-29">
+      <div class="changelog-head">
+        <h2>3.0.29</h2>
+        <span class="changelog-series">3-Series</span>
+        <time datetime="2026-11-16">2026-11-16</time>
+      </div>
+      <p class="changelog-lede"><strong>The app uses your membership date, so it stops asking once that date is in the record.</strong></p>
+      <ul class="changelog-highlights">
+        <li>When the verifier returns the date the membership is paid through, the app stores that date and does not ask again</li>
+        <li>Until the verifier is updated to return that date, the record&#39;s own expiry is used, so nothing changes yet for</li>
+        <li>The free Stable line is unaffected.</li>
+      </ul>
+      <div class="changelog-artifacts">
+        <p class="changelog-artifacts-label">Artifacts</p>
+        <ul>
+          <li><code>AuroraForge-NT100-Setup-3.0.29-x64.exe</code></li>
+          <li><code>AuroraForge-NT100-3.0.29-Linux-x64.tar.gz</code></li>
+          <li><code>AuroraForge-WWE2K26-Loaders-Setup-3.0.29.exe</code></li>
+        </ul>
+      </div>
+    </article>
+    <article class="changelog-entry" id="v3-0-28">
+      <div class="changelog-head">
+        <h2>3.0.28</h2>
+        <span class="changelog-series">3-Series</span>
+        <time datetime="2026-11-16">2026-11-16</time>
+      </div>
+      <p class="changelog-lede"><strong>Access is remembered on your PC for a month.</strong></p>
+      <ul class="changelog-highlights">
+        <li>Once access is verified, the record stored on your PC keeps the app open across updates and restarts for thirty</li>
+        <li>After thirty days the app asks once and refreshes the record from your Patreon entitlement.</li>
+        <li>The free Stable line is unaffected.</li>
+      </ul>
+      <div class="changelog-artifacts">
+        <p class="changelog-artifacts-label">Artifacts</p>
+        <ul>
+          <li><code>AuroraForge-NT100-Setup-3.0.28-x64.exe</code></li>
+          <li><code>AuroraForge-NT100-3.0.28-Linux-x64.tar.gz</code></li>
+          <li><code>AuroraForge-WWE2K26-Loaders-Setup-3.0.28.exe</code></li>
+        </ul>
+      </div>
+    </article>
+    <article class="changelog-entry" id="v3-0-27">
+      <div class="changelog-head">
+        <h2>3.0.27</h2>
+        <span class="changelog-series">3-Series</span>
+        <time datetime="2026-11-16">2026-11-16</time>
+      </div>
+      <p class="changelog-lede"><strong>Clicking a track really opens its editor now.</strong></p>
+      <ul class="changelog-highlights">
+        <li>In 3.0.26 the picker rows were clickable but nothing happened: the click handler and the function that opens the</li>
+        <li>The harness test clicks the first row in the picker and requires the editor strip to appear, so a build where the</li>
+        <li>Selecting a track opens its title, star, cue and type, pre-filled; saving writes them into the workspace MusicList</li>
+      </ul>
+      <div class="changelog-artifacts">
+        <p class="changelog-artifacts-label">Artifacts</p>
+        <ul>
+          <li><code>AuroraForge-NT100-Setup-3.0.27-x64.exe</code></li>
+          <li><code>AuroraForge-NT100-3.0.27-Linux-x64.tar.gz</code></li>
+          <li><code>AuroraForge-WWE2K26-Loaders-Setup-3.0.27.exe</code></li>
+        </ul>
+      </div>
+    </article>
+    <article class="changelog-entry" id="v3-0-26">
+      <div class="changelog-head">
+        <h2>3.0.26</h2>
+        <span class="changelog-series">3-Series</span>
+        <time datetime="2026-11-15">2026-11-15</time>
+      </div>
+      <p class="changelog-lede"><strong>Click a track and edit its whole record.</strong></p>
+      <ul class="changelog-highlights">
+        <li>Music picker rows are clickable. Selecting one opens that track&#39;s own fields â€” title, star name, cue point and</li>
+        <li>This is the whole record for a track rather than a single field: the earlier rename box touched only the title, and</li>
+      </ul>
+      <div class="changelog-artifacts">
+        <p class="changelog-artifacts-label">Artifacts</p>
+        <ul>
+          <li><code>AuroraForge-NT100-Setup-3.0.26-x64.exe</code></li>
+          <li><code>AuroraForge-NT100-3.0.26-Linux-x64.tar.gz</code></li>
+          <li><code>AuroraForge-WWE2K26-Loaders-Setup-3.0.26.exe</code></li>
+        </ul>
+      </div>
+    </article>
+    <article class="changelog-entry" id="v3-0-25">
+      <div class="changelog-head">
+        <h2>3.0.25</h2>
+        <span class="changelog-series">3-Series</span>
+        <time datetime="2026-11-15">2026-11-15</time>
+      </div>
+      <p class="changelog-lede"><strong>Tracks can be renamed.</strong></p>
+      <ul class="changelog-highlights">
+        <li>Audio Studio gains <strong>Rename This Track</strong>: enter the music id and the new title; the title string inside</li>
+        <li>The title is an inline string in the record rather than a numeric field, which is why the field editor could not</li>
+      </ul>
+      <div class="changelog-artifacts">
+        <p class="changelog-artifacts-label">Artifacts</p>
+        <ul>
+          <li><code>AuroraForge-NT100-Setup-3.0.25-x64.exe</code></li>
+          <li><code>AuroraForge-NT100-3.0.25-Linux-x64.tar.gz</code></li>
+          <li><code>AuroraForge-WWE2K26-Loaders-Setup-3.0.25.exe</code></li>
+        </ul>
+      </div>
+    </article>
+    <article class="changelog-entry" id="v3-0-24">
+      <div class="changelog-head">
+        <h2>3.0.24</h2>
+        <span class="changelog-series">3-Series</span>
+        <time datetime="2026-11-15">2026-11-15</time>
+      </div>
+      <p class="changelog-lede"><strong>Records can be edited in place, and verification stops being requested at every update.</strong></p>
+      <ul class="changelog-highlights">
+        <li>Selecting a row in the audio tables turns every field into an editable box. Change the title, star, cue or any</li>
+        <li>A verified record now carries across releases â€” the app looks for any live record, not only the current version&#39;s â€”</li>
+      </ul>
+      <div class="changelog-artifacts">
+        <p class="changelog-artifacts-label">Artifacts</p>
+        <ul>
+          <li><code>AuroraForge-NT100-Setup-3.0.24-x64.exe</code></li>
+          <li><code>AuroraForge-NT100-3.0.24-Linux-x64.tar.gz</code></li>
+          <li><code>AuroraForge-WWE2K26-Loaders-Setup-3.0.24.exe</code></li>
+        </ul>
+      </div>
+    </article>
+    <article class="changelog-entry" id="v3-0-23">
+      <div class="changelog-head">
+        <h2>3.0.23</h2>
+        <span class="changelog-series">3-Series</span>
+        <time datetime="2026-11-15">2026-11-15</time>
+      </div>
+      <p class="changelog-lede"><strong>Table edits can be applied to the workspace, and the manifest explains its two lists.</strong></p>
+      <ul class="changelog-highlights">
+        <li>The audio table editor writes the change into the workspace file itself when &quot;write the change into the workspace</li>
+        <li>Mod Workshop explains its two lists in plain words, and the Audio Studio build log says the same in one line:</li>
+      </ul>
+      <div class="changelog-artifacts">
+        <p class="changelog-artifacts-label">Artifacts</p>
+        <ul>
+          <li><code>AuroraForge-NT100-Setup-3.0.23-x64.exe</code></li>
+          <li><code>AuroraForge-NT100-3.0.23-Linux-x64.tar.gz</code></li>
+          <li><code>AuroraForge-WWE2K26-Loaders-Setup-3.0.23.exe</code></li>
+        </ul>
+      </div>
+    </article>
+    <article class="changelog-entry" id="v3-0-22">
+      <div class="changelog-head">
+        <h2>3.0.22</h2>
+        <span class="changelog-series">3-Series</span>
+        <time datetime="2026-11-15">2026-11-15</time>
+      </div>
+      <p class="changelog-lede"><strong>Music entries are saved to the ModsGoHere folder set in Setup, and listed first.</strong></p>
+      <ul class="changelog-highlights">
+        <li>The build writes the appended MusicList rows to the exact file it read â€” the workspace MusicList under the</li>
+        <li>Custom entries are listed first in the music picker and marked, instead of sitting at the end of the 700-row stock</li>
+        <li>The previous workspace list is kept as a timestamped backup before it is replaced.</li>
+      </ul>
+      <div class="changelog-artifacts">
+        <p class="changelog-artifacts-label">Artifacts</p>
+        <ul>
+          <li><code>AuroraForge-NT100-Setup-3.0.22-x64.exe</code></li>
+          <li><code>AuroraForge-NT100-3.0.22-Linux-x64.tar.gz</code></li>
+          <li><code>AuroraForge-WWE2K26-Loaders-Setup-3.0.22.exe</code></li>
+        </ul>
+      </div>
+    </article>
+    <article class="changelog-entry" id="v3-0-21">
+      <div class="changelog-head">
+        <h2>3.0.21</h2>
+        <span class="changelog-series">3-Series</span>
+        <time datetime="2026-11-15">2026-11-15</time>
+      </div>
+      <p class="changelog-lede"><strong>Updates no longer ask you to verify access again while your subscription is live.</strong></p>
+      <ul class="changelog-highlights">
+        <li>The access record stored on this PC stays valid across updates until the subscription period ends. Previously every</li>
+        <li>Once the record has lapsed, Aurora asks once and refreshes it from the Patreon entitlement.</li>
+        <li>The free Stable line is unaffected; it has never required verification.</li>
+      </ul>
+      <div class="changelog-artifacts">
+        <p class="changelog-artifacts-label">Artifacts</p>
+        <ul>
+          <li><code>AuroraForge-NT100-Setup-3.0.21-x64.exe</code></li>
+          <li><code>AuroraForge-NT100-3.0.21-Linux-x64.tar.gz</code></li>
+          <li><code>AuroraForge-WWE2K26-Loaders-Setup-3.0.21.exe</code></li>
+        </ul>
+      </div>
+    </article>
+</section>
+</main>
+<footer class="site-footer section-wrap"><div class="footer-links"><a href="index.html">Home</a><a href="tutorials.html">Tutorials</a><a href="source.html">Source</a><a href="security.html">Security</a><a href="changelog.html">Changelog</a><a href="3-series.html">3-Series</a><a href="downloads/2-series/windows">Free app</a><a href="downloads/2-series/loaders">Free loaders</a><a href="https://www.patreon.com/c/dgranletmwo" target="_blank" rel="noreferrer">Patreon</a></div><small>Free 2-Series app and loaders. No Patreon or Discord required to mod.</small></footer><script src="app.js?v=20261107"></script></body></html>

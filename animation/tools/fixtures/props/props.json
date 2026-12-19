@@ -1,0 +1,534 @@
+{
+  "state_definitions": {
+    "Default": 15010,
+    "Set Up": 15001,
+    "Static": 15000,
+    "Corner": 15002,
+    "Set Up CHAIR": 15009
+  },
+  "props": [
+    {
+      "key": "CHAIR",
+      "label": [
+        "Chair",
+        "Chair_Unfolded",
+        "Chair_Folded"
+      ],
+      "prop_id": 4,
+      "states": {
+        "Set Up CHAIR": "chair.obj",
+        "Default": "ground_chair.obj"
+      }
+    },
+    {
+      "key": "TABLE",
+      "label": [
+        "Table",
+        "Table_Setup",
+        "Table_Ground"
+      ],
+      "prop_id": 5,
+      "states": {
+        "Set Up": "table.obj",
+        "Default": "ground_table.obj"
+      }
+    },
+    {
+      "key": "LADDER",
+      "label": [
+        "Ladder",
+        "Ladder_Setup",
+        "Ladder_Ground"
+      ],
+      "prop_id": 11,
+      "states": {
+        "Set Up": "ladder.obj",
+        "Default": "Ground_ladder.obj"
+      }
+    },
+    {
+      "key": "STEEL",
+      "label": [
+        "Steel Steps (upper stair)",
+        "SteelStepsUpper"
+      ],
+      "prop_id": 33,
+      "states": {
+        "Default": "upper_stair.obj"
+      }
+    },
+    {
+      "key": "KENDO",
+      "label": [
+        "Kendo Stick",
+        "KendoStick"
+      ],
+      "prop_id": 4112,
+      "states": {
+        "Default": "kendo_stick.obj"
+      }
+    },
+    {
+      "key": "TRASH",
+      "label": [
+        "Trash Can",
+        "TrashCan"
+      ],
+      "prop_id": 167,
+      "states": {
+        "Default": "Trash_Can.obj"
+      }
+    },
+    {
+      "key": "BW",
+      "label": [
+        "Barbed Wired Bat",
+        "BW_Bat"
+      ],
+      "prop_id": 4118,
+      "states": {
+        "Default": "BW_bat.obj"
+      }
+    },
+    {
+      "key": "GLASS",
+      "label": [
+        "Glass",
+        "Glass"
+      ],
+      "prop_id": 9385,
+      "states": {
+        "Default": "glass.obj"
+      }
+    },
+    {
+      "key": "LIGHTTUBE",
+      "label": [
+        "Light Tube",
+        "LightTube"
+      ],
+      "prop_id": 4116,
+      "states": {
+        "Default": "Lighttube.obj"
+      }
+    },
+    {
+      "key": "STOP",
+      "label": [
+        "Stop Sign",
+        "StopSign"
+      ],
+      "prop_id": 4322,
+      "states": {
+        "Default": "Stop_Sign.obj"
+      }
+    },
+    {
+      "key": "SAFETY",
+      "label": [
+        "Safety Cone",
+        "SafetyCone"
+      ],
+      "prop_id": 46,
+      "states": {
+        "Default": "Safety_cone.obj"
+      }
+    },
+    {
+      "key": "SHELF",
+      "label": [
+        "Shelf",
+        "Shelf"
+      ],
+      "prop_id": 9370,
+      "states": {
+        "Static": "shelve.obj"
+      }
+    },
+    {
+      "key": "SLEDGEHAMMER",
+      "label": [
+        "Sledgehammer",
+        "Sledgehammer"
+      ],
+      "prop_id": 102,
+      "states": {
+        "Default": "sledgehammer.obj"
+      }
+    },
+    {
+      "key": "BAT",
+      "label": [
+        "Bat",
+        "Bat"
+      ],
+      "prop_id": 21,
+      "states": {
+        "Default": "Bat.obj"
+      }
+    },
+    {
+      "key": "SHOVEL",
+      "label": [
+        "Shovel",
+        "Shovel"
+      ],
+      "prop_id": 4113,
+      "states": {
+        "Default": "Shovel.obj"
+      }
+    },
+    {
+      "key": "HOCKEY_STICK",
+      "label": [
+        "Hockey Stick",
+        "Hockeystick"
+      ],
+      "prop_id": 4114,
+      "states": {
+        "Default": "Hockey_Stick.obj"
+      }
+    },
+    {
+      "key": "CRUTCH",
+      "label": [
+        "Crutch",
+        "Crutch"
+      ],
+      "prop_id": 4115,
+      "states": {
+        "Default": "Crutch.obj"
+      }
+    },
+    {
+      "key": "SHOP_CART",
+      "label": [
+        "Shopping Cart",
+        "Shopping_Cart"
+      ],
+      "prop_id": 9339,
+      "states": {
+        "Default": "Shopping_Cart.obj"
+      }
+    },
+    {
+      "key": "CINDERBLOCK",
+      "label": [
+        "Cinderblock",
+        "Cinderblock"
+      ],
+      "prop_id": 4330,
+      "states": {
+        "Default": "Cinderblock.obj"
+      }
+    },
+    {
+      "key": "TB_BAG",
+      "label": [
+        "Thumbtacks bag",
+        "Thumbtacks_bag"
+      ],
+      "prop_id": 9431,
+      "states": {
+        "Default": "Thumbtacks_bag.obj"
+      }
+    },
+    {
+      "key": "BELT_PEDESTOL",
+      "label": [
+        "Belt Pedestol",
+        "Belt_pedestol"
+      ],
+      "prop_id": 9438,
+      "states": {
+        "Default": "Belt_Pedestol.obj"
+      }
+    },
+    {
+      "key": "SILLY_HAMMER",
+      "label": [
+        "Silly Hammer",
+        "Silly_hammer"
+      ],
+      "prop_id": 9429,
+      "states": {
+        "Default": "Silly_Hammer.obj"
+      }
+    },
+    {
+      "key": "ITEM_BOX",
+      "label": [
+        "Item box (BREAKS GAME)",
+        "Item_Box"
+      ],
+      "prop_id": 9428,
+      "states": {
+        "Default": "Item_Box.obj"
+      }
+    },
+    {
+      "key": "STUN_GRENADE",
+      "label": [
+        "Stun Grenade (BREAKS GAME)",
+        "Stun_grenade"
+      ],
+      "prop_id": 9430,
+      "states": {
+        "Default": "Stun_grenade.obj"
+      }
+    },
+    {
+      "key": "EQUIP_BOX",
+      "label": [
+        "Equipment box",
+        "Equip_box"
+      ],
+      "prop_id": 162,
+      "states": {
+        "Default": "Equip_Box.obj"
+      }
+    },
+    {
+      "key": "CARDBOARD_BOX",
+      "label": [
+        "Cardboard box",
+        "box"
+      ],
+      "prop_id": 114,
+      "states": {
+        "Default": "box.obj"
+      }
+    },
+    {
+      "key": "TOMBSTONE",
+      "label": [
+        "Tombstone",
+        "Tombstone"
+      ],
+      "prop_id": 9000,
+      "states": {
+        "Default": "tombstone.obj"
+      }
+    },
+    {
+      "key": "KICKABLE_ROCK",
+      "label": [
+        "Rock",
+        "Rock"
+      ],
+      "prop_id": 9500,
+      "states": {
+        "Default": "rock.obj"
+      }
+    },
+    {
+      "key": "TRASH_CAN_LID",
+      "label": [
+        "Trash Can Lid",
+        "Lid"
+      ],
+      "prop_id": 4326,
+      "states": {
+        "Default": "Lid.obj"
+      }
+    },
+    {
+      "key": "BOTTLE",
+      "label": [
+        "Bottle",
+        "Bottle"
+      ],
+      "prop_id": 58,
+      "states": {
+        "Default": "bottle.obj"
+      }
+    },
+    {
+      "key": "HHH_HAMMER",
+      "label": [
+        "HHH Hammer",
+        "HHH_Hammer"
+      ],
+      "prop_id": 2989,
+      "states": {
+        "Default": "hhh_hammer.obj"
+      }
+    },
+    {
+      "key": "JANICE",
+      "label": [
+        "Janice",
+        "Janice"
+      ],
+      "prop_id": 2996,
+      "states": {
+        "Default": "janice.obj"
+      }
+    },
+    {
+      "key": "BAKING_TRAY",
+      "label": [
+        "Baking Tray",
+        "Baking_Tray"
+      ],
+      "prop_id": 4414,
+      "states": {
+        "Default": "baking_tray.obj"
+      }
+    },
+    {
+      "key": "BARREL",
+      "label": [
+        "Barrel",
+        "Barrel"
+      ],
+      "prop_id": 4600,
+      "states": {
+        "Default": "barrel.obj"
+      }
+    },
+    {
+      "key": "GUITAR",
+      "label": [
+        "Guitar",
+        "Guitar"
+      ],
+      "prop_id": 6333,
+      "states": {
+        "Default": "guitar.obj"
+      }
+    },
+    {
+      "key": "CASKET",
+      "label": [
+        "Casket",
+        "Casket"
+      ],
+      "prop_id": 9353,
+      "states": {
+        "Default": "casket.obj"
+      }
+    },
+    {
+      "key": "LARGE_CRATE",
+      "label": [
+        "Large Crate",
+        "Large_Crate"
+      ],
+      "prop_id": 9458,
+      "states": {
+        "Default": "large_crate.obj"
+      }
+    },
+    {
+      "key": "MEDIUM_CRATE",
+      "label": [
+        "Medium Crate",
+        "Medium_Crate"
+      ],
+      "prop_id": 9459,
+      "states": {
+        "Default": "medium_crate.obj"
+      }
+    },
+    {
+      "key": "SMALL_CRATE",
+      "label": [
+        "Small Crate",
+        "Small_Crate"
+      ],
+      "prop_id": 9460,
+      "states": {
+        "Default": "small_crate.obj"
+      }
+    },
+    {
+      "key": "TWO_BY_FOUR",
+      "label": [
+        "Two By Four",
+        "Two_By_Four"
+      ],
+      "prop_id": 151,
+      "states": {
+        "Default": "two_by_four.obj"
+      }
+    },
+    {
+      "key": "APPLE",
+      "label": [
+        "Apple",
+        "Apple"
+      ],
+      "prop_id": 4121,
+      "states": {
+        "Default": "apple.obj"
+      }
+    },
+    {
+      "key": "FOOTBALL",
+      "label": [
+        "Football",
+        "Football"
+      ],
+      "prop_id": 4123,
+      "states": {
+        "Default": "football.obj"
+      }
+    },
+    {
+      "key": "MECHA_SWORD",
+      "label": [
+        "Mecha Sword",
+        "Mecha_Sword"
+      ],
+      "prop_id": 4129,
+      "states": {
+        "Default": "mecha_sword.obj"
+      }
+    },
+    {
+      "key": "LARGE_DOOR",
+      "label": [
+        "Large Door",
+        "Large_Door"
+      ],
+      "prop_id": 4412,
+      "states": {
+        "Default": "large_door.obj"
+      }
+    },
+    {
+      "key": "CHAINSAW",
+      "label": [
+        "Chainsaw",
+        "Chainsaw"
+      ],
+      "prop_id": 6072,
+      "states": {
+        "Default": "chainsaw.obj"
+      }
+    },
+    {
+      "key": "BLUDGEON_HAMMER",
+      "label": [
+        "Bludgeon Bro Hammer",
+        "Bludgeon_Bro_Hammer"
+      ],
+      "prop_id": 6346,
+      "states": {
+        "Default": "bludgeon_hammer.obj"
+      }
+    },
+    {
+      "key": "BEER_CAN",
+      "label": [
+        "Beer Can",
+        "Beer_Can"
+      ],
+      "prop_id": 9464,
+      "states": {
+        "Default": "beer_can.obj"
+      }
+    }
+  ]
+}

@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; font-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'none'">
+<title>AuroraForge - Audio Studio</title>
+<link rel="stylesheet" href="assets/css/style.css?v=20260805-r160g">
+<link rel="stylesheet" href="assets/css/aurora-crystal.css">
+<style>
+  .as-grid { display: grid; grid-template-columns: minmax(520px, 1.3fr) minmax(440px, 1fr); gap: 14px; align-items: start; }
+  @media (max-width: 1280px) { .as-grid { grid-template-columns: 1fr; } }
+  .as-row { display: flex; gap: 8px; align-items: center; margin-bottom: 8px; flex-wrap: wrap; }
+  .as-row input[type=text], .as-row input[type=number], .as-row select, .as-field input { background: var(--code-bg); border: 1px solid var(--crystal-line); border-radius: 7px; color: var(--text); padding: 6px 9px; font: inherit; }
+  .as-folder-line { display: flex; gap: 8px; align-items: center; margin-bottom: 7px; }
+  .as-folder-line input { flex: 1; background: var(--code-bg); border: 1px solid var(--crystal-line); border-radius: 7px; color: var(--text-dim); padding: 6px 9px; font: inherit; font-size: 12.5px; }
+  .as-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--red); margin-right: 6px; }
+  .as-dot.ok { background: #43c07a; }
+  .as-table { max-height: 430px; overflow: auto; border: 1px solid var(--crystal-line); border-radius: 10px; background: var(--code-bg); }
+  .as-table table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .as-table th, .as-table td { text-align: left; padding: 6px 10px; border-bottom: 1px solid rgba(215,221,224,.07); white-space: nowrap; }
+  .as-table th { color: var(--text-mute); font-weight: 600; position: sticky; top: 0; background: var(--surface2); }
+  .as-table tr.custom td { color: #f0c96a; }
+  .as-track { border: 1px solid var(--crystal-line); border-radius: 10px; padding: 10px 11px; margin-bottom: 10px; background: var(--surface2); }
+  .as-track .name { font-family: Consolas, monospace; font-size: 13px; color: var(--text); margin-bottom: 9px; word-break: break-all; }
+  .as-track .fields { display: grid; grid-template-columns: 1fr 1fr; gap: 9px 10px; }
+  .as-track .fields > div { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+  .as-track .fields label { color: var(--text-mute); font-size: 11px; text-transform: uppercase; letter-spacing: .06em; }
+  .as-track .fields input { background: var(--code-bg); border: 1px solid var(--crystal-line); border-radius: 6px; color: var(--text); padding: 7px 9px; font: inherit; font-size: 13px; width: 100%; box-sizing: border-box; }
+  .as-track .fields .as-remove { justify-content: flex-end; }
+  .as-log { font-family: Consolas, monospace; font-size: 12px; background: var(--code-bg); border: 1px solid var(--crystal-line); border-radius: 10px; padding: 9px; height: 150px; overflow: auto; white-space: pre-wrap; margin-top: 8px; color: var(--text-dim); }
+  .as-muted { color: var(--text-mute); font-size: 12px; }
+</style>
+</head>
+<body class="desktop-studio-shell">
+<div class="app-shell">
+  <aside class="app-sidebar">
+    <div class="app-brand"><div class="app-mark app-mark-logo"><img src="assets/img/aurora-forge-mark.png" alt="AuroraForge logo"></div><div><div class="app-brand-title">AuroraForge</div><div class="app-brand-sub">by VikingStudios</div></div></div>
+    <nav class="app-side-nav" aria-label="Primary app navigation">
+      <a class="app-nav-link" href="setup.html"><span class="nav-ico">☷</span><span><strong>Setup</strong><small>Games and folders</small></span></a>
+      <a class="app-nav-link active" href="not-tribute.html"><span class="nav-ico">◈</span><span><strong>The Furnace</strong><small>Editors and tools</small></span></a>
+      <a class="app-nav-link" href="about.html"><span class="nav-ico">ⓘ</span><span><strong>About</strong><small>Build and boundaries</small></span></a>
+    </nav>
+    <div class="app-sidebar-card"><div class="mini-label">Audio Studio</div><strong>Import · Assign · Build</strong><span>Add and edit custom entrance music with the verified loader pipeline.</span></div>
+  </aside>
+  <main class="app-main">
+    <section class="app-topbar"><div><div class="eyebrow">AuroraForge · Tools</div><h1>Audio Studio — Custom Music</h1><p class="sub">Import audio, assign it to a custom music slot, edit the title and star shown in the game picker, then build the package, the MusicList CAK, and the mods manifest.</p></div></section>
+    <div class="wrap app-wrap">
+
+      <section class="ai-panel app-panel">
+        <div class="section-label" style="margin-top:0;">Folders</div>
+        <div class="as-folder-line"><span class="as-dot" id="dotGameFolder"></span><input id="cfgGameFolder" readonly placeholder="Your WWE 2K26 game folder"><button class="ai-btn secondary" type="button" data-cfg="gameFolder">Choose</button></div>
+        <div class="as-folder-line"><span class="as-dot" id="dotModsFolder"></span><input id="cfgModsFolder" readonly placeholder="Game mods folder (defaults to <game>\mods)"><button class="ai-btn secondary" type="button" data-cfg="modsFolder">Choose</button></div>
+        <div class="as-folder-line"><span class="as-dot" id="dotMusicListSource"></span><input id="cfgMusicListSource" readonly placeholder="MusicList base"><button class="ai-btn secondary" type="button" id="chooseMusicList">Use existing...</button><button class="ai-btn secondary" type="button" id="newMusicList">Create new...</button></div>
+        <div class="as-folder-line"><span class="as-dot" id="dotFfmpegPath"></span><span class="as-muted">FFmpeg is included with AuroraForge. No install or folder choice is needed.</span></div>
+        <div class="as-muted">Build copies the bundled MusicList.jsfb into your work folder, appends your custom rows there, and bakes the edited copy into <b>CustomMusic.cak</b> in your mods folder. Later builds read that CAK back so added and edited tracks accumulate. Nothing is written to the app files.</div>
+      </section>
+
+      <section class="ai-panel app-panel" hidden>
+        <div class="section-label" style="margin-top:0;">Existing Wwise packages</div>
+        <div class="as-row"><button class="ai-btn secondary" id="inspectPackageBtn" type="button">Inspect a .pck</button><span class="as-muted">Read-only inventory of an existing AKPK package: languages, bank/sound tables, WEM ids, sizes, and payload offsets. Only the header region is read, so multi-gigabyte commentary and ring-announcer packages are safe.</span></div>
+        <div class="as-row"><button class="ai-btn" id="importPackageBtn" type="button" disabled>Import into &lt;game&gt;\sound</button><span class="as-muted">Copies the package byte-for-byte, records a hash receipt, and appends it to the mods manifest package order. It is never decoded, rewritten, or renamed.</span></div>
+        <div id="packageSummary" class="as-log" style="height:190px" hidden></div>
+      </section>
+
+      <section class="ai-panel app-panel" hidden>
+        <div class="section-label" style="margin-top:0;">Commentary and voice-event categories</div>
+        <div class="as-row"><button class="ai-btn secondary" id="inspectQueryBtn" type="button">Read a bank/query file</button><button class="ai-btn secondary" id="inspectEventsBtn" type="button">Read an event-name list</button><span class="as-muted">Reads the Wwise bank configuration (commentary, ring announcer, superstar VO, crowd chants) and plain event-name catalogs. Aurora reports the categories, their audio folders, and the event families; it does not author banks.</span></div>
+        <div id="querySummary" class="as-log" style="height:230px" hidden></div>
+      </section>
+
+      <div class="as-grid">
+        <section class="ai-panel app-panel">
+          <div class="section-label" style="margin-top:0;">Music picker rows <span class="as-muted" id="musicCounts"></span></div>
+          <div class="as-table" id="musicTable"><table><thead><tr><th>ID</th><th>Title</th><th>Star</th><th>Cue</th></tr></thead><tbody id="musicRows"></tbody></table></div>
+        </section>
+
+        <section class="ai-panel app-panel">
+          <div class="section-label" style="margin-top:0;">Custom tracks</div>
+          <div class="as-row"><button class="ai-btn" id="addFilesBtn" type="button">Add Audio Files</button><span class="as-muted">MP3, WAV, FLAC, OGG, M4A — encoded to Wwise Opus on build.</span></div>
+          <div id="tracks"></div>
+          <p class="as-muted" style="margin:10px 0 0"><strong>In development.</strong> Renaming a track id and editing a track in place ship in the 3-Series. They are shown here disabled so the page matches the development layout; nothing in them can be used in this build.</p>
+<div class="as-row" style="margin-top:10px">
+<label class="as-muted" for="renameMusicId">Rename track id</label>
+<input id="renameMusicId" type="number" min="3000" step="1" placeholder="e.g. 3000" style="width:110px" disabled>
+<label class="as-muted" for="renameTitle">New title</label>
+<input id="renameTitle" type="text" placeholder="Title shown in game" style="width:260px" disabled>
+<button class="ai-btn secondary" id="renameTrackBtn" type="button" disabled>Rename This Track</button>
+</div>
+<div class="as-row" id="trackEditor" style="display:none;flex-wrap:wrap;gap:8px;margin-top:10px">
+<span class="as-muted">Editing track <strong id="trackEditorId"></strong></span>
+<label class="as-muted" for="trackEditTitle">Title</label><input id="trackEditTitle" type="text" style="width:240px" disabled>
+<label class="as-muted" for="trackEditStar">Star</label><input id="trackEditStar" type="text" style="width:160px" disabled>
+<label class="as-muted" for="trackEditCue">Cue</label><input id="trackEditCue" type="number" step="0.01" style="width:90px" disabled>
+<label class="as-muted" for="trackEditType">Type</label><input id="trackEditType" type="number" style="width:70px" disabled>
+<button class="ai-btn secondary" id="trackEditSave" type="button" disabled>Save this track</button>
+<button class="ai-btn secondary" id="trackEditCancel" type="button" disabled>Cancel</button>
+</div>
+<div class="as-row" style="margin-top:10px"><button class="ai-btn secondary" id="buildBtn" type="button">Build &amp; Stage</button><span class="as-muted" id="buildHint"></span></div>
+          <div class="as-log" id="log"></div>
+        </section>
+      </div>
+
+      <section class="ai-panel app-panel" hidden>
+        <div class="section-label" style="margin-top:0;">Slot registration <span class="as-muted">offline registration only — nothing here proves in-game visibility</span></div>
+        <div class="as-muted">Confirmed custom audio slot ranges and their first free slot. Occupied slots are read from your custom sound packages and the MusicList rows; nothing is written until you use a button below.</div>
+
+        <div class="section-label" style="margin-top:12px;">Registered slot ranges <span class="as-muted" id="slotCatalogHint"></span></div>
+        <div class="as-table" id="slotCatalogTable"><table><thead><tr><th>Category</th><th>Base</th><th>Slots</th><th>Next free</th></tr></thead><tbody id="slotCatalogRows"></tbody></table></div>
+        <div class="as-row" style="margin-top:10px"><button class="ai-btn secondary" id="refreshSlotsBtn" type="button">Refresh slot catalog</button><span class="as-muted">Re-reads the current packages and tables.</span></div>
+        <div class="as-log" id="slotCatalogLog" style="height:130px" hidden></div>
+
+        <div class="section-label" style="margin-top:14px;">Allocate slots</div>
+        <div class="as-row">
+          <label class="as-muted" for="slotAllocateCategory">Category</label>
+          <select id="slotAllocateCategory"></select>
+          <label class="as-muted" for="slotAllocateCount">How many</label>
+          <input id="slotAllocateCount" type="number" min="1" step="1" value="1" style="width:90px">
+          <button class="ai-btn secondary" id="slotAllocateBtn" type="button">Find free slots</button>
+          <span class="as-muted">Checks for collisions and reports the exact refusal instead of guessing.</span>
+        </div>
+        <div class="as-log" id="slotAllocationLog" style="height:170px" hidden></div>
+
+        <div class="section-label" style="margin-top:14px;">Register ring-announcer choice</div>
+        <div class="as-row">
+          <label class="as-muted" for="announcerName">Name</label>
+          <input id="announcerName" type="text" placeholder="Name spoken by the ring announcer" style="min-width:260px">
+          <label class="as-muted" for="announcerChoiceIndex">Choice index</label>
+          <input id="announcerChoiceIndex" type="number" min="0" max="255" step="1" placeholder="auto" style="width:90px">
+          <label class="as-muted" for="announcerSdbId">SDB id</label>
+          <input id="announcerSdbId" type="number" min="1" step="1" placeholder="auto" style="width:110px">
+        </div>
+        <div class="as-row">
+          <label class="as-muted"><input id="announcerDryRun" type="checkbox" checked style="vertical-align:-2px"> Dry run (check only, write nothing)</label>
+          <button class="ai-btn secondary" id="announcerRegisterBtn" type="button">Register choice</button>
+          <span class="as-muted">Appends one Audio/RingAnnouncer.jsfb row and writes the name into the shared ModsGoHere/Sdb/ENG.sdb. Sound content and in-game playback are not created.</span>
+        </div>
+        <div class="as-log" id="announcerLog" style="height:210px" hidden></div>
+      </section>
+
+      <section class="ai-panel app-panel" hidden>
+        <div class="section-label">Music, sound-bank and soundtrack tables</div>
+        <p class="as-muted">Read <code>Audio/MusicList.jsfb</code>, <code>Audio/Generated/BnkPckData.jsfb</code> and <code>MSC/Global/Soundtracks.jsfb</code>. Field copies and duplicated rows are written to files you choose; the source folder is never modified.</p>
+        <div class="as-row">
+          <button class="ai-btn secondary" id="audTablesChooseRoot" type="button">Choose folder…</button>
+          <button class="ai-btn" id="audTablesLoad" type="button">Load audio tables</button>
+          <select id="audTablesTable">
+            <option value="Audio/MusicList.jsfb">MusicList</option>
+            <option value="Audio/Generated/BnkPckData.jsfb">BnkPckData</option>
+            <option value="MSC/Global/Soundtracks.jsfb">Soundtracks</option>
+          </select>
+          <span class="as-muted" id="audTablesSummary"></span>
+        </div>
+        <div style="max-height:320px;overflow:auto;border:1px solid #2a3a4a;border-radius:8px">
+          <table style="width:100%;border-collapse:collapse;font-size:12px">
+            <thead><tr><th style="text-align:left;padding:6px 8px">#</th><th style="text-align:left;padding:6px 8px">Identity</th><th style="text-align:left;padding:6px 8px">Fields</th></tr></thead>
+            <tbody id="audTablesRows"><tr><td colspan="3" style="padding:8px">Load the audio tables to list rows.</td></tr></tbody>
+          </table>
+        </div>
+        <div class="as-row">
+          <label class="as-muted" for="audTablesNewId">New identity for duplicate</label>
+          <input id="audTablesNewId" type="number" min="1" step="1" placeholder="e.g. 40000" style="width:120px">
+          <button class="ai-btn secondary" id="audTablesDuplicate" type="button" disabled>Duplicate selected row…</button>
+        </div>
+        <div id="audTablesDetail" class="as-muted">Select a row to inspect its fields.</div>
+        <div class="as-row">
+          <label class="as-muted" for="audTablesField">Field</label>
+          <input id="audTablesField" type="text" readonly style="width:120px">
+          <label class="as-muted" for="audTablesValue">New value</label>
+          <input id="audTablesValue" type="text" placeholder="decimal, 0x hex, or f:1.5" style="width:150px">
+          <button class="ai-btn secondary" id="audTablesSave" type="button" disabled>Save edited copy…</button>
+        </div>
+        <div class="copy-status" id="audTablesStatus" role="status"></div>
+      </section>
+
+    </div>
+    <footer class="app-footer">AuroraForge · VikingStudios · Audio Studio</footer>
+  </main>
+</div>
+<script src="assets/js/app-config-loader.js?v=20260805-r160g"></script>
+<script src="assets/js/desktop-bridge.js?v=20260805-r160g"></script>
+<script src="assets/js/audio-studio-page.js?v=20261108"></script>
+<script src="assets/js/audio-tables.js"></script>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AuroraForge - ADEFS Editor</title>
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="desktop-studio-shell">
+<div class="app-shell">
+  <aside class="app-sidebar">
+    <div class="app-brand"><div class="app-mark app-mark-logo"><img src="assets/img/aurora-forge-mark.png" alt="AuroraForge logo"></div><div><div class="app-brand-title">AuroraForge</div><div class="app-brand-sub">mods workspace</div></div></div>
+    <nav class="app-side-nav" aria-label="Primary app navigation">
+      <a class="app-nav-link" href="setup.html"><span class="nav-ico">☷</span><span><strong>Setup</strong><small>Games and folders</small></span></a>
+      <a class="app-nav-link active" href="not-tribute.html"><span class="nav-ico">◈</span><span><strong>The Furnace</strong><small>Editors and tools</small></span></a>
+      <a class="app-nav-link" href="about.html"><span class="nav-ico">ⓘ</span><span><strong>About</strong><small>Build and boundaries</small></span></a>
+    </nav>
+  </aside>
+  <main class="app-main">
+    <section class="app-topbar"><div><div class="eyebrow">The Furnace · Entrances and animation</div><h1>ADEFS Editor</h1><p class="sub">Open an ADEFS definition file, read its graphs, edit any of its field values, export them as JSON, and write a validated copy with a renamed identity or a rescaled end frame. The source file is never overwritten.</p></div></section>
+    <div class="wrap app-wrap">
+      <section class="ai-panel app-panel">
+        <div class="section-label" style="margin-top:0;">File</div>
+        <div class="ai-actions">
+          <button class="ai-btn" id="adefsOpen" type="button">Open ADEFS file</button>
+          <button class="ai-btn secondary" id="adefsExport" type="button" disabled>Export report JSON</button>
+        </div>
+        <p id="adefsFile" class="muted">No ADEFS file selected.</p>
+        <pre id="adefsReport" style="white-space:pre-wrap;overflow:auto;max-height:40vh"></pre>
+      </section>
+
+      <section class="ai-panel app-panel">
+        <div class="section-label">Rename identity</div>
+        <p>Rewrites the definition name inside a copy. Use the exact current name shown above.</p>
+        <p><input id="adefsFrom" type="text" placeholder="current identity name" style="width:100%"></p>
+        <p><input id="adefsTo" type="text" placeholder="new identity name" style="width:100%"></p>
+        <div class="ai-actions"><button class="ai-btn secondary" id="adefsRename" type="button" disabled>Save renamed copy</button></div>
+      </section>
+
+      <section class="ai-panel app-panel">
+        <div class="section-label">Rescale end frame</div>
+        <p>Rewrites the definition's end frame and matching triggers in a copy. Leave a note of the original value before you change it.</p>
+        <p><input id="adefsEnd" type="number" min="1" step="1" placeholder="new end frame" style="width:100%"></p>
+        <div class="ai-actions"><button class="ai-btn secondary" id="adefsRescale" type="button" disabled>Save rescaled copy</button></div>
+      </section>
+
+      <section class="ai-panel app-panel">
+        <div class="section-label">Edit field values</div>
+        <p>Every value the definition file carries is listed here: the state fields, node fields, DTT entries, event values and argument values. Change any of them, then save a copy. Values keep their own type, and nothing is added, removed or renamed. Byte offsets and catalog sizes are recomputed on save, so they are shown as read only.</p>
+        <p id="adefsFieldNotice" class="muted"></p>
+        <p><input id="adefsFieldFilter" type="text" placeholder="Filter by path or value" style="width:100%"></p>
+        <p id="adefsFieldCount" class="muted">Open a file to list its values.</p>
+        <div style="max-height:45vh;overflow:auto;border:1px solid rgba(255,255,255,0.12);border-radius:6px">
+          <table style="width:100%;border-collapse:collapse;font-size:12px">
+            <thead><tr><th style="text-align:left;padding:6px;position:sticky;top:0;background:#141a22">Field</th><th style="text-align:left;padding:6px;position:sticky;top:0;background:#141a22">Original</th><th style="text-align:left;padding:6px;position:sticky;top:0;background:#141a22">Value</th></tr></thead>
+            <tbody id="adefsFieldRows"></tbody>
+          </table>
+        </div>
+        <div class="ai-actions"><button class="ai-btn secondary" id="adefsSaveFields" type="button" disabled>Save edited copy</button></div>
+      </section>
+
+      <div id="adefsStatus" class="copy-status" role="status"></div>
+    </div>
+    <footer class="app-footer">AuroraForge · VikingStudios</footer>
+  </main>
+</div>
+<script src="assets/js/desktop-bridge.js"></script>
+<script src="assets/js/adefs-editor.js"></script>
+</body>
+</html>

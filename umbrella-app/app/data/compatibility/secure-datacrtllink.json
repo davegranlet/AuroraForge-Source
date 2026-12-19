@@ -1,0 +1,11 @@
+{
+  "schema": "aurora-forge-secure-datacrtllink-compatibility-v1",
+  "loaderVersion": "2.2.8 (Steam 2026-10-28 profile)",
+  "hostExecutable": "WWE2K26_x64.exe",
+  "gameExeSha256": "7F9C2461BDB4A662D8A25012BAEAEC73CE0C7F0429C6B77395BBE9232F63FDD5",
+  "testedSteamBuildId": "Steam 2026-10-28",
+  "dllSha256": "A5D055CD41284CCB96E9388B8BECD6C78A5CAA323FFD4B6E1260BA0683F7585B",
+  "releaseZipSha256": "18CDF60F8336A6A920159464A2A6A559CD750DD35763BB20779957B55B7E69A3",
+  "releaseUrl": "https://github.com/davegranlet/AuroraForge-FREE-Stable/releases/tag/v2.2.8",
+  "directDownloadUrl": "https://github.com/davegranlet/AuroraForge-FREE-Stable/releases/download/v2.2.8/Secure-DataCtrlLink-WWE2K26-2.2.8.zip"
+}

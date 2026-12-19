@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; font-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'none'">
+<title>AuroraForge — Setup</title>
+<link rel="stylesheet" href="assets/css/style.css?v=20260726-r160d">
+  <link rel="stylesheet" href="assets/css/aurora-crystal.css">
+<style>
+  .validation-result { display:flex; flex-direction:column; gap:4px; padding:10px 12px; margin:8px 0; border:1px solid var(--crystal-line,rgba(120,180,255,.18)); border-radius:10px; background:rgba(255,255,255,.02); }
+  .validation-result strong { font-size:13px; overflow-wrap:anywhere; }
+  .validation-result span { color:var(--text-mute,#9aa4b2); font-size:12px; }
+  .validation-result.pass { border-color:rgba(72,214,125,.35); }
+  .validation-result.fail { border-color:rgba(255,99,99,.4); }
+  .validation-result .ai-btn { align-self:flex-start; margin-top:6px; }
+  .validation-result.ready { flex-direction:row; align-items:flex-start; gap:10px; cursor:pointer; }
+  .validation-result.ready > span { display:flex; flex-direction:column; gap:2px; min-width:0; }
+  .validation-result.ready > input { flex:none; margin-top:3px; }
+</style>
+</head>
+<body class="desktop-studio-shell">
+<div class="app-shell">
+  <aside class="app-sidebar">
+    <div class="app-brand"><div class="app-mark app-mark-logo"><img src="assets/img/aurora-forge-mark.png" alt="AuroraForge logo"></div><div><div class="app-brand-title">AuroraForge</div><div class="app-brand-sub">by VikingStudios</div></div></div>
+    <nav class="app-side-nav" aria-label="Primary app navigation">
+      <a class="app-nav-link active" href="setup.html"><span class="nav-ico">☷</span><span><strong>Setup</strong><small>Games and folders</small></span></a>
+      <a class="app-nav-link" href="not-tribute.html"><span class="nav-ico">◈</span><span><strong>The Furnace</strong><small>Editors and tools</small></span></a>
+      <a class="app-nav-link" href="about.html"><span class="nav-ico">ⓘ</span><span><strong>About</strong><small>Build and boundaries</small></span></a>
+    </nav>
+    <div class="app-sidebar-card"><div class="mini-label">Setup</div><strong>Choose · Check · Save</strong><span>Keep every location in one place.</span></div>
+  </aside>
+  <main class="app-main">
+    <section class="app-topbar"><div><div class="eyebrow">AuroraForge · App Setup</div><h1>Setup</h1><p class="sub">Choose storage, game, and supported creative-program locations, then check that AuroraForge can find them.</p></div></section>
+    <div class="wrap app-wrap">
+      <div id="setupStatus" class="copy-status"></div>
+      <div id="toolCenterStatus" class="copy-status"></div>
+
+      <section class="ai-panel app-panel hub-section" id="mods-folder">
+        <div class="section-label" style="margin-top:0;">Your mods folder</div>
+        <h2>One folder for everything</h2>
+        <p>Point AuroraForge at the folder your mods live in. Opening, editing, checking and restoring all happen there, so there is no project to create and nothing else to set up.</p>
+        <p id="modsFolderState" class="muted">Checking your mods folder…</p>
+        <div class="ai-actions">
+          <button class="ai-btn" id="modsChooseFolder" type="button">Choose mods folder</button>
+          <button class="ai-btn secondary" id="modsCreateFolder" type="button">Create mods folder&hellip;</button>
+          <button class="ai-btn secondary" id="modsOpenFolder" type="button">Open folder</button>
+          <button class="ai-btn secondary" id="modsBackupNow" type="button">Back up now</button>
+          <button class="ai-btn secondary" id="modsVerify" type="button">Check my mods</button>
+        </div>
+        <div id="modsStatus" class="copy-status" role="status"></div>
+
+        <div class="section-label">Restore points</div>
+        <p>AuroraForge saves a restore point automatically when your folder changes. Restoring first saves what you have now, so a restore can itself be undone.</p>
+        <div id="modsBackupList" class="validation-results"><div class="validation-result neutral"><strong>No restore points yet.</strong><span>They are created automatically, or press Back up now.</span></div></div>
+
+        <div class="section-label">Folder check</div>
+        <p>Checks every CAK in the folder with the same reader the editors use, so a broken download or a renamed file is reported before you load the game.</p>
+        <div id="modsVerifyResult" class="validation-results"><div class="validation-result neutral"><strong>Not checked yet.</strong><span>Press Check my mods.</span></div></div>
+      </section>
+
+      <section class="ai-panel app-panel hub-section" id="game-locations">
+        <div class="section-label" style="margin-top:0;">WWE 2K26 and WWE 2K25 locations</div>
+        <h2>Choose the game folder</h2>
+        <p>Select the folder containing the WWE 2K26 executable, and the WWE 2K25 folder if you mod that game. AuroraForge uses them for safe game checks, archive selection, and the game-owned decompression library.</p>
+        <div id="gameLocationGrid" class="tool-config-grid"></div>
+        <div class="section-label">Aurora loader</div>
+        <p>The free Aurora loader is what mounts CAK mods. In WWE 2K26 it also mounts custom music. Install or repair it here in one step; it is the same loader offered as a free download, copied into this game folder with a backup of anything it replaces. Close the game first.</p>
+        <div class="ai-actions"><select class="ai-input" id="setupLoaderGame" aria-label="Game for the Aurora loader" style="max-width:220px"><option value="wwe2k26">WWE 2K26</option><option value="wwe2k25">WWE 2K25</option></select><button class="ai-btn" id="setupInstallLoaders" type="button">Install / Repair Aurora Loaders</button><button class="ai-btn secondary" id="setupCheckAuroraLoader" type="button">Check Loader Files</button></div>
+        <div id="auroraLoaderReport" class="validation-results"><div class="validation-result neutral"><strong>Not checked yet.</strong><span>Choose the game folder, then install or check the loader.</span></div></div>
+      </section>
+
+      <div id="importGateModal" class="import-gate-modal" hidden role="dialog" aria-modal="true" aria-labelledby="importGateTitle">
+        <div class="import-gate-card">
+          <div class="import-gate-bang" aria-hidden="true">!</div>
+          <div class="section-label">Backup and import previous mods</div>
+          <h2 id="importGateTitle">Do you wish to backup and import mods from previous tools?</h2>
+          <p id="importGateText" class="import-gate-text">CAK mods are already present in this game folder. Aurora can take a verified backup, copy eligible CAKs into <code>imports</code>, scan them, and report every conflict before anything is imported.</p>
+          <div id="importGateProgress" class="import-gate-progress" hidden></div>
+          <div id="importGateReport" class="import-gate-report"></div>
+          <div class="import-gate-actions">
+            <button class="ai-btn import-gate-primary" id="importGatePrimary" type="button">Backup &amp; import</button>
+            <button class="ai-btn secondary" id="importGateSecondary" type="button">Skip for now</button>
+            <button class="ai-btn secondary" id="importGateTertiary" type="button" hidden>Close</button>
+          </div>
+          <div id="importGateStatus" class="copy-status import-gate-status" role="status"></div>
+        </div>
+      </div>
+
+      <section class="ai-panel app-panel hub-section" id="mod-caks">
+        <div class="section-label" style="margin-top:0;">Mod CAKs</div>
+        <h2>Choose which CAKs the loader mounts</h2>
+        <p>Every <code>.cak</code> in the game's <code>mods</code> folder, with the ones the loader will mount ticked. Saving writes <code>mods\manifest.json</code>: it backs up the old file, refuses a shared-file conflict, verifies the write and refreshes the loader index. No hand-editing.</p>
+        <p id="modCaksPath" class="muted">Choose the WWE 2K26 game folder above.</p>
+        <div id="modCaksList" class="validation-results"><div class="validation-result neutral"><strong>Nothing loaded yet.</strong><span>Press Refresh list.</span></div></div>
+        <div class="ai-actions">
+          <button class="ai-btn secondary" id="modCaksRefresh" type="button">Refresh list</button>
+          <button class="ai-btn secondary" id="modCaksResolve" type="button" disabled>Resolve duplicates</button>
+          <button class="ai-btn" id="modCaksSave" type="button" disabled>Save enabled mods</button>
+        </div>
+        <div id="modCaksStatus" class="copy-status" role="status"></div>
+      </section>
+
+      <section class="ai-panel app-panel hub-section" id="mod-imports">
+        <div class="section-label" style="margin-top:0;">Imports</div>
+        <h2>Import older CAKs or loose mod folders</h2>
+        <ol class="setup-list">
+          <li><strong>Create an imports folder in your game folder.</strong> Setup creates <code>&lt;game&gt;\imports</code> when it installs the loaders; if it is missing, create it yourself.</li>
+          <li><strong>Place old .cak files or loose mod folders in it.</strong> Loose Tribute/CAE folders, model/attire folders and archives are inspected child by child; the imports folder itself is never treated as one mod.</li>
+          <li><strong>Point the app at that folder.</strong> It is selected automatically; use Choose imports folder only if you keep them somewhere else.</li>
+          <li><strong>Click Scan imports.</strong></li>
+          <li><strong>Read the per-child report.</strong> Accepted CAKs can be ticked and imported. Convertible CAE children offer a plan action. Must-ask, unsupported-adapter and extract-archive children are reported with the next step; nothing is modified during the scan.</li>
+        </ol>
+        <p id="importFolderPath" class="muted">No import folder chosen.</p>
+        <div class="ai-field">
+          <label for="importMode">Import mode</label>
+          <select id="importMode" class="ai-input" aria-describedby="importModeHelp">
+            <option value="additive" selected>Additive (recommended) — new entries, shared SDB/table merge</option>
+            <option value="overwrite">Overwrite — overwrites stock paths (explicit opt-in)</option>
+          </select>
+          <p id="importModeHelp" class="muted">Additive keeps stock files and registers new entries. Overwrite replaces the exact paths in the source and is only for users who explicitly need it.</p>
+        </div>
+        <div class="ai-field">
+          <label class="check-row"><input id="importBackup" type="checkbox" checked disabled> Back up mods before importing (required, verified)</label>
+          <label class="check-row" id="importOverwriteConsentRow" hidden><input id="importOverwriteConsent" type="checkbox"> I understand overwrite mode replaces files at their original stock/mod paths</label>
+        </div>
+        <div class="ai-actions">
+          <button class="ai-btn secondary" id="importChooseFolder" type="button">Choose imports folder</button>
+          <button class="ai-btn secondary" id="importScan" type="button" disabled>Scan imports</button>
+          <button class="ai-btn" id="importCommit" type="button" disabled>Import ticked CAKs (additive)</button>
+        </div>
+        <div id="importList" class="validation-results"><div class="validation-result neutral"><strong>Nothing scanned yet.</strong><span>Choose a folder, then scan it.</span></div></div>
+        <div id="importStatus" class="copy-status" role="status"></div>
+      </section>
+
+      <section class="ai-panel app-panel hub-section" id="preferences">
+        <div class="section-label" style="margin-top:0;">App preferences</div>
+        <h2>Choose your normal defaults</h2>
+        <div class="ai-grid">
+          <div class="ai-field"><label for="setupDefaultSize">Default Texture Size</label><select id="setupDefaultSize"><option value="1024">1024 × 1024</option><option value="2048" selected>2048 × 2048</option><option value="4096">4096 × 4096</option></select></div>
+          <div class="ai-field"><label for="setupHelpLevel">Help Style</label><select id="setupHelpLevel"><option value="beginner" selected>Simple step-by-step help</option><option value="advanced">Show advanced reference first</option></select></div>
+          <div class="ai-field"><label class="check-row"><input id="setupConfirmFileActions" type="checkbox" checked> Ask before important file actions</label></div>
+          <div class="ai-field"><label class="check-row"><input id="setupRememberSection" type="checkbox" checked> Remember my last main section</label></div>
+        </div>
+        <div class="ai-actions"><button class="ai-btn" id="setupSavePreferences" type="button">Save Preferences</button><button class="ai-btn secondary" id="setupResetPreferences" type="button">Reset Preferences</button></div>
+      </section>
+
+      <section class="ai-panel good-panel app-panel hub-section" id="setup-check">
+        <div class="section-label" style="margin-top:0;">Setup summary</div>
+        <h2>Ready to work?</h2>
+        <pre id="setupAppInfo" class="mini-output">Checking setup…</pre>
+        <div class="ai-actions"><a class="ai-btn" href="project-manager.html">Open Projects</a><a class="ai-btn secondary" href="creative-studios.html">Open Creative Studios</a></div>
+      </section>
+    </div>
+    <footer class="app-footer">AuroraForge · VikingStudios · Setup</footer>
+  </main>
+</div>
+<script src="assets/js/main.js?v=20260726-r160d"></script>
+<script src="assets/js/app-config-loader.js?v=20260726-r160d"></script>
+<script src="assets/js/desktop-bridge.js?v=20260726-r160d"></script>
+<script src="assets/js/desktop-app.js?v=20260726-r160d"></script>
+<script src="assets/js/tool-center.js?v=20260726-r160d"></script>
+<script src="assets/js/setup-import-render.js?v=20261204-r363"></script>
+<script src="assets/js/setup.js?v=20261204-r363"></script>
+</body>
+</html>
+

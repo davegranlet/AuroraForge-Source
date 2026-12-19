@@ -1,0 +1,608 @@
+{
+ "source": "UI/Projects/ShowAssets/showassets/locator_0681_ARMAGEDDON_08.jsfb",
+ "sourceSha256": "580B5068AABD1D2CD5DDA451D7E0061A1DB4CFD809BFBF9F0B0FBC037D9832E3",
+ "function": "Deserialize_ShowAssets_26",
+ "oracle": "FXEngine.dll !Deserialize_ShowAssets_26 (reference only)",
+ "project_show_assets": [
+  {
+   "identifier": "dummy_0",
+   "location": {},
+   "dimension": {
+    "x": 256,
+    "y": 256
+   },
+   "scale": {
+    "x": 1,
+    "y": 1
+   },
+   "rotation": {},
+   "color": {},
+   "gradient_offset": {
+    "y": 1
+   },
+   "gradient_color": {
+    "r": 0,
+    "g": 0,
+    "b": 0
+   },
+   "slug_drop_shadow_offset": {
+    "x": 0.009999999776482582,
+    "y": 0.009999999776482582
+   },
+   "slug_drop_shadow_color": {
+    "r": 0,
+    "g": 0,
+    "b": 0
+   },
+   "unk_24": {
+    "y": 1
+   },
+   "unk_25": {
+    "r": 0,
+    "g": 0,
+    "b": 0
+   },
+   "unk_30": {
+    "x": 1,
+    "y": 1
+   },
+   "unk_47": {
+    "r": 0,
+    "g": 0,
+    "b": 0
+   },
+   "show_assets": [
+    {
+     "identifier": "Scene00",
+     "location": {},
+     "dimension": {
+      "x": 1920,
+      "y": 1080
+     },
+     "scale": {
+      "x": 1,
+      "y": 1
+     },
+     "rotation": {},
+     "skew": {},
+     "color": {},
+     "gradient_offset": {
+      "y": 1
+     },
+     "gradient_color": {
+      "r": 0,
+      "g": 0,
+      "b": 0
+     },
+     "slug_drop_shadow_offset": {
+      "x": 0.009999999776482582,
+      "y": 0.009999999776482582
+     },
+     "slug_drop_shadow_color": {
+      "r": 0,
+      "g": 0,
+      "b": 0
+     },
+     "unk_24": {
+      "y": 1
+     },
+     "unk_25": {
+      "r": 0,
+      "g": 0,
+      "b": 0
+     },
+     "unk_29": {},
+     "unk_30": {
+      "x": 1,
+      "y": 1
+     },
+     "unk_47": {
+      "r": 0,
+      "g": 0,
+      "b": 0
+     },
+     "show_assets": [
+      {
+       "identifier": "Movie",
+       "location": {},
+       "dimension": {
+        "x": 1920,
+        "y": 1080
+       },
+       "scale": {
+        "x": 1,
+        "y": 1
+       },
+       "rotation": {},
+       "skew": {},
+       "color": {},
+       "gradient_offset": {
+        "y": 1
+       },
+       "gradient_color": {
+        "r": 0,
+        "g": 0,
+        "b": 0
+       },
+       "slug_drop_shadow_offset": {
+        "x": 0.009999999776482582,
+        "y": 0.009999999776482582
+       },
+       "slug_drop_shadow_color": {
+        "r": 0,
+        "g": 0,
+        "b": 0
+       },
+       "unk_24": {
+        "y": 1
+       },
+       "unk_25": {
+        "r": 0,
+        "g": 0,
+        "b": 0
+       },
+       "unk_29": {},
+       "unk_30": {
+        "x": 1,
+        "y": 1
+       },
+       "unk_47": {
+        "r": 0,
+        "g": 0,
+        "b": 0
+       },
+       "show_assets": [
+        {
+         "asset_path": "17518955148907620273",
+         "identifier": "Movie1",
+         "asset_type": "Movie",
+         "location": {},
+         "dimension": {
+          "x": 1920,
+          "y": 1080
+         },
+         "scale": {
+          "x": 1,
+          "y": 1
+         },
+         "rotation": {},
+         "skew": {},
+         "color": {},
+         "gradient_offset": {
+          "y": 1
+         },
+         "gradient_color": {
+          "r": 0,
+          "g": 0,
+          "b": 0
+         },
+         "slug_drop_shadow_offset": {
+          "x": 0.009999999776482582,
+          "y": 0.009999999776482582
+         },
+         "slug_drop_shadow_color": {
+          "r": 0,
+          "g": 0,
+          "b": 0
+         },
+         "unk_24": {
+          "y": 1
+         },
+         "unk_25": {
+          "r": 0,
+          "g": 0,
+          "b": 0
+         },
+         "unk_29": {},
+         "unk_30": {
+          "x": 1,
+          "y": 1
+         },
+         "unk_47": {
+          "r": 0,
+          "g": 0,
+          "b": 0
+         },
+         "show_assets": []
+        }
+       ]
+      },
+      {
+       "identifier": "FontRoot",
+       "location": {
+        "x": 1285.333251953125,
+        "y": -235.0000457763672
+       },
+       "dimension": {},
+       "scale": {
+        "x": 1,
+        "y": 1
+       },
+       "rotation": {},
+       "skew": {},
+       "color": {},
+       "gradient_offset": {
+        "y": 1
+       },
+       "gradient_color": {
+        "r": 0,
+        "g": 0,
+        "b": 0
+       },
+       "slug_drop_shadow_offset": {
+        "x": 0.009999999776482582,
+        "y": 0.009999999776482582
+       },
+       "slug_drop_shadow_color": {
+        "r": 0,
+        "g": 0,
+        "b": 0
+       },
+       "unk_24": {
+        "y": 1
+       },
+       "unk_25": {
+        "r": 0,
+        "g": 0,
+        "b": 0
+       },
+       "unk_29": {
+        "x": 0.5,
+        "y": 0.5,
+        "z": 0.5
+       },
+       "unk_30": {
+        "x": 1,
+        "y": 1
+       },
+       "unk_47": {
+        "r": 0,
+        "g": 0,
+        "b": 0
+       },
+       "unk_48": 1,
+       "show_assets": [
+        {
+         "identifier": "1Line",
+         "location": {},
+         "dimension": {},
+         "scale": {
+          "x": 1,
+          "y": 1
+         },
+         "rotation": {},
+         "skew": {},
+         "color": {},
+         "gradient_offset": {
+          "y": 1
+         },
+         "gradient_color": {
+          "r": 0,
+          "g": 0,
+          "b": 0
+         },
+         "slug_drop_shadow_offset": {
+          "x": 0.009999999776482582,
+          "y": 0.009999999776482582
+         },
+         "slug_drop_shadow_color": {
+          "r": 0,
+          "g": 0,
+          "b": 0
+         },
+         "unk_24": {
+          "y": 1
+         },
+         "unk_25": {
+          "r": 0,
+          "g": 0,
+          "b": 0
+         },
+         "unk_29": {
+          "x": 0.5,
+          "y": 0.5,
+          "z": 0.5
+         },
+         "unk_30": {
+          "x": 1,
+          "y": 1
+         },
+         "unk_31": 0,
+         "unk_47": {
+          "r": 0,
+          "g": 0,
+          "b": 0
+         },
+         "show_assets": [
+          {
+           "asset_path": "5793922490973552560",
+           "identifier": "Name1",
+           "asset_type": "Font",
+           "location": {
+            "x": -227.33334350585938,
+            "y": 316.6666564941406
+           },
+           "dimension": {
+            "x": 296.00006103515625,
+            "y": 135.3333282470703
+           },
+           "scale": {
+            "x": 1,
+            "y": 1
+           },
+           "rotation": {},
+           "skew": {},
+           "color": {
+            "g": 1,
+            "b": 2
+           },
+           "text_alignment": "Center",
+           "enable_text_gradient": true,
+           "text_wrap": 2,
+           "slug_font_point_size": 29,
+           "unk_15": 0.8999999761581421,
+           "unk_17": 1,
+           "gradient_offset": {
+            "y": 1
+           },
+           "gradient_color": {
+            "r": 0,
+            "g": 0,
+            "b": 0
+           },
+           "enable_slug_font_drop_shadow": true,
+           "slug_drop_shadow_offset": {},
+           "slug_drop_shadow_color": {},
+           "unk_23": 1,
+           "unk_24": {
+            "y": 1
+           },
+           "unk_25": {
+            "r": 0,
+            "g": 0,
+            "b": 0
+           },
+           "unk_29": {
+            "x": 0.5,
+            "y": 0.5,
+            "z": 0.5
+           },
+           "unk_30": {
+            "x": 0.47999998927116394,
+            "y": 0.47999998927116394
+           },
+           "unk_34": 1,
+           "text_leading": 0,
+           "unk_47": {
+            "r": 0,
+            "g": 0,
+            "b": 0
+           },
+           "show_assets": [],
+           "asset_details": []
+          }
+         ],
+         "asset_details": []
+        },
+        {
+         "identifier": "2Line",
+         "location": {},
+         "dimension": {},
+         "scale": {
+          "x": 1,
+          "y": 1
+         },
+         "rotation": {},
+         "skew": {},
+         "color": {},
+         "gradient_offset": {
+          "y": 1
+         },
+         "gradient_color": {
+          "r": 0,
+          "g": 0,
+          "b": 0
+         },
+         "slug_drop_shadow_offset": {
+          "x": 0.009999999776482582,
+          "y": 0.009999999776482582
+         },
+         "slug_drop_shadow_color": {
+          "r": 0,
+          "g": 0,
+          "b": 0
+         },
+         "unk_24": {
+          "y": 1
+         },
+         "unk_25": {
+          "r": 0,
+          "g": 0,
+          "b": 0
+         },
+         "unk_29": {
+          "x": 0.5,
+          "y": 0.5,
+          "z": 0.5
+         },
+         "unk_30": {
+          "x": 1,
+          "y": 1
+         },
+         "unk_47": {
+          "r": 0,
+          "g": 0,
+          "b": 0
+         },
+         "show_assets": [
+          {
+           "asset_path": "5793922490973552560",
+           "identifier": "Name1",
+           "asset_type": "Font",
+           "location": {
+            "x": -188,
+            "y": 332
+           },
+           "dimension": {
+            "x": 353.3333435058594,
+            "y": 108.66666412353516
+           },
+           "scale": {
+            "x": 1,
+            "y": 1
+           },
+           "rotation": {},
+           "skew": {},
+           "color": {
+            "g": 1,
+            "b": 2
+           },
+           "enable_text_gradient": true,
+           "text_wrap": 2,
+           "slug_font_point_size": 28,
+           "unk_15": 1,
+           "unk_17": 1,
+           "gradient_offset": {
+            "y": 1
+           },
+           "gradient_color": {
+            "r": 0,
+            "g": 0,
+            "b": 0
+           },
+           "enable_slug_font_drop_shadow": true,
+           "slug_drop_shadow_offset": {},
+           "slug_drop_shadow_color": {},
+           "unk_23": 1,
+           "unk_24": {
+            "y": 1
+           },
+           "unk_25": {
+            "r": 0,
+            "g": 0,
+            "b": 0
+           },
+           "unk_29": {
+            "x": 0.5,
+            "y": 0.5,
+            "z": 0.5
+           },
+           "unk_30": {
+            "x": 0.4000000059604645,
+            "y": 0.4000000059604645
+           },
+           "unk_34": 1,
+           "text_leading": 0,
+           "unk_47": {
+            "r": 0,
+            "g": 0,
+            "b": 0
+           },
+           "show_assets": [],
+           "asset_details": []
+          },
+          {
+           "asset_path": "5793922490973552560",
+           "identifier": "Name2",
+           "asset_type": "Font",
+           "location": {
+            "x": -218,
+            "y": 290.6666564941406
+           },
+           "dimension": {
+            "x": 290,
+            "y": 60
+           },
+           "scale": {
+            "x": 1,
+            "y": 1
+           },
+           "rotation": {},
+           "skew": {},
+           "color": {
+            "g": 1,
+            "b": 2
+           },
+           "enable_text_gradient": true,
+           "slug_font_point_size": 29,
+           "unk_17": 1,
+           "gradient_offset": {
+            "y": 1
+           },
+           "gradient_color": {
+            "r": 0,
+            "g": 0,
+            "b": 0
+           },
+           "enable_slug_font_drop_shadow": true,
+           "slug_drop_shadow_offset": {},
+           "slug_drop_shadow_color": {},
+           "unk_23": 1,
+           "unk_24": {
+            "y": 1
+           },
+           "unk_25": {
+            "r": 0,
+            "g": 0,
+            "b": 0
+           },
+           "unk_29": {
+            "x": 0.5,
+            "y": 0.5,
+            "z": 0.5
+           },
+           "unk_30": {
+            "x": -0.699999988079071,
+            "y": 0.30000001192092896
+           },
+           "unk_34": 1,
+           "text_leading": 0,
+           "unk_47": {
+            "r": 0,
+            "g": 0,
+            "b": 0
+           },
+           "show_assets": [],
+           "asset_details": []
+          }
+         ],
+         "asset_details": []
+        }
+       ],
+       "asset_details": [
+        {
+         "data_type": "Extra_Asset",
+         "data": {
+          "asset_path": "5793922490973552560",
+          "unk_1": {},
+          "unk_11": 2,
+          "unk_12": {
+           "x": 0.03999999910593033,
+           "y": 0.03999999910593033
+          },
+          "unk_13": {
+           "g": 97,
+           "b": 0
+          },
+          "unk_14": {}
+         }
+        }
+       ]
+      }
+     ],
+     "asset_details": []
+    }
+   ],
+   "asset_details": [
+    {
+     "data_type": "Animation",
+     "data": {
+      "show_animations_jsfb": "12519872767762399944",
+      "id": 698582385
+     }
+    }
+   ]
+  }
+ ],
+ "nothing": {}
+}

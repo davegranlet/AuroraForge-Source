@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<title>AuroraForge - Hide and Unlock</title>
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/aurora-crystal.css">
+<style>
+  .hl-row { display:grid; grid-template-columns: 90px 90px 150px 1fr; gap:8px; align-items:center; padding:4px 6px; border-bottom:1px solid rgba(255,255,255,.06); font-size:12px; }
+  .hl-row.header { font-weight:700; color:var(--text-mute,#9aa4b2); border-bottom:1px solid rgba(255,255,255,.14); }
+  .hl-input { width:130px; background:#12161d; color:#e6e9ef; border:1px solid rgba(255,255,255,.14); border-radius:6px; padding:3px 6px; font-family:ui-monospace,Consolas,monospace; }
+  .hl-input.changed { border-color:#e8c84a; }
+  .hl-section { margin-bottom:10px; border:1px solid rgba(255,255,255,.1); border-radius:10px; padding:8px 10px; }
+  .hl-section summary { cursor:pointer; font-weight:700; }
+  .hl-scroll { max-height:340px; overflow:auto; margin-top:6px; }
+  .hl-ref { color:#7a7a99; }
+</style>
+</head>
+<body class="desktop-studio-shell">
+<div class="app-shell">
+  <aside class="app-sidebar">
+    <div class="app-brand"><div class="app-mark app-mark-logo"><img src="assets/img/aurora-forge-mark.png" alt="AuroraForge logo"></div><div><div class="app-brand-title">AuroraForge</div><div class="app-brand-sub">by VikingStudios</div></div></div>
+    <nav class="app-side-nav" aria-label="Primary app navigation">
+      <a class="app-nav-link" href="setup.html"><span class="nav-ico">☷</span><span><strong>Setup</strong><small>Games and folders</small></span></a>
+      <a class="app-nav-link active" href="not-tribute.html"><span class="nav-ico">◈</span><span><strong>The Furnace</strong><small>Editors and tools</small></span></a>
+      <a class="app-nav-link" href="about.html"><span class="nav-ico">ⓘ</span><span><strong>About</strong><small>Build and boundaries</small></span></a>
+    </nav>
+    <div class="app-sidebar-card"><div class="mini-label">Hide and Unlock</div><strong>One file</strong><span>Hide/Unlock table, opened as sections and entries you can edit.</span></div>
+  </aside>
+  <main class="app-main">
+    <section class="app-topbar"><div><div class="eyebrow">AuroraForge · Editor</div><h1>Hide and Unlock</h1><p class="sub">Open a HideCtrlData table, browse its tables and fields, change values, and save a new copy. The original file is never overwritten and structure is read-only.</p></div></section>
+    <div class="wrap app-wrap">
+      <section class="ai-panel app-panel">
+        <div class="section-label" style="margin-top:0;">Step 1 — open</div>
+        <div class="ai-actions">
+          <button class="ai-btn" id="hlOpen" type="button">Open .hidelink.jsfb</button>
+          <button class="ai-btn" id="hlUnlock" type="button" disabled>Unlock — write new copy</button>
+          <button class="ai-btn secondary" id="hlSave" type="button" disabled>Save new copy</button>
+        </div>
+        <p id="hlFile" class="muted">No file open.</p>
+        <div id="hlStatus" class="copy-status" role="status"></div>
+      </section>
+      <section class="ai-panel app-panel">
+        <div class="section-label">Tables and fields</div>
+        <div id="hlSections"><div class="validation-result neutral"><strong>Nothing open.</strong><span>Open a .hidelink.jsfb to list its tables.</span></div></div>
+      </section>
+      <section class="ai-panel app-panel">
+        <div class="section-label">What this does and does not do</div>
+        <p>Values are written at their original width, so a save can never change the file's structure. References are shown but not editable. Saving writes a <strong>new</strong> file you choose; nothing is installed and nothing is baked.</p>
+        <p class="muted">A save with no changes produces a byte-identical copy — that is checked before it reports success.</p>
+      </section>
+    </div>
+    <footer class="app-footer">AuroraForge · VikingStudios · Hide and Unlock</footer>
+  </main>
+</div>
+<script src="assets/js/desktop-bridge.js"></script>
+<script src="assets/js/hidelink-editor.js"></script>
+</body>
+</html>

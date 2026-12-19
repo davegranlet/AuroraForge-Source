@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<title>AuroraForge — Match Type Editor</title>
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/aurora-crystal.css">
+<style>
+  .mt-summary { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; margin:14px 0; }
+  .mt-summary div { padding:13px 14px; border:1px solid var(--crystal-line); border-radius:10px; background:var(--surface2); }
+  .mt-summary strong { display:block; font-size:20px; overflow-wrap:anywhere; }
+  .mt-summary span { color:var(--text-mute); font-size:11px; text-transform:uppercase; letter-spacing:.06em; }
+  .mt-actions { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin:12px 0; }
+  .mt-table { max-height:440px; overflow:auto; border:1px solid var(--crystal-line); border-radius:10px; }
+  .mt-table table { width:100%; border-collapse:collapse; font-size:12px; }
+  .mt-table th,.mt-table td { padding:7px 9px; border-bottom:1px solid var(--crystal-line); text-align:left; }
+  .mt-table th { position:sticky; top:0; background:var(--surface2); z-index:1; }
+  .mt-table tbody tr { cursor:pointer; }
+  .mt-table tbody tr:hover { background:rgba(129,217,255,.08); }
+  .mt-table tbody tr.active { background:rgba(129,217,255,.14); }
+  .mt-code { font-family:Consolas,monospace; font-size:12px; color:var(--text-dim); overflow-wrap:anywhere; }
+  .mt-detail { margin-top:12px; padding:12px 14px; border:1px solid var(--crystal-line); border-radius:10px; background:var(--code-bg); display:none; }
+  .mt-detail.open { display:block; }
+  .mt-detail h3 { margin:0 0 6px; font-size:14px; }
+  .mt-detail table { width:100%; border-collapse:collapse; font-size:12px; margin-bottom:10px; }
+  .mt-detail th,.mt-detail td { padding:5px 8px; border-bottom:1px solid var(--crystal-line); text-align:left; }
+  .mt-detail tbody tr { cursor:pointer; }
+  .mt-detail tbody tr:hover { background:rgba(129,217,255,.08); }
+  .mt-edit { margin-top:14px; padding-top:12px; border-top:1px solid var(--crystal-line); }
+  .mt-badge { display:inline-flex; padding:3px 9px; border-radius:999px; font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.04em; background:#173a4a; color:#81d9ff; }
+</style>
+</head>
+<body class="desktop-studio-shell">
+<div class="app-shell">
+  <aside class="app-sidebar">
+    <div class="app-brand"><div class="app-mark app-mark-logo"><img src="assets/img/aurora-forge-mark.png" alt="AuroraForge logo"></div><div><div class="app-brand-title">AuroraForge</div><div class="app-brand-sub">by VikingStudios</div></div></div>
+    <nav class="app-side-nav" aria-label="Primary app navigation">
+      <a class="app-nav-link" href="setup.html"><span class="nav-ico">☷</span><span><strong>Setup</strong><small>Games and folders</small></span></a>
+      <a class="app-nav-link active" href="not-tribute.html"><span class="nav-ico">◈</span><span><strong>The Furnace</strong><small>Editors and tools</small></span></a>
+      <a class="app-nav-link" href="about.html"><span class="nav-ico">ⓘ</span><span><strong>About</strong><small>Build and boundaries</small></span></a>
+    </nav>
+    <div class="app-sidebar-card"><div class="mini-label">Match rules</div><strong>Every in-game match type</strong><span>Read the composition and rule for each row, then inspect every option field on the three parallel tables.</span></div>
+  </aside>
+  <main class="app-main">
+    <section class="app-topbar"><div><div class="eyebrow">AuroraForge · Match rules</div><h1>Match Type and Options Editor</h1><p class="sub">Read every in-game match type from GameTypeData, TagRuleData and MatchCreatorTables at once, with the composition and rule names resolved through ENG.sdb.</p></div></section>
+    <div class="wrap app-wrap">
+      <section class="ai-panel app-panel">
+        <div class="section-label" style="margin-top:0;">Folder</div>
+        <p class="mt-code mt-muted">Choose the mods or BakeMe folder that contains <b>Rules/GameTypeData.jsfb</b>, <b>Rules/TagRuleData.jsfb</b> and <b>MatchCreator/MatchCreatorTables.jsfb</b>. Aurora reads them only; nothing is written into that folder.</p>
+        <div class="mt-actions">
+          <button class="ai-btn" id="mtChooseRoot" type="button">Choose folder…</button>
+          <button class="ai-btn secondary" id="mtLoad" type="button">Load match types</button>
+          <button class="ai-btn secondary" id="mtExport" type="button" disabled>Export report…</button>
+          <span class="mt-code" id="mtRoot">no folder chosen</span>
+        </div>
+        <div class="mt-summary">
+          <div><span>Match types</span><strong id="mtCount">—</strong></div>
+          <div><span>Named rows</span><strong id="mtNamed">—</strong></div>
+          <div><span>SDB codec</span><strong id="mtCodec">—</strong></div>
+          <div><span>SDB records</span><strong id="mtSdbCount">—</strong></div>
+        </div>
+        <div class="mt-code" id="mtSdb">No ENG.sdb read yet.</div>
+      </section>
+
+      <section class="ai-panel app-panel">
+        <div class="section-label" style="margin-top:0;">In-game match types</div>
+        <div class="mt-actions">
+          <input id="mtFilter" type="search" placeholder="filter by composition, rule or id" style="min-width:280px">
+          <span class="mt-badge">read only</span>
+        </div>
+        <div class="mt-table" id="mtTableWrap">
+          <table><thead><tr><th>#</th><th>ID</th><th>Composition</th><th>Rule</th><th>Named fields</th></tr></thead><tbody id="mtRows"></tbody></table>
+        </div>
+        <div class="mt-detail" id="mtDetail">
+          <h3 id="mtDetailTitle">Select a match type</h3>
+          <div id="mtDetailBody"></div>
+          <div class="mt-edit">
+            <h3>Edit a field into a new copy</h3>
+            <p class="mt-code">Click any field row above, enter a new value, and save. Aurora writes only that field into a copy you choose, then re-reads it and confirms the source table is unchanged.</p>
+            <div class="mt-actions">
+              <label class="mt-code">table <input id="mtEditTable" type="text" readonly style="width:190px"></label>
+              <label class="mt-code">field <input id="mtEditField" type="text" readonly style="width:60px"></label>
+              <label class="mt-code">width <input id="mtEditWidth" type="text" readonly style="width:50px"></label>
+              <label class="mt-code">new value <input id="mtEditValue" type="text" placeholder="decimal, 0x hex, or f:1.5" style="width:150px"></label>
+              <button class="ai-btn" id="mtEditSave" type="button" disabled>Save edited copy…</button>
+            </div>
+            <div class="mt-code" id="mtEditInfo">no field selected</div>
+          </div>
+        </div>
+        <div class="copy-status" id="mtStatus" role="status"></div>
+      </section>
+
+      <section class="ai-panel app-panel">
+        <div class="section-label" style="margin-top:0;">Add a match type</div>
+        <p class="mt-code">Creates the new row in all three parallel tables and adds its two names to an ENG.sdb copy, inside an empty output folder you choose. The source folder is not modified.</p>
+        <div class="mt-actions">
+          <label class="mt-code">template row <input id="mtAppTemplate" type="text" inputmode="numeric" style="width:80px"></label>
+          <label class="mt-code">new id <input id="mtAppId" type="text" inputmode="numeric" style="width:80px"></label>
+          <label class="mt-code">composition <input id="mtAppComposition" type="text" placeholder="ONE ON ONE" style="width:160px"></label>
+          <label class="mt-code">rule <input id="mtAppRule" type="text" placeholder="NORMAL" style="width:130px"></label>
+          <button class="ai-btn" id="mtAppend" type="button">Choose output folder and create…</button>
+        </div>
+        <div class="copy-status" id="mtAppendStatus" role="status"></div>
+      </section>
+    </div>
+    <footer class="app-footer">AuroraForge · VikingStudios · Match Type Editor</footer>
+  </main>
+</div>
+<script src="assets/js/desktop-bridge.js"></script>
+<script src="assets/js/match-type-editor.js"></script>
+</body>
+</html>

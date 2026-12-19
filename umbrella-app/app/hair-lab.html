@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; font-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'none'">
+<title>AuroraForge - Hair Lab</title>
+<link rel="stylesheet" href="assets/css/style.css?v=20261202-hairlab">
+<link rel="stylesheet" href="assets/css/aurora-crystal.css">
+<style>
+  .hl-grid { display: grid; grid-template-columns: repeat(3, minmax(150px, 1fr)); gap: 10px 14px; align-items: end; }
+  @media (max-width: 980px) { .hl-grid { grid-template-columns: repeat(2, minmax(140px, 1fr)); } }
+  .hl-field { display: grid; gap: 4px; }
+  .hl-field label { font-size: 12px; color: var(--text-dim); }
+  .hl-field input[type=number], .hl-field input[type=text] { background: var(--code-bg); border: 1px solid var(--crystal-line); border-radius: 7px; color: var(--text); padding: 6px 9px; font: inherit; width: 100%; }
+  .hl-table-shell { max-height: 520px; overflow: auto; border: 1px solid var(--crystal-line); border-radius: 10px; }
+  .hl-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  .hl-table th { position: sticky; top: 0; z-index: 1; background: var(--surface2); color: var(--text-dim); text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--crystal-line); white-space: nowrap; }
+  .hl-table td { padding: 5px 8px; border-bottom: 1px solid rgba(215,221,224,.07); vertical-align: middle; }
+  .hl-table tr:hover td { background: rgba(255,255,255,.025); }
+  .hl-table .num { width: 66px; }
+  .hl-table input[type=number] { width: 66px; background: var(--code-bg); border: 1px solid var(--crystal-line); border-radius: 5px; color: var(--text); padding: 3px 5px; font: inherit; font-size: 12px; }
+  .hl-table input[type=checkbox] { accent-color: var(--accent, #5cc8ff); }
+  .hl-file { font-family: Consolas, monospace; font-size: 11.5px; color: var(--text-mute); }
+  .hl-badge { display: inline-block; padding: 1px 7px; border-radius: 9px; font-size: 10.5px; background: var(--surface2); border: 1px solid var(--crystal-line); color: var(--text-dim); }
+  .hl-log { font-family: Consolas, monospace; font-size: 12px; background: var(--code-bg); border: 1px solid var(--crystal-line); border-radius: 10px; padding: 9px; height: 190px; overflow: auto; white-space: pre-wrap; color: var(--text-dim); }
+  .hl-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 10px; }
+  .hl-muted { color: var(--text-mute); font-size: 12px; }
+  .hl-danger { color: #ff9b9b; }
+  .hl-ok { color: #6fda9b; }
+</style>
+</head>
+<body class="desktop-studio-shell">
+<div class="app-shell">
+  <aside class="app-sidebar">
+    <div class="app-brand"><div class="app-mark app-mark-logo"><img src="assets/img/aurora-forge-mark.png" alt="AuroraForge logo"></div><div><div class="app-brand-title">AuroraForge</div><div class="app-brand-sub">by VikingStudios</div></div></div>
+    <nav class="app-side-nav" aria-label="Primary app navigation">
+      <a class="app-nav-link" href="setup.html"><span class="nav-ico">&#9881;</span><span><strong>Setup</strong><small>Games and folders</small></span></a>
+      <a class="app-nav-link active" href="not-tribute.html"><span class="nav-ico">&#9733;</span><span><strong>The Furnace</strong><small>Editors and tools</small></span></a>
+      <a class="app-nav-link" href="about.html"><span class="nav-ico">&#9432;</span><span><strong>About</strong><small>Build and boundaries</small></span></a>
+    </nav>
+    <div class="app-sidebar-card"><div class="mini-label">Hair Lab</div><strong>Native YCL collision</strong><span>Batch the roster or tune one model. Backups and read-back verification are always on.</span></div>
+  </aside>
+  <main class="app-main">
+    <section class="app-topbar">
+      <div>
+        <div class="eyebrow">AuroraForge &middot; Characters</div>
+        <h1>Hair Lab</h1>
+        <p class="sub">Scan your extracted 2K25/2K26 Characters folder, make hair collision thicker for every character at once, or give one model its own settings. Writes go to the YCL collision records with timestamped backups and a read-back check.</p>
+      </div>
+    </section>
+    <div class="wrap app-wrap">
+
+      <section class="ai-panel app-panel">
+        <div class="section-label" style="margin-top:0;">1 &middot; Folder</div>
+        <div class="hl-actions" style="margin-top:0;">
+          <input class="ai-input" id="hlRoot" type="text" placeholder="Extracted Characters folder, for example D:\WWE26-mods\extracts\Characters" style="flex:1 1 420px;">
+          <button class="ai-btn secondary" id="hlChoose" type="button">Choose Folder</button>
+          <button class="ai-btn" id="hlScan" type="button">Scan Hair</button>
+        </div>
+        <p class="hl-muted" id="hlScanSummary">No folder scanned yet.</p>
+      </section>
+
+      <section class="ai-panel app-panel">
+        <div class="section-label" style="margin-top:0;">2 &middot; Collision hardness</div>
+        <p class="hl-muted">Radius scale enlarges every collision shape. Skin margin adds thickness in centimetres. These two values are written into the native YCL. Iterations, mesh collision and friction are saved into the Blender profile for hair-lay baking.</p>
+        <div class="hl-grid">
+          <div class="hl-field"><label for="hlScale">Radius scale</label><input id="hlScale" type="number" min="0.25" max="3" step="0.05" value="1.10"></div>
+          <div class="hl-field"><label for="hlMargin">Skin margin (cm)</label><input id="hlMargin" type="number" min="0" max="10" step="0.1" value="0.5"></div>
+          <div class="hl-field"><label for="hlIterations">Solver iterations</label><input id="hlIterations" type="number" min="1" max="8" step="1" value="3"></div>
+          <div class="hl-field"><label for="hlMeshMargin">Body-mesh margin (cm)</label><input id="hlMeshMargin" type="number" min="0" max="10" step="0.1" value="0.5"></div>
+          <div class="hl-field"><label for="hlFriction">Collision friction</label><input id="hlFriction" type="number" min="0" max="1" step="0.05" value="0.20"></div>
+          <label class="hl-field" style="grid-template-columns:auto 1fr; align-items:center; gap:8px;"><input id="hlMesh" type="checkbox" checked><span>Body-mesh collision in Blender profile</span></label>
+        </div>
+        <div class="hl-actions">
+          <button class="ai-btn secondary" id="hlPreview" type="button" disabled>Preview Selected</button>
+          <button class="ai-btn" id="hlApplySelected" type="button" disabled>Apply to Selected</button>
+          <button class="ai-btn" id="hlApplyAll" type="button" disabled>Apply to All Hair</button>
+          <button class="ai-btn secondary" id="hlExport" type="button" disabled>Export Blender Profiles</button>
+        </div>
+        <p class="hl-muted">Every write creates a <code>.hairlab-backup-YYYYMMDD-HHMMSS</code> file beside the YCL and verifies the new values before replacing it. Applying again compounds the inflation; restore the backup or re-extract before a second pass.</p>
+      </section>
+
+      <section class="ai-panel app-panel">
+        <div class="section-label" style="margin-top:0;">3 &middot; Hair models</div>
+        <div class="hl-actions" style="margin-top:0;">
+          <input class="ai-input" id="hlSearch" type="search" placeholder="Filter by character, attire or file" style="max-width:340px;">
+          <label class="hl-muted"><input id="hlSelectAll" type="checkbox"> Select all</label>
+          <span class="hl-muted" id="hlCount">0 hair YCLs</span>
+        </div>
+        <div class="hl-table-shell">
+          <table class="hl-table">
+            <thead>
+              <tr><th></th><th>Character</th><th>Attire</th><th>File</th><th>Shapes</th><th>Box / Cap</th><th>Version</th><th>Override</th><th>Scale</th><th>Margin cm</th></tr>
+            </thead>
+            <tbody id="hlRows"><tr><td colspan="10" class="hl-muted">Scan a folder to list hair YCLs.</td></tr></tbody>
+          </table>
+        </div>
+        <p class="hl-muted" id="hlTableNote">Overrides are stored per YCL path. Leave an override unchecked to use the global values above.</p>
+      </section>
+
+      <section class="ai-panel app-panel">
+        <div class="section-label" style="margin-top:0;">4 &middot; Report</div>
+        <div class="hl-log" id="hlLog">Hair Lab ready.</div>
+        <p class="hl-muted">Native YCL collision only. This does not bake hair animation, edit the hair mesh, or change hair stiffness/damping inside the game. Those stay in the Blender hair workflow.</p>
+      </section>
+
+    </div>
+  </main>
+</div>
+<script src="assets/js/desktop-bridge.js?v=20261202-hairlab"></script>
+<script src="assets/js/hair-lab-page.js?v=20261202-hairlab"></script>
+</body>
+</html>

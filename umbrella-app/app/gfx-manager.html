@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<title>AuroraForge — GFX Manager</title>
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/aurora-crystal.css">
+<style>
+  .gfx-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(270px,1fr)); gap:12px; }
+  .gfx-row { padding:14px; border:1px solid var(--crystal-line); border-radius:10px; background:var(--surface2); }
+  .gfx-row h3 { margin:0 0 10px; font-size:15px; }
+  .gfx-row label,.gfx-name { display:block; margin:8px 0; color:var(--text-mute); font-size:12px; }
+  .gfx-row input,.gfx-name input { width:100%; box-sizing:border-box; margin-top:4px; }
+  .gfx-path { overflow-wrap:anywhere; }
+  .gfx-status { white-space:pre-wrap; }
+</style>
+</head>
+<body class="desktop-studio-shell">
+<div class="app-shell">
+  <aside class="app-sidebar">
+    <div class="app-brand"><div class="app-mark app-mark-logo"><img src="assets/img/aurora-forge-mark.png" alt="AuroraForge logo"></div><div><div class="app-brand-title">AuroraForge</div><div class="app-brand-sub">by VikingStudios</div></div></div>
+    <nav class="app-side-nav" aria-label="Primary app navigation">
+      <a class="app-nav-link" href="setup.html"><span class="nav-ico">☷</span><span><strong>Setup</strong><small>Games and folders</small></span></a>
+      <a class="app-nav-link active" href="not-tribute.html"><span class="nav-ico">◈</span><span><strong>The Furnace</strong><small>Editors and tools</small></span></a>
+      <a class="app-nav-link" href="about.html"><span class="nav-ico">ⓘ</span><span><strong>About</strong><small>Build and boundaries</small></span></a>
+    </nav>
+  </aside>
+  <main class="app-main">
+    <section class="app-topbar"><div><div class="eyebrow">AuroraForge · Movies</div><h1>Character GFX Manager</h1><p class="sub">Add a wrestler’s Titantron, banner, apron, stage, and barricade registrations to the shared MovieDataTable and add its menu name to the shared English SDB.</p></div></section>
+    <div class="wrap app-wrap">
+      <section class="ai-panel app-panel">
+        <div class="section-label" style="margin-top:0">Shared output</div>
+        <p class="gfx-status" id="gfxWorkspace">Checking the configured ModsGoHere folder…</p>
+        <p class="es-muted">The editor changes only <code>Movies/MovieDataTable.jsfb</code> and the single shared <code>Sdb/ENG.sdb</code>. Backups are stored in Aurora’s user data folder, outside the mod payload.</p>
+        <a class="ai-btn secondary" href="roster-editors.html">Configure shared ModsGoHere</a>
+      </section>
+
+      <section class="ai-panel app-panel">
+        <div class="section-label" style="margin-top:0">New character GFX set</div>
+        <label class="gfx-name">Menu name
+          <input id="gfxName" type="text" maxlength="120" autocomplete="off" placeholder="For example: YOUR WRESTLER">
+        </label>
+        <div class="gfx-actions" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:12px 0">
+          <button class="ai-btn secondary" id="gfxAutoAssign" type="button">Auto-assign media IDs</button>
+          <span class="es-muted">Uses the observed 13,000 baseline and next-highest-ID rule.</span>
+        </div>
+        <p class="es-muted">Leave a media ID blank or set it to 0 to skip that category. BK2 hash is optional; a blank hash is stored as 0.</p>
+        <div class="gfx-grid">
+          <section class="gfx-row"><h3>Titantron</h3><label>Media ID<input id="titantronId" type="number" min="0" max="4294967295"></label><label>BK2 hash (decimal, or 0x-prefixed hex)<input id="titantronHash" type="text" maxlength="20" placeholder="1234567890123456789 or 0x0123456789ABCDEF"></label></section>
+          <section class="gfx-row"><h3>Banner</h3><label>Media ID<input id="bannerId" type="number" min="0" max="4294967295"></label><label>BK2 hash (decimal, or 0x-prefixed hex)<input id="bannerHash" type="text" maxlength="20" placeholder="1234567890123456789 or 0x0123456789ABCDEF"></label></section>
+          <section class="gfx-row"><h3>Apron</h3><label>Media ID<input id="apronId" type="number" min="0" max="4294967295"></label><label>BK2 hash (decimal, or 0x-prefixed hex)<input id="apronHash" type="text" maxlength="20" placeholder="1234567890123456789 or 0x0123456789ABCDEF"></label></section>
+          <section class="gfx-row"><h3>Stage</h3><label>Media ID<input id="stageId" type="number" min="0" max="4294967295"></label><label>BK2 hash (decimal, or 0x-prefixed hex)<input id="stageHash" type="text" maxlength="20" placeholder="1234567890123456789 or 0x0123456789ABCDEF"></label></section>
+          <section class="gfx-row"><h3>Barricade</h3><label>Media ID<input id="barricadeId" type="number" min="0" max="4294967295"></label><label>BK2 hash (decimal, or 0x-prefixed hex)<input id="barricadeHash" type="text" maxlength="20" placeholder="1234567890123456789 or 0x0123456789ABCDEF"></label></section>
+        </div>
+        <section class="gfx-row" style="margin-top:14px">
+          <label><input id="gfxCreateTemplate" type="checkbox"> Also create or update this wrestler’s GFX template</label>
+          <label>Wrestler ID (only needed for the template)<input id="gfxWrestlerId" type="number" min="0" max="65535" disabled></label>
+          <span class="es-muted">Stores the wrestler ID and the five media IDs in the shared MovieDataTable Superstar list.</span>
+        </section>
+        <div class="gfx-actions" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:14px 0">
+          <button class="ai-btn" id="gfxSave" type="button" disabled>Add GFX Set</button>
+          <span class="es-muted" id="gfxCounts"></span>
+        </div>
+        <div class="copy-status" id="gfxResult" role="status"></div>
+      </section>
+      <section class="ai-panel app-panel" id="gfxFieldPanel">
+        <div class="section-label">Edit an existing MovieDataTable field</div>
+        <p class="clips-path">Every addressable field can be written in place. A backup is kept and the movie graph is re-checked before the file is replaced.</p>
+        <div class="gfx-row">
+          <label>Table offset<input id="gfxFieldTable" type="number" min="0" step="1" value="0"></label>
+          <button class="ai-btn secondary" id="gfxFieldList" type="button">List fields</button>
+        </div>
+        <div class="clips-table"><table><thead><tr><th>Table</th><th>Field</th><th>Width</th><th>Value</th></tr></thead><tbody id="gfxFieldRows"></tbody></table></div>
+        <div class="gfx-row">
+          <label>Slot<input id="gfxFieldSlot" type="text" style="width:60px" placeholder="0"></label>
+          <label>New value<input id="gfxFieldValue" type="text" placeholder="decimal, 0x hex, f:1.5, or a path hash"></label>
+          <button class="ai-btn" id="gfxFieldSave" type="button">Save field</button>
+        </div>
+        <p class="clips-path" id="gfxFieldNote">Enter the table offset of a row you want to edit, then list its fields.</p>
+      </section>
+    </div>
+    <footer class="app-footer">AuroraForge · GFX Manager</footer>
+  </main>
+</div>
+<script src="assets/js/desktop-bridge.js"></script>
+<script src="assets/js/gfx-bk2-hash.js"></script>
+<script src="assets/js/gfx-manager-page.js"></script>
+</body>
+</html>
